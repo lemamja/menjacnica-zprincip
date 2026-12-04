@@ -326,6 +326,7 @@ textarea.inp{font-weight:500; line-height:1.6; resize:vertical}
 .nl-field{display:flex; align-items:center; gap:8px; background:#0A1A33; border:1px solid #1E4173; border-radius:999px; padding:6px}
 .nl-field:focus-within{border-color:var(--green); box-shadow:0 0 0 4px rgba(9,159,103,.15)}
 .nl-field input{flex:1; min-width:0; background:transparent; border:0; color:#fff; padding:10px 16px; font-size:14px; outline:none}
+.nl-field input:-webkit-autofill, .nl-field input:-webkit-autofill:hover, .nl-field input:-webkit-autofill:focus{-webkit-text-fill-color:#fff; caret-color:#fff; -webkit-box-shadow:0 0 0 1000px #0A1A33 inset; box-shadow:0 0 0 1000px #0A1A33 inset; transition:background-color 99999s ease 0s}
 .nl-field input:focus{box-shadow:none!important; border:0!important}
 .nl-field input::placeholder{color:#8ea3b5}
 .nl-field .btn{flex:0 0 auto}
