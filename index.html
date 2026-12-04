@@ -55,7 +55,7 @@ img{max-width:100%}
 
 /* sections: one screen each */
 .snap{display:flex; flex-direction:column; justify-content:center; padding:clamp(32px,3.6vw,56px) 0}
-.s-hero{background:#fff; --ink:#0E2340; --ink-2:#4b5563; --line:#e5e7eb; --surface-2:#fff; --surface-3:#f6f7f6; --green-dark:#077A4F; position:relative; overflow:hidden; min-height:86vh}
+.s-hero{background:#fff; --ink:#0E2340; --ink-2:#4b5563; --line:#e5e7eb; --surface-2:#fff; --surface-3:#f6f7f6; --green-dark:#077A4F; position:relative; overflow:hidden}
 .s-hero>.wrap{position:relative; z-index:1}
 /* Animacija: novčanice padaju u pozadini hero sekcije */
 .money-fall{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0}
@@ -1163,7 +1163,7 @@ function faqHTML(){
     return '<article class="card faq"><button class="faq-q" data-act="faq" data-v="'+i+'" aria-expanded="'+open+'"><span style="overflow-wrap:anywhere">'+esc(item.q)+'</span><span class="faq-arrow '+(open?"open":"")+'">'+ic("chevron",18)+'</span></button>'+
       '<div class="faq-panel '+(open?"open":"")+'"><div class="in">'+esc(item.a)+'</div></div></article>';
   }).join("");
-  return '<section class="s-mint s-pad" id="pitanja"><div class="wrap" style="max-width:720px">'+
+  return '<section class="snap s-mint" id="pitanja"><div class="wrap" style="max-width:720px">'+
     '<h2 class="sec-title">'+hlTitle(t().faqTitle)+'</h2><p class="sec-sub">'+esc(t().faqSub)+'</p>'+
     '<div style="margin-top:24px;display:grid;gap:16px">'+items+'</div></div></section>';
 }
