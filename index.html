@@ -517,6 +517,14 @@ body.cookie-open .fab-call{display:none!important}
 
 <script>
 "use strict";
+/* ====== POVEZIVANJE FORMI (Make.com webhook -> Google Sheets) ======
+   Nalepi URL webhooka iz Make-a izmedju navodnika. Prazno = cuva se samo lokalno. */
+var NL_WEBHOOK  = "https://hook.eu1.make.com/gfcqjkhs6wpxuwk4pdv3m3suc7wzlpm9";   // Newsletter (email prijave)
+var EXP_WEBHOOK = "";   // Iskustva klijenata (recenzije)
+function sendToWebhook(url, data){
+  if(!url) return;
+  try{ fetch(url, {method:"POST", body:new URLSearchParams(data)}).catch(function(){}); }catch(e){}
+}
 /* ---------------- DATA ---------------- */
 var INITIAL_RATES = [
   {code:"EUR",name:"Evro",buy:117.30,sell:118.10,trend:0.24,up:true},
@@ -802,6 +810,7 @@ function submitNewsletter(){
   if(!/.+@.+\..+/.test(email)){ S.nlError=t().nlErrEmail; S.nlStatus=""; render(); return; }
   if(!S.nlConsent){ S.nlError=t().nlErrConsent; S.nlStatus=""; render(); return; }
   saveNewsletter(email);
+  sendToWebhook(NL_WEBHOOK, {tip:"newsletter", email:email, ts:new Date().toISOString()});
   S.nlEmail=""; S.nlConsent=false; S.nlError=""; S.nlStatus=t().nlSuccess;
   render();
 }
@@ -1531,6 +1540,7 @@ function submitExperience(){
   if(!name||!text){ S.expError=t().expEmpty; S.expStatus=""; render(); return; }
   S.experiences=[{id:String(Date.now()),name:name,text:text,rating:S.expRating}].concat(S.experiences);
   saveExperiences();
+  sendToWebhook(EXP_WEBHOOK, {tip:"iskustvo", ime:name, utisak:text, ocena:String(S.expRating), ts:new Date().toISOString()});
   S.expName=""; S.expText=""; S.expRating=5; S.expStatus=t().expSaved; S.expError="";
   render();
 }
