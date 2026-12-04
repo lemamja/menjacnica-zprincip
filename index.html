@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Menjačnica PRINCIP, Beograd, Zvezdara</title>
+<meta name="description" content="Menjačnica PRINCIP, Bulevar Kralja Aleksandra 297, Zvezdara, Beograd. Zamena evra, dolara, franka i funte. Bez provizije. Postojimo od 2008." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --surface:#f4f7f3; --surface-2:#ffffff; --surface-3:#eaf2ea;
+  --ink:#0E2340; --ink-2:#486274; --line:#dce6df;
+  --navy:#0E2340; --navy-2:#1E4173;
+  --green:#099F67; --green-2:#DCF3E9; --green-dark:#077A4F;
+  --gold:#ffbf3d; --cta:#0E2340; --cta-hover:#0A1A33; --danger:#dc3b44;
+  --shadow:0 18px 45px rgba(10,37,64,.10);
+  --safe-top:0px;
+}
+/* Sajt je dizajniran za svetlu temu; držimo je doslednom i na uređajima u tamnom režimu. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-snap-type:y proximity; overflow-x:clip; color-scheme:light}
+body{margin:0; background:var(--surface); color:var(--ink); overflow-x:clip; max-width:100%;
+  font-family:Manrope,ui-sans-serif,system-ui,sans-serif; hyphens:none; -webkit-font-smoothing:antialiased}
+#app{overflow-x:clip}
+a{color:inherit; text-decoration:none}
+button,input,select,textarea{font:inherit; color:inherit}
+h1,h2,h3{text-wrap:balance; hyphens:none; overflow-wrap:normal; margin:0}
+p{margin:0; text-wrap:pretty; hyphens:none}
+img{max-width:100%}
+.num{font-family:Sora,Manrope,sans-serif; font-variant-numeric:tabular-nums; letter-spacing:-.04em}
+
+/* layout helpers */
+.wrap{margin:0 auto; width:100%; max-width:1100px; padding-left:16px; padding-right:16px}
+.wrap-wide{margin:0 auto; width:100%; max-width:1240px; padding-left:16px; padding-right:16px}
+@media(min-width:640px){.wrap,.wrap-wide{padding-left:24px; padding-right:24px}}
+.card{background:var(--surface-2); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow)}
+.row{display:flex} .col{display:flex; flex-direction:column}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer;
+  border-radius:999px; font-weight:800; white-space:nowrap;
+  transition:transform .2s ease-out,box-shadow .2s ease-out,background-color .2s ease-out}
+.btn:hover{transform:translateY(-1px); box-shadow:0 10px 22px rgba(10,37,64,.18)}
+.btn:active{transform:translateY(0)}
+.btn-navy{background:var(--cta); color:#fff; padding:12px 24px; font-size:14px}
+.btn-navy:hover{background:var(--cta-hover)}
+.btn-green{background:#099F67; color:#fff; padding:10px 16px; font-size:14px; box-shadow:0 8px 20px rgba(9,159,103,.35)}
+.btn-green:hover{background:#07804F}
+.btn svg{flex:0 0 auto}
+.pill{display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:6px 12px; font-size:12px; font-weight:800}
+.eyebrow{font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.18em; color:var(--green-dark)}
+.muted{color:var(--ink-2)}
+.sec-title{font-size:clamp(1.7rem,4.5vw,2.25rem); font-weight:800; letter-spacing:-.02em}
+.sec-sub{margin-top:12px; max-width:620px; line-height:1.6; color:var(--ink-2)}
+
+/* sections: one screen each */
+.snap{scroll-snap-align:start; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding:96px 0}
+.s-hero{background:#fff; --ink:#0E2340; --ink-2:#4b5563; --line:#e5e7eb; --surface-2:#fff; --surface-3:#f6f7f6; --green-dark:#077A4F; position:relative; overflow:hidden}
+.s-hero>.wrap{position:relative; z-index:1}
+/* Animacija: novčanice padaju u pozadini hero sekcije */
+.money-fall{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0}
+.bill{position:absolute; top:0; display:block; will-change:transform}
+.bill-inner{display:block; width:100%; opacity:0; will-change:transform; animation-name:bill-fall; animation-timing-function:linear; animation-iteration-count:infinite}
+.bill-follow{position:absolute; top:0; left:0; will-change:transform}
+.bf-inner{display:block; width:100%; will-change:transform; animation:bf-bob 3.4s ease-in-out infinite}
+@keyframes bf-bob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes bill-fall{
+  0%{transform:translate3d(0,-140px,0) rotate(0deg); opacity:0}
+  8%{opacity:.5}
+  90%{opacity:.5}
+  100%{transform:translate3d(var(--dx,0),112vh,0) rotate(var(--rot,220deg)); opacity:0}
+}
+.s-gray{background:#f6f7f6; --ink:#0E2340; --ink-2:#4b5563; --line:#e5e7eb; --surface-2:#fff; --surface-3:#fff; --green-dark:#077A4F}
+.s-white{background:#fff; --ink:#0E2340; --ink-2:#4b5563; --line:#e5e7eb; --surface-2:#fff; --surface-3:#f6f7f6; --green-dark:#077A4F}
+.s-mint{background:#E9F6F0; --ink:#0E2340; --ink-2:#4b5563; --line:#e5e7eb; --surface-2:#fff; --surface-3:#fff; --green-dark:#077A4F}
+.s-gray .card,.s-mint .card{background:#fff; border-color:#e5e7eb; box-shadow:0 12px 30px rgba(15,35,64,.07)}
+.s-pad{padding:96px 0}
+@media(max-width:640px){.snap{padding:56px 0} .s-pad{padding:56px 0}}
+
+/* header */
+.header{position:sticky; top:var(--safe-top); z-index:40; border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
+  transition:box-shadow .2s ease-out, background-color .2s ease-out}
+.header.scrolled{background:var(--surface-2); box-shadow:0 8px 24px rgba(10,37,64,.10)}
+.header-inner{display:flex; align-items:center; gap:12px; padding:12px 0}
+.logo{display:flex; align-items:center; gap:10px; min-width:0}
+.logo-img{display:block; height:40px; width:auto}
+@media(max-width:900px){ .logo-img{height:32px} }
+.menu-top .logo-img{height:36px}
+.footer-logo{height:46px; width:auto; margin-bottom:4px}
+.logo-badge{display:grid; place-items:center; height:40px; width:40px; flex:0 0 auto; border-radius:12px; background:var(--navy); color:var(--gold)}
+.logo-name{font-size:18px; font-weight:800; letter-spacing:-.01em; line-height:1}
+.logo-sub{display:none; margin-top:4px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.16em; color:var(--ink-2)}
+@media(min-width:1151px){.logo-sub{display:block}}
+.nav{display:flex; align-items:center; gap:2px; margin-left:auto}
+.nav a{display:inline-flex; align-items:center; padding:10px 14px; border-radius:999px; font-size:14px; font-weight:800; line-height:1.2; white-space:nowrap}
+.nav a:hover{background:var(--surface-3); color:#0E2340}
+.nav-dd{position:relative; display:inline-flex}
+.nav-dd-top{display:inline-flex; align-items:center; gap:5px}
+.nav-dd .dd-car{display:inline-flex; transition:transform .2s}
+.nav-dd:hover .dd-car, .nav-dd:focus-within .dd-car{transform:rotate(180deg)}
+.nav-dd-panel{position:absolute; top:100%; left:0; min-width:236px; padding-top:10px; display:none; z-index:45}
+.nav-dd:hover .nav-dd-panel, .nav-dd:focus-within .nav-dd-panel{display:block}
+.nav-dd-panel a{display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:14px; font-weight:800; color:var(--navy); white-space:nowrap; box-shadow:0 14px 34px rgba(14,35,64,.14)}
+.nav-dd-panel a:hover{background:var(--surface-3); color:var(--green-dark)}
+.nav-dd-panel a::before{content:''; width:6px; height:6px; border-radius:999px; background:var(--green); flex:0 0 auto}
+.header-right{margin-left:auto; display:flex; align-items:center; gap:12px; flex:0 0 auto}
+.lang{display:inline-flex; align-items:center; border:1px solid var(--line); background:var(--surface-2); border-radius:999px; padding:4px; font-size:13px; font-weight:800}
+.lang button{border:0; cursor:pointer; border-radius:999px; padding:6px 10px; text-transform:uppercase; line-height:1; background:#fff; color:#0E2340; transition:background-color .15s}
+.lang button.on{background:#0E2340; color:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.lang .sep{padding:0 2px; color:var(--line)}
+.hamburger{display:none; height:40px; width:40px; flex:0 0 auto; place-items:center; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); cursor:pointer}
+@media(max-width:900px){.nav{display:none} .call-top{display:none} .hamburger{display:grid}}
+@media(min-width:901px) and (max-width:1150px){.nav a{font-size:12px; padding:10px} .logo-sub{display:none}}
+
+/* mobile menu */
+.menu-overlay{position:fixed; inset:0; z-index:50; overflow-y:auto; background:var(--surface-2);
+  padding-top:max(16px,var(--safe-top)); padding-bottom:32px}
+.menu-inner{min-height:100%; display:flex; flex-direction:column}
+.menu-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.menu-nav{flex:1; display:flex; flex-direction:column; justify-content:center; gap:4px; padding:32px 0}
+.menu-nav .mitem{display:flex; align-items:center; justify-content:space-between; border-radius:16px; padding:16px 12px}
+.menu-nav .mitem:hover{background:var(--surface-3)}
+.menu-nav .ml-main{flex:1; font-size:24px; font-weight:800; letter-spacing:-.01em; color:var(--navy)}
+.menu-nav .ml-main:hover{color:var(--green-dark)}
+.menu-nav .mitem-right{display:inline-flex; align-items:center; gap:14px; flex:0 0 auto}
+.menu-nav .sub-toggle{display:grid; place-items:center; width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--navy); cursor:pointer; transition:transform .25s, background .2s}
+.menu-nav .sub-toggle.open{transform:rotate(180deg); background:var(--green); color:#fff; border-color:var(--green)}
+.menu-nav .n{font-size:14px; font-weight:700; color:var(--ink-2); flex:0 0 auto}
+.menu-nav .msub{max-height:0; overflow:hidden; transition:max-height .28s ease; padding-left:12px}
+.menu-nav .msub.open{max-height:72px}
+.menu-nav .msub .ml-sub{display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:800; color:var(--green-dark); padding:4px 0 14px}
+.menu-nav .msub .ml-sub svg{flex:0 0 auto}
+.menu-x{display:grid; place-items:center; height:40px; width:40px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); cursor:pointer}
+
+/* hero */
+.hero-grid{display:grid; gap:24px; align-items:center}
+@media(min-width:1024px){.hero-grid{grid-template-columns:1fr 1fr}}
+.hero-title{margin-top:16px; font-size:clamp(2rem,7vw,3.2rem); font-weight:800; line-height:1.02; letter-spacing:-.04em}
+.hero-title .l{display:block}
+.hero-title .keep{white-space:nowrap}
+.hero-p{margin-top:16px; max-width:520px; font-size:15px; line-height:1.6; color:var(--ink-2)}
+.mini-strip{margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;
+  border:1px solid var(--line); background:var(--surface-2); border-radius:16px; padding:12px 16px; font-size:13px; font-weight:700; color:var(--ink-2)}
+.mini-strip .lab{font-weight:800; color:var(--ink)}
+.mini-strip b{color:var(--ink)}
+.mini-strip .vl{color:var(--line)}
+
+/* calculator */
+.calc{width:100%; overflow:hidden; animation:calc-in .6s ease-out both; transition:transform .2s,box-shadow .2s}
+.calc:hover{transform:translateY(-3px); box-shadow:0 24px 50px rgba(10,37,64,.16)}
+@keyframes calc-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.calc-head{display:flex; align-items:center; justify-content:space-between; background:var(--navy); color:#fff; padding:16px 20px}
+.calc-head .k{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.2em; color:rgba(255,255,255,.7)}
+.calc-head .v{margin-top:4px; font-size:24px; font-weight:800}
+.calc-body{padding:16px}
+@media(min-width:640px){.calc-body{padding:20px}}
+.toggle{display:grid; grid-template-columns:1fr 1fr; gap:0; background:var(--surface-3); border-radius:999px; padding:4px; font-size:14px; font-weight:800}
+.toggle button{border:0; cursor:pointer; border-radius:999px; padding:10px; background:#fff; color:#0E2340; transition:background-color .15s}
+.toggle button.on{background:#0E2340; color:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.field-lab{display:block; margin-top:20px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-2); white-space:nowrap}
+.field{margin-top:8px; display:flex; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+.field input{width:100%; min-width:0; background:transparent; border:0; padding:16px; font-size:24px; font-weight:800; outline:none}
+.field select,.field .suffix{flex:0 0 auto; border-left:1px solid var(--line); background:var(--surface-2); padding:0 12px; font-weight:800; outline:none; cursor:pointer}
+.field .suffix{display:grid; place-items:center; padding:0 16px}
+.calc-mid{margin:12px 0; display:flex; align-items:center; gap:12px; font-size:12px; font-weight:700; color:var(--ink-2)}
+.calc-mid .hr{height:1px; flex:1; background:var(--line)}
+.calc-mid .dot{display:grid; place-items:center; height:32px; width:32px; border-radius:999px; background:var(--green-2); color:var(--green-dark)}
+.field-out{margin-top:8px; display:flex; align-items:center; overflow:hidden; border:2px solid var(--green); border-radius:16px; background:color-mix(in srgb,var(--green-2) 60%, transparent)}
+.field-out .val{min-width:0; flex:1; padding:16px; font-size:24px; font-weight:800; overflow-wrap:anywhere}
+.field-out .suffix{flex:0 0 auto; padding:0 16px; font-weight:800}
+.field-out select{flex:0 0 auto; border-left:1px solid var(--line); background:transparent; padding:16px 12px; font-weight:800; outline:none; cursor:pointer}
+.calc-meta{margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:12px; font-weight:700; color:var(--ink-2)}
+.calc-meta b{color:var(--ink)}
+.calc-note{margin-top:16px; border-radius:16px; background:var(--surface-3); padding:12px 16px; text-align:center; font-size:14px; font-weight:700; color:var(--ink)}
+.calc-disc{margin-top:12px; text-align:center; font-size:11px; color:var(--ink-2)}
+input:focus,select:focus,textarea:focus{border-color:var(--green)!important; box-shadow:0 0 0 4px rgba(9,159,103,.15)}
+
+/* ticker */
+.ticker{width:100%; height:60px; padding:16px 0; overflow:hidden; display:flex; align-items:center;
+  background:#0E2340; color:#fff; border-top:1px solid #1E4173; border-bottom:1px solid #1E4173}
+.ticker-track{display:flex; width:max-content; align-items:center; white-space:nowrap; animation:marquee 22s linear infinite}
+.ticker-block{display:inline-flex; align-items:center; font-size:16px; font-weight:600; letter-spacing:.3px}
+.ticker-sep{margin:0 24px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* rates */
+.rates-title{white-space:nowrap}
+.rate-head{display:flex; flex-direction:column; gap:12px}
+.table-wrap{overflow-x:auto}
+table.rates{width:100%; min-width:560px; text-align:left; font-size:14px; border-collapse:collapse}
+table.rates th{background:var(--surface-3); color:var(--ink-2); font-size:12px; text-transform:uppercase; letter-spacing:.04em; padding:12px; white-space:nowrap}
+table.rates th.r,table.rates td.r{text-align:right}
+table.rates td{padding:14px 12px; border-top:1px solid var(--line); white-space:nowrap; font-weight:700}
+table.rates tbody tr{transition:background-color .2s}
+table.rates tbody tr:hover{background:#f5f5f5}
+table.rates tbody tr.eur{background:#E9F6F0}
+table.rates tbody tr.eur:hover{background:#f5f5f5}
+.ccode{margin-right:8px; display:inline-grid; height:32px; width:32px; place-items:center; border-radius:999px; background:var(--green-2); font-size:12px; font-weight:800; vertical-align:middle}
+.cname{margin-left:8px; color:var(--ink-2)}
+@media(max-width:640px){.cname{display:none}}
+.trend{margin-left:auto; display:inline-flex; width:fit-content; align-items:center; gap:4px; border-radius:999px; padding:4px 8px; font-size:12px; font-weight:800}
+.trend.up{background:var(--green-2); color:var(--green-dark)}
+.trend.down{background:#fef2f2; color:var(--danger)}
+.flash-up{animation:fup 1s ease-out} .flash-down{animation:fdown 1s ease-out}
+@keyframes fup{from{background:rgba(9,159,103,.22)}to{background:transparent}}
+@keyframes fdown{from{background:rgba(220,59,68,.14)}to{background:transparent}}
+.rates-note{border:1px solid var(--line); background:var(--surface-2); border-radius:16px; padding:14px 16px; font-size:14px; line-height:1.6; color:var(--ink-2)}
+.rates-note a{font-weight:800; color:var(--ink)}
+.chart-card{padding:16px}
+@media(min-width:640px){.chart-card{padding:24px}}
+.chart-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px}
+.chart-top h3{display:flex; align-items:center; gap:8px; font-size:18px; font-weight:800}
+.chart-read .big{font-size:24px; font-weight:800}
+.chart-read .sm{font-size:12px; font-weight:700; color:var(--ink-2)}
+.chart-line{stroke-dasharray:1000; stroke-dashoffset:0; transition:stroke-dashoffset .6s ease-out}
+.chart-line.drawn{stroke-dashoffset:0}
+.chart-area{opacity:1; transition:opacity .6s ease-out}
+.chart-area.drawn{opacity:1}
+.chart-x{display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--ink-2)}
+
+/* grids */
+.grid-3{display:grid; gap:16px; grid-template-columns:1fr}
+@media(min-width:640px){.grid-3{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.grid-3{grid-template-columns:1fr 1fr 1fr}}
+.grid-3m{display:grid; gap:16px; grid-template-columns:1fr}
+@media(min-width:768px){.grid-3m{grid-template-columns:1fr 1fr 1fr}}
+.lift{transition:transform .25s ease-out, box-shadow .25s ease-out}
+.lift:hover{transform:translateY(-4px); box-shadow:0 22px 44px rgba(10,37,64,.16)}
+.svc{display:flex; flex-direction:column; padding:20px; position:relative}
+.svc-ic{display:inline-grid; place-items:center; width:52px; height:52px; border-radius:16px; background:rgba(9,159,103,.12); color:var(--green-dark); margin-bottom:14px}
+.svc .n{position:absolute; top:22px; right:22px}
+.svc .n{font-size:14px; font-weight:800; color:var(--green-dark)}
+.svc h3{margin-top:2px; font-size:18px; font-weight:800; line-height:1.3}
+.svc p{margin-top:8px; flex:1; font-size:14px; line-height:1.6; color:var(--ink-2); overflow-wrap:anywhere}
+.sec-cta{margin-top:24px; display:flex; justify-content:center}
+
+/* reviews */
+.tst{display:flex; flex-direction:column; padding:20px}
+@media(min-width:640px){.tst{padding:24px}}
+.stars{display:flex; gap:4px}
+.tst p{margin-top:16px; flex:1; line-height:1.6; color:var(--ink)}
+.tst .by{margin-top:20px; border-top:1px solid var(--line); padding-top:16px}
+.tst .by .nm{font-weight:800}
+.tst .by .mt{margin-top:4px; font-size:14px; color:var(--ink-2)}
+.rating-bar{margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px;
+  border:1px solid var(--line); background:var(--surface-2); border-radius:16px; padding:14px 16px; text-align:center}
+.rating-bar p{font-size:14px; font-weight:800}
+.rating-bar .cnt{font-weight:700; color:var(--ink-2)}
+.form-card{margin-top:20px; padding:20px}
+@media(min-width:640px){.form-card{padding:24px}}
+.form-card h3{font-size:18px; font-weight:800}
+.form-grid{display:grid; gap:16px; grid-template-columns:1fr}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}}
+.inp{margin-top:8px; width:100%; border:1px solid var(--line); background:var(--surface); border-radius:16px; padding:12px 16px; font-size:14px; font-weight:700; outline:none}
+textarea.inp{font-weight:500; line-height:1.6; resize:vertical}
+.rate-pick{margin-top:8px; display:flex; flex-wrap:wrap; gap:8px}
+.rate-pick button{border-radius:999px; padding:8px 16px; font-size:14px; font-weight:800; cursor:pointer; border:1px solid var(--line); background:#fff; color:#0E2340}
+.rate-pick button.on{background:#0E2340; color:#fff; border-color:#0E2340}
+
+/* blog */
+.post{display:flex; flex-direction:column; overflow:hidden; text-align:left; cursor:pointer; border:1px solid var(--line); background:var(--surface-2); border-radius:24px; box-shadow:var(--shadow); padding:0}
+.post.open{border:2px solid var(--green)}
+.ph-img{position:relative; display:flex; height:160px; width:100%; flex:0 0 auto; flex-direction:column; align-items:center; justify-content:center; gap:4px; overflow:hidden; background:#E5E7EB; padding:16px; text-align:center; border-top-left-radius:23px; border-top-right-radius:23px; border-bottom:1px dashed #9CA3AF}
+.ph-img .tag{position:absolute; left:12px; top:12px; border:1px solid #9CA3AF; background:rgba(255,255,255,.8); border-radius:999px; padding:2px 8px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.14em; color:#6B7280}
+.ph-img .t1{font-size:16px; font-weight:800; color:#6B7280}
+.ph-img .t2{font-size:12px; font-weight:700; color:#9CA3AF}
+.post .body{display:flex; flex:1; flex-direction:column; padding:20px}
+.post .meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--ink-2)}
+.post .ttl{margin-top:12px; font-size:18px; font-weight:800; line-height:1.3; overflow-wrap:anywhere}
+.post-intro{margin-top:8px; flex:1; font-size:14px; line-height:1.6; color:var(--ink-2)}
+.post .full{margin-top:12px; border-top:1px solid var(--line); padding-top:12px; font-size:14px; line-height:1.6; color:var(--ink)}
+.post .more{margin-top:16px; display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:#0E2340; text-decoration:underline; text-underline-offset:4px}
+.hist .toggle-days{margin-top:16px; display:flex; gap:8px}
+.hist .toggle-days button{border-radius:999px; padding:8px 16px; font-size:14px; font-weight:800; cursor:pointer; border:1px solid var(--line); background:#fff; color:#0E2340}
+.hist .toggle-days button.on{background:#0E2340; color:#fff; border-color:#0E2340}
+.hist-foot{margin-top:8px; display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:700; color:var(--ink-2)}
+.hist-foot .big{font-size:16px; font-weight:800; color:var(--ink)}
+
+/* contact */
+.contact-grid{display:grid; gap:16px; grid-template-columns:1fr}
+@media(min-width:1024px){.contact-grid{grid-template-columns:1fr 1fr}}
+.map-box{display:flex; min-height:180px; flex:1; flex-direction:column; align-items:center; justify-content:center; border-radius:16px; background:var(--surface-3); padding:32px 16px; text-align:center}
+.contact-list{margin-top:16px; display:flex; flex-direction:column; gap:12px; font-size:14px; font-weight:700}
+.contact-list .li{display:flex; align-items:flex-start; gap:8px}
+.contact-list svg{margin-top:2px; flex:0 0 auto; color:var(--green)}
+.dir{margin-top:20px; border-top:1px solid var(--line); padding-top:16px}
+.dir h3{font-size:16px; font-weight:800}
+.dir p{margin-top:8px; font-size:14px; line-height:1.6; color:var(--ink-2)}
+.status{color:var(--green-dark)}
+.status.closed{color:var(--danger)}
+
+/* faq */
+.faq{width:100%; overflow:hidden}
+.faq-q{display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px; border:0; background:transparent; cursor:pointer; padding:16px 20px; text-align:left; font-weight:800; font-size:15px}
+.faq-arrow{display:grid; height:32px; width:32px; flex:0 0 auto; place-items:center; border-radius:999px; background:#0E2340; color:#fff; transition:transform .3s ease-out}
+.faq-arrow.open{transform:rotate(180deg)}
+.faq-panel{max-height:0; overflow:hidden; opacity:0; transition:max-height .3s ease-out, opacity .3s ease-out}
+.faq-panel.open{max-height:360px; opacity:1}
+.faq-panel .in{padding:0 20px 20px; font-size:14px; line-height:1.6; color:var(--ink-2)}
+
+/* footer */
+.footer{background:#0E2340; color:#fff; --ink:#fff; --ink-2:#d1d5db; --line:#1E4173}
+.footer-grid{display:grid; gap:32px; padding:40px 0; grid-template-columns:1fr}
+@media(min-width:768px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+.footer h3{font-size:15px; font-weight:800}
+.footer .brand{display:flex; align-items:center; gap:8px; font-weight:800}
+.footer .brand .b{display:grid; height:36px; width:36px; place-items:center; border-radius:12px; background:#0A1A33; color:var(--gold)}
+.footer p{margin-top:12px; max-width:340px; font-size:14px; line-height:1.6; color:var(--ink-2)}
+.footer .cl{margin-top:16px; display:flex; flex-direction:column; gap:8px; font-size:14px; font-weight:700}
+.footer .cl .li{display:flex; align-items:flex-start; gap:8px; overflow-wrap:anywhere}
+.footer .cl svg{margin-top:2px; flex:0 0 auto; color:var(--green)}
+.footer ul{margin-top:12px; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; font-size:14px; color:var(--ink-2)}
+.footer ul a:hover{color:#fff}
+.footer-legal{border-top:1px solid var(--line); padding:16px 0; text-align:center; font-size:12px; color:var(--ink-2)}
+/* Newsletter u footeru — kartica usklađena sa dizajnom sajta */
+.nl-wrap{padding-top:36px}
+.nl-card{background:rgba(255,255,255,.04); border:1px solid #1E4173; border-radius:22px; padding:22px; display:grid; grid-template-columns:1fr; gap:18px}
+.nl-card>*{min-width:0}
+.nl-form{min-width:0}
+@media(min-width:860px){ .nl-card{grid-template-columns:1.05fr 1fr; align-items:center; gap:40px; padding:28px 32px} }
+.nl-head{display:flex; align-items:flex-start; gap:14px}
+.nl-icon{display:grid; place-items:center; height:46px; width:46px; flex:0 0 auto; border-radius:14px; background:rgba(9,159,103,.16); color:var(--green)}
+.nl-copy h3{font-size:19px; font-weight:800; color:#fff; line-height:1.2}
+.nl-copy p{margin-top:6px; font-size:14px; line-height:1.55; color:var(--ink-2)}
+.nl-field{display:flex; align-items:center; gap:8px; background:#0A1A33; border:1px solid #1E4173; border-radius:999px; padding:6px}
+.nl-field:focus-within{border-color:var(--green); box-shadow:0 0 0 4px rgba(9,159,103,.15)}
+.nl-field input{flex:1; min-width:0; background:transparent; border:0; color:#fff; padding:10px 16px; font-size:14px; outline:none}
+.nl-field input:focus{box-shadow:none!important; border:0!important}
+.nl-field input::placeholder{color:#8ea3b5}
+.nl-field .btn{flex:0 0 auto}
+.nl-consent{display:flex; align-items:flex-start; gap:8px; margin-top:12px; font-size:12.5px; line-height:1.5; color:var(--ink-2)}
+.nl-consent input{margin-top:1px; width:16px; height:16px; flex:0 0 auto; accent-color:var(--green); cursor:pointer}
+.nl-consent a{color:#fff; text-decoration:underline; text-underline-offset:2px; cursor:pointer}
+.nl-msg{margin-top:10px; font-size:13px; font-weight:700}
+.nl-msg.err{color:#ff9ba0}
+.nl-msg.ok{color:#56CCA0}
+
+/* reveal pri skrolu — po defaultu VIDLJIVO (sigurno). Skriva se samo dok element ne dođe
+   na red, a otkriva ga scroll/resize osluškivač + sigurnosni tajmer, pa nikad ne ostane skriven. */
+.rv{transition:opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1)}
+.rv.rv-pre{opacity:0; transform:translateY(42px)}
+.trend-pulse{display:inline-flex; animation:tpulse .6s ease-in-out}
+@keyframes tpulse{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+/* intro */
+.intro{position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:100vh; min-height:100dvh; background:#0E2340; color:#fff; padding:max(16px,var(--safe-top)) 16px 88px;
+  overflow:hidden; transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.intro.leaving{transform:translateY(-100%)}
+.intro-floaters{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+.intro-float{position:absolute; font-family:Sora,sans-serif; font-weight:800; color:#fff; opacity:.12; line-height:1; animation:ifloat 7s ease-in-out infinite alternate}
+@keyframes ifloat{from{transform:translateY(-14px) rotate(-4deg)}to{transform:translateY(16px) rotate(5deg)}}
+.intro-center{position:relative; z-index:1; text-align:center; max-width:min(920px,100%); padding:0 8px}
+.intro-eyebrow{margin-bottom:20px; font-size:clamp(.6rem,2.1vw,.72rem); font-weight:700; letter-spacing:.55em; padding-left:.55em; animation:ifade .6s ease both .1s}
+@keyframes ifade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.intro-logo{font-family:Sora,sans-serif; font-size:clamp(3rem,13vw,7.5rem); font-weight:800; line-height:1; letter-spacing:.08em; padding-left:.08em; white-space:nowrap; margin:0}
+/* Uvodni brend: pravi elementi logoa; zeleni Z se "ispisuje" (maska u obliku poteza) */
+.intro-brand{position:relative; display:inline-block; width:clamp(260px,76vw,560px); margin:0 0 clamp(26px,8vw,52px)}
+.ib-princip{display:block; width:100%; height:auto; opacity:0; animation:princ-in .6s cubic-bezier(.2,.7,.3,1) .2s forwards}
+@keyframes princ-in{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+.ib-z{position:absolute; left:-17%; top:52%; transform:translateY(-50%); width:43%; height:0; padding-bottom:34.86%; pointer-events:none; background-image:url(zsprite.png); background-repeat:no-repeat; background-size:100% auto; background-position:0 0; animation:z-write 1.8s steps(35) .8s forwards, z-glow 1.7s ease-in-out 2.6s infinite}
+@keyframes z-glow{
+  0%,100%{filter:drop-shadow(0 0 2px rgba(86,204,160,.55)) drop-shadow(0 0 7px rgba(9,159,103,.35))}
+  50%{filter:drop-shadow(0 0 5px rgba(86,204,160,.95)) drop-shadow(0 0 16px rgba(30,194,133,.8)) drop-shadow(0 0 30px rgba(9,159,103,.55))}
+}
+@keyframes z-write{from{background-position-y:0}to{background-position-y:100%}}
+.ib-menj{position:absolute; right:9%; top:100%; width:61%; height:auto; margin-top:1.5%; opacity:0; animation:menj-in .5s ease-out 2.7s forwards}
+@keyframes menj-in{from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:translateY(0)}}
+.intro.leaving .intro-brand{opacity:0; transform:translateY(-34px); transition:opacity .3s ease, transform .5s ease}
+@media(max-width:640px){ .intro-brand{width:clamp(220px,62vw,560px); margin-left:7%} }
+@media(prefers-reduced-motion: reduce){ .ib-princip,.ib-menj{opacity:1!important;animation:none!important} .ib-z{background-position-y:100%!important;animation:none!important} }
+.intro-letter{display:inline-block; animation:iletter .6s cubic-bezier(.2,1.6,.4,1) both; animation-delay:var(--d,0s)}
+@keyframes iletter{0%{opacity:0;transform:translateY(46px) scale(.85)}60%{opacity:1;transform:translateY(-8px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.intro.leaving .intro-letter{animation:iscatter .7s cubic-bezier(.3,.7,.4,1) both; animation-delay:calc(var(--d,0s)*.7)}
+@keyframes iscatter{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(-110px) rotate(-14deg)}}
+.intro-line{display:block; width:min(280px,60vw); height:3px; background:#099F67; margin:20px auto 22px; transform-origin:left center; border-radius:999px; animation:iline .6s ease-out both .75s}
+@keyframes iline{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+.intro-slogan{font-family:Sora,sans-serif; font-size:clamp(1.55rem,5.4vw,2.9rem); font-weight:800; line-height:1.15; letter-spacing:-.02em; margin:0}
+.intro-slogan .sl{display:block}
+.intro-word{display:inline-block; animation:iword .5s ease both; animation-delay:var(--d,.85s)}
+@keyframes iword{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.intro.leaving .intro-word,.intro.leaving .intro-line,.intro.leaving .intro-address,.intro.leaving .intro-eyebrow{animation:none; opacity:0; transition:opacity .25s ease}
+.intro-address{margin-top:18px; font-size:clamp(.8rem,3vw,.95rem); font-weight:600; line-height:1.6; color:#cbd5e1; animation:iword .5s ease both 1.55s}
+.intro-scroll{position:absolute; left:50%; bottom:26px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; background:transparent; border:0; color:#fff; cursor:pointer; width:max-content; max-width:90vw}
+.intro-scroll .is-main{font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase}
+.intro-scroll .is-sub{font-size:11px; font-weight:600; letter-spacing:.04em; color:#cbd5e1}
+.intro-arrow{display:grid; place-items:center; width:44px; height:44px; margin-bottom:2px; border:1px solid rgba(255,255,255,.45); border-radius:999px; animation:ipulse 1.1s ease-in-out infinite}
+.intro-arrow svg{transform:rotate(180deg)}
+@keyframes ipulse{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-10px);opacity:.55}}
+
+/* ---- Mobilna prilagođenja ---- */
+.snap, #pitanja{scroll-margin-top:72px}
+/* Fiksno "Pozovite nas" dugme — samo na mobilnom */
+.fab-call{display:none}
+@media(max-width:900px){
+  .fab-call{
+    display:flex; position:fixed; z-index:45; left:12px; right:12px;
+    bottom:calc(14px + env(safe-area-inset-bottom, 0px));
+    align-items:center; justify-content:center; gap:8px;
+    background:#099F67; color:#fff; padding:15px 20px; border-radius:999px;
+    font-size:16px; font-weight:800; text-decoration:none;
+    box-shadow:0 12px 30px rgba(9,159,103,.45);
+    transition:transform .2s ease-out, box-shadow .2s ease-out;
+  }
+  .fab-call:active{transform:translateY(1px)}
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom, 0px))}
+}
+@media(max-width:900px){
+  html{scroll-snap-type:none}
+  .snap{min-height:auto; scroll-snap-align:none; justify-content:flex-start; padding:72px 0}
+  .logo-name{font-size:14px}
+  .logo-badge{height:36px; width:36px}
+  .hero-grid{gap:20px}
+}
+@media(max-width:640px){
+  .snap{padding:56px 0}
+  .wrap, .wrap-wide{padding-left:14px; padding-right:14px}
+  .header-inner{gap:8px}
+  .logo{gap:8px}
+  .sec-title{font-size:clamp(1.5rem,6.2vw,1.95rem)}
+  .calc-head .v{font-size:20px}
+  .calc-head{padding:14px 16px}
+  .field input{font-size:20px; padding:14px}
+  .field-out .val{font-size:20px; padding:14px}
+  .toggle button{padding:9px 6px; font-size:13px}
+  .sec-cta .btn{width:100%}
+  .rating-bar p{font-size:13px}
+  .menu-nav .ml-main{font-size:20px} .menu-nav .mitem{padding:14px 12px}
+  /* Kursna tabela: sve kolone staju bez horizontalnog skrola */
+  table.rates{min-width:0; font-size:13px}
+  table.rates th{white-space:normal; font-size:10px; letter-spacing:.02em; line-height:1.25; padding:10px 5px}
+  table.rates td{padding:12px 5px}
+  table.rates th:first-child, table.rates td:first-child{padding-left:12px}
+  table.rates th:last-child, table.rates td:last-child{padding-right:10px}
+  .ccode{display:none}
+  .trend{padding:3px 6px; font-size:11px; gap:2px}
+}
+@media(max-width:380px){
+  .logo-name{font-size:12.5px}
+  .lang button{padding:6px 8px}
+}
+
+/* Cookie traka + pravni modali */
+.cookie-bar{position:fixed; z-index:60; left:0; right:0; bottom:0;
+  background:var(--navy); color:#fff; border-top:1px solid #1E4173;
+  padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px)); box-shadow:0 -8px 30px rgba(10,37,64,.28)}
+.ck-inner{max-width:1240px; margin:0 auto; padding:0 20px; display:flex; align-items:center; gap:12px 22px; flex-wrap:wrap}
+.cookie-bar p{flex:1; min-width:240px; font-size:13.5px; line-height:1.55; color:#e5edf5; margin:0}
+.cookie-bar .ck-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.cookie-bar a.ck-more{font-weight:800; color:#fff; text-decoration:underline; text-underline-offset:3px; cursor:pointer; white-space:nowrap}
+.cookie-bar button{border:0; cursor:pointer; font-weight:800; font-size:14px; padding:11px 20px; border-radius:999px; white-space:nowrap}
+.ck-primary{background:#099F67; color:#fff}
+.ck-primary:hover{background:#07804F}
+.ck-reject{background:#fff; color:#0E2340}
+.ck-reject:hover{background:#e9eef4}
+.ck-link{background:transparent!important; color:#fff; text-decoration:underline; text-underline-offset:3px; padding:11px 6px!important}
+.ck-link:hover{opacity:.85}
+.ck-ghost{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.35)!important}
+.ck-ghost:hover{background:rgba(255,255,255,.08)}
+body.cookie-open .fab-call{display:none!important}
+@media(max-width:640px){
+  .ck-inner{gap:12px; padding:0 16px}
+  .cookie-bar .ck-actions{width:100%}
+  .cookie-bar .ck-reject, .cookie-bar .ck-primary{flex:1}
+  .cookie-bar .ck-link{width:100%; text-align:center; order:-1; padding:4px 6px!important}
+}
+
+/* Kategorije saglasnosti + prekidač */
+.cat{border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:12px}
+.cat-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.cat-name{font-weight:800; font-size:15px; color:var(--ink)}
+.cat-always{font-size:12px; font-weight:800; color:var(--green-dark)}
+.cat-desc{margin-top:6px; font-size:13px; line-height:1.55; color:var(--ink-2)}
+.switch{position:relative; width:46px; height:26px; border-radius:999px; border:0; cursor:pointer; background:#cbd5e1; transition:background-color .2s; flex:0 0 auto; padding:0}
+.switch .knob{position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:999px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .2s}
+.switch.on{background:var(--green)}
+.switch.on .knob{transform:translateX(20px)}
+.modal-foot{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; padding:14px 22px; border-top:1px solid var(--line)}
+.modal-foot button{border:0; cursor:pointer; font-weight:800; font-size:14px; padding:10px 18px; border-radius:999px}
+.modal-foot .ck-ghost{color:var(--ink)!important; border:1px solid var(--line)!important; background:transparent}
+.modal-foot .ck-ghost:hover{background:var(--surface-3)}
+
+.modal-ov{position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center;
+  background:rgba(10,22,33,.55); padding:16px; overflow-y:auto}
+.modal-box{background:var(--surface-2); color:var(--ink); border-radius:20px; max-width:620px; width:100%;
+  max-height:86vh; display:flex; flex-direction:column; box-shadow:0 30px 70px rgba(10,37,64,.4)}
+.modal-head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 22px; border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:19px; font-weight:800}
+.modal-x{display:grid; place-items:center; height:36px; width:36px; flex:0 0 auto; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); cursor:pointer}
+.modal-body{padding:18px 22px; overflow-y:auto}
+.modal-body p{font-size:14px; line-height:1.65; color:var(--ink-2); margin-bottom:12px}
+.footer-legal-links{display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:center; padding:0 0 10px}
+.footer-legal-links a{font-size:13px; font-weight:700; color:var(--ink-2); cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.footer-legal-links a:hover{color:#fff}
+
+@media(prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .rv, .rv.rv-pre{opacity:1!important; transform:none!important}
+  .chart-line{stroke-dashoffset:0!important} .chart-area{opacity:1!important}
+  .faq-panel{opacity:1!important}
+}
+.page-hero{padding:44px 0 34px; background:var(--surface-2); border-bottom:1px solid var(--line)}
+.page-hero .ph-eyebrow{display:inline-block; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--green-dark); background:var(--surface-3); padding:6px 12px; border-radius:999px}
+.page-hero h1{margin-top:14px; font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(26px,5vw,42px); line-height:1.08; letter-spacing:-.02em; color:var(--navy)}
+.page-hero p{margin-top:10px; font-size:16px; font-weight:600; color:var(--ink-2); max-width:640px; line-height:1.6}
+.page-body{padding:48px 0 80px}
+@media(max-width:640px){ .page-hero{padding:28px 0 24px} .page-body{padding:32px 0 56px} }
+.svc{cursor:pointer}
+.svc .more{margin-top:16px; display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:#0E2340; text-decoration:underline; text-underline-offset:4px}
+.svc-full{margin-top:12px !important; flex:0 !important; font-size:14px; line-height:1.6; color:var(--ink-2); overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+"use strict";
+/* ---------------- DATA ---------------- */
+var INITIAL_RATES = [
+  {code:"EUR",name:"Evro",buy:117.30,sell:118.10,trend:0.24,up:true},
+  {code:"USD",name:"Američki dolar",buy:98.20,sell:101.20,trend:-0.41,up:false},
+  {code:"CHF",name:"Švajcarski franak",buy:125.00,sell:127.80,trend:0.31,up:true},
+  {code:"GBP",name:"Britanska funta",buy:133.20,sell:136.70,trend:0.18,up:true},
+  {code:"AUD",name:"Australijski dolar",buy:66.40,sell:68.10,trend:-0.12,up:false},
+  {code:"CAD",name:"Kanadski dolar",buy:71.20,sell:73.00,trend:0.09,up:true},
+  {code:"SEK",name:"Švedska kruna",buy:10.45,sell:11.05,trend:-0.05,up:false},
+  {code:"NOK",name:"Norveška kruna",buy:10.10,sell:10.70,trend:0.03,up:true},
+  {code:"DKK",name:"Danska kruna",buy:15.55,sell:16.15,trend:0.07,up:true}
+];
+var CURRENCY_NAMES = {
+  EUR:{sr:"Evro",en:"Euro"}, USD:{sr:"Američki dolar",en:"US dollar"},
+  CHF:{sr:"Švajcarski franak",en:"Swiss franc"}, GBP:{sr:"Britanska funta",en:"British pound"},
+  AUD:{sr:"Australijski dolar",en:"Australian dollar"}, CAD:{sr:"Kanadski dolar",en:"Canadian dollar"},
+  SEK:{sr:"Švedska kruna",en:"Swedish krona"}, NOK:{sr:"Norveška kruna",en:"Norwegian krone"},
+  DKK:{sr:"Danska kruna",en:"Danish krone"}
+};
+var CURRENCIES = ["EUR","USD","CHF","GBP"];
+var EUR_SERIES = [117.10,117.28,117.02,117.35,117.62,117.44,117.81,117.58,117.90,117.66,118.02,117.84,117.45,117.70,117.98,118.18,117.92,117.61,117.83,118.04,117.76,117.99,118.22,117.95,118.10,117.88,118.05,117.92,118.14,117.98];
+
+var DICT = {
+ sr:{
+  logoSub:"Beograd, Zvezdara", navHome:"Početna", navRates:"Kursna lista", navServices:"Usluge", navBlog:"Blog", navContact:"Kontakt", navFaq:"Česta pitanja",
+  navCall:"Pozovite nas", navExperience:"Iskustva klijenata", languageLabel:"Jezik", navInfo:"Korisne informacije", menuSubServices:"Pogledajte sve usluge", menuSubInfo:"Pogledajte sve blog tekstove",
+  heroBadge:"Bez provizije", heroTitle1:"Menjačnica kojoj Beograd", heroTitle2:"veruje od 2008.",
+  heroSub:"Bulevar Kralja Aleksandra 297, Zvezdara, kod Cvetkove pijace. Evri, dolari, franci i funte, bez provizije.",
+  miniStripLabel:"Kursna lista, menjačnica Beograd:",
+  calcTitle:"Kalkulator", calcSell:"Vi prodajete valutu", calcBuy:"Vi kupujete valutu", calcPay:"Vi dajete",
+  calcReceive:"Vi dobijate", calcFee:"Bez provizije", calcUpdated:"Poslednje ažuriranje: danas u",
+  calcNote:"Informativno. Tačan iznos dobijate na šalteru menjačnice PRINCIP.", calcDisclaimer:"Kursna lista je informativnog karaktera.",
+  ratesTitle:"Današnji kursevi na Zvezdari",
+  ratesSub:"Ovo je kursna lista menjačnice PRINCIP na Zvezdari, u Beogradu. Kurs se menja tokom dana. Kurs sa table je kurs koji dobijate na šalteru.",
+  ratesNote:"Za zamenu veću od 2.000 evra, pozovite menjačnicu PRINCIP na", ratesNotePhone:"064 1698978",
+  refresh:"Osvežite kurs", refreshed:"Kurs je osvežen.", currency:"Valuta", buyRate:"Kupovni kurs", sellRate:"Prodajni kurs", trend:"Promena",
+  chartTitle:"EUR / RSD, poslednjih 30 dana", chartHint:"Pređite preko grafikona da vidite vrednost za izabrani dan.",
+  day:"Dan", todayChart:"Danas • 30. dan", ago30:"Pre 30 dana", ago15:"Pre 15 dana", today:"Danas",
+  servicesTitle:"Šta možemo da uradimo za vas", servicesSub:"Šta možete da uradite u menjačnici PRINCIP na Bulevaru Kralja Aleksandra 297, na Zvezdari.",
+  servicesAll:"Sve usluge", blogAll:"Svi tekstovi",
+  expTitle:"Zašto nam se klijenti vraćaju", expSub:"Šta kažu ljudi koji menjaju novac u menjačnici PRINCIP na Zvezdari, u Beogradu.",
+  expAll:"Sva iskustva", ratingLabel:"Prosečna ocena:", ratingCount:"Broj ocena:",
+  expFormTitle:"Ostavite iskustvo", expFormSub:"Napišite ime, ocenu i utisak. Utisak će biti sačuvan i prikazan ostalim posetiocima.",
+  expName:"Ime", expNamePlaceholder:"Vaše ime", expRating:"Ocena", expText:"Utisak", expTextPlaceholder:"Napišite kako je protekla zamena.",
+  expSubmit:"Objavite iskustvo", expSaving:"Čuvanje…", expSaved:"Hvala. Vaš utisak je sačuvan.", expEmpty:"Unesite ime i utisak.",
+  blogTitle:"Dobro je znati pre zamene", blogSub:"Kratki vodiči o kursu i valutama, objašnjeni jednostavno.", minRead:"min čitanja", readMore:"Pročitajte više", readLess:"Prikažite manje",
+  historyTitle:"Kretanje kursa evra", historySub:"Grafikon pokazuje kako se kurs evra kretao u menjačnici PRINCIP u poslednjih 7 i 30 dana.",
+  history7:"7 dana", history30:"30 dana", historyNote:"Vrednosti su informativne. Prikazuju kretanje kupovnog kursa.",
+  contactTitle:"Svratite kod nas na Zvezdaru", contactSub:"Adresa, radno vreme i telefon menjačnice PRINCIP.",
+  directionsTitle:"Kako do nas", tramText:"Tramvaj 2, 6, 7, 12 i 14. Stanica: Cvetkova pijaca. Od stanice 2 minuta peške do menjačnice PRINCIP.",
+  parkingText:"Parking možete pronaći u sporednim ulicama.",
+  addressLabel:"Adresa:", hoursLabel:"Radno vreme:", hoursValue:"Radnim danima 08:00 do 20:00, subotom 09:00 do 15:00, nedeljom zatvoreno.",
+  phoneLabel:"Telefon:", emailLabel:"Email:", openMaps:"Otvorite u Google Maps", mapUnavailable:"Mapa nije dostupna.",
+  openToday20:"Otvoreno danas do 20:00", openToday15:"Otvoreno danas do 15:00", closedNow:"Zatvoreno",
+  faqTitle:"Vi pitate, mi odgovaramo", faqSub:"Odgovori na pitanja koja nam najčešće postavljaju.", questionsAll:"Sva pitanja",
+  footerDesc:"Menjačnica PRINCIP, Beograd.", quickLinks:"Brzi linkovi", hoursTitle:"Radno vreme",
+  hoursFooter1:"Radnim danima: 08:00 do 20:00", hoursFooter2:"Subotom: 09:00 do 15:00", hoursFooter3:"Nedeljom: zatvoreno",
+  hoursFooterNote:"Za proveru radnog vremena, pozovite nas.",
+  footerLegal:"Menjačnica PRINCIP, Bulevar Kralja Aleksandra 297, Beograd, Zvezdara. Menjačnica kod Cvetkove pijace. Postojimo od 2008. godine. MB 61118713. PIB 105472056.",
+  privacyLink:"Politika privatnosti", cookieLink:"Kolačići", settingsLink:"Podešavanja kolačića",
+  nlTitle:"Obaveštenja o kursu", nlText:"Prijavite se da vas obavestimo o povoljnom kursu i akcijama menjačnice PRINCIP.",
+  nlPlaceholder:"Vaš email", nlButton:"Prijavite se",
+  nlConsentPre:"Slažem se da primam obaveštenja i prihvatam ", nlConsentLink:"politiku privatnosti", nlConsentPost:".",
+  nlSuccess:"Hvala! Vaša prijava je zabeležena.", nlErrEmail:"Unesite ispravnu email adresu.", nlErrConsent:"Potrebna je saglasnost za prijavu.",
+  cookieBarText:"Koristimo neophodne kolačiće za rad sajta, a uz vašu saglasnost i marketinške (remarketing) kolačiće. Marketinški se učitavaju tek kada ih prihvatite.",
+  cookieAcceptAll:"Prihvatite sve", cookieNecessaryOnly:"Odbijte sve", cookieSettings:"Podešavanja", cookieMore:"Saznajte više", legalClose:"Zatvorite",
+  consentTitle:"Podešavanja kolačića",
+  consentIntro:"Izaberite koje kolačiće dozvoljavate. Neophodni su uvek uključeni jer bez njih sajt ne radi. Marketinške možete uključiti ili isključiti.",
+  catNecessaryTitle:"Neophodni", catNecessaryDesc:"Potrebni za osnovno funkcionisanje (pamćenje vaše saglasnosti i utisaka koje ostavite).", catAlways:"Uvek uključeno",
+  catMarketingTitle:"Marketing i remarketing", catMarketingDesc:"Kolačići za oglašavanje i remarketing (npr. Google, Meta). Učitavaju se samo uz vašu saglasnost.",
+  consentSave:"Sačuvajte izbor",
+  privacyTitle:"Politika privatnosti",
+  privacyBody:[
+    "Menjačnica PRINCIP poštuje privatnost posetilaca ovog sajta. Ova politika objašnjava koje podatke prikupljamo i kako ih koristimo.",
+    "Podaci koje ostavljate: ako popunite formu „Ostavite iskustvo“, čuvamo ime, ocenu i tekst utiska koji unesete, kako bismo ih prikazali ostalim posetiocima. Ne tražimo osetljive lične podatke i molimo da u utisak ne unosite poverljive informacije.",
+    "Kontakt: kada nas pozovete telefonom ili pošaljete email, te podatke koristimo isključivo da bismo odgovorili na vaš upit.",
+    "Čuvanje: utisci koje ostavite čuvaju se lokalno u vašem pregledaču.",
+    "Marketing i remarketing: uz vašu saglasnost koristimo marketinške kolačiće i alate trećih strana (npr. Google i Meta) kako bismo merili posete i prikazivali vam relevantne oglase na drugim sajtovima i mrežama (remarketing). Ovi kolačići se ne učitavaju dok ih ne prihvatite, a saglasnost možete povući u svakom trenutku preko „Podešavanja kolačića“ u podnožju sajta.",
+    "Email komunikacija: ako nam ostavite email ili se prijavite za obaveštenja, možemo vam slati informacije i ponude; od ovih poruka možete se odjaviti u svakom trenutku.",
+    "Vaša prava: možete tražiti uvid, ispravku, brisanje ili ograničenje obrade svojih podataka, kao i povlačenje saglasnosti, slanjem zahteva na zoran3405@gmail.com.",
+    "Kontakt rukovaoca: Menjačnica PRINCIP, Bulevar Kralja Aleksandra 297, Beograd, Zvezdara. Email: zoran3405@gmail.com. Telefon: +381 64 1698978."
+  ],
+  cookieTitle:"Kolačići (cookies)",
+  cookieBody:[
+    "Ovaj sajt koristi dve vrste kolačića. Neophodni kolačići pamte vašu saglasnost i utiske koje ostavite i uvek su uključeni jer bez njih sajt ne radi.",
+    "Marketinški kolačići (remarketing) služe za oglašavanje i merenje poseta, preko alata trećih strana kao što su Google i Meta. Učitavaju se isključivo ako date saglasnost.",
+    "Svoj izbor možete promeniti ili povući u svakom trenutku preko „Podešavanja kolačića“ u podnožju sajta, ili brisanjem podataka pregledača."
+  ],
+  introEyebrow:"MENJAČNICA", introSlogan:[["Novac","menjate"],["kod","ljudi","kojima","verujete."]], introScroll:"Prevucite nagore", introScrollSub:"Pogledajte današnje kurseve",
+  testimonials:[
+    {text:"Menjam novac u menjačnici PRINCIP već 10 godina. Kurs je uvek isti kao na tabli.",name:"Miloš",meta:"Zvezdara"},
+    {text:"Dolazim iz Nemačke i evre zamenim u menjačnici PRINCIP odmah po dolasku.",name:"Dijana",meta:""},
+    {text:"Naša firma menja novac u menjačnici PRINCIP. Jedan poziv je dovoljan.",name:"Petar",meta:"firma"}
+  ],
+  services:[
+    {title:"Zamena gotovine u Beogradu",teaser:"Donesite gotovinu u evrima, dolarima, francima ili funtama u menjačnicu PRINCIP. Menjačnica PRINCIP vam daje dinare. Možete i obrnuto: dati dinare i dobiti stranu valutu. Zamena u menjačnici PRINCIP traje oko 2 minuta.",more:"Kurs koji vidite na tabli je kurs koji dobijate na šalteru, a menjačnica PRINCIP ne naplaćuje proviziju. Za zamenu do 2.000 evra nije potrebna lična karta. Radno vreme je radnim danima od 08:00 do 20:00 i subotom od 09:00 do 15:00."},
+    {title:"Zamena većeg iznosa",teaser:"Za zamenu veću od 2.000 evra, pozovite menjačnicu PRINCIP dan ranije na 064 1698978. Menjačnica PRINCIP će pripremiti novac za vas.",more:"Za veće iznose preporučujemo da pozovete dan ranije na 064 1698978 kako bi menjačnica PRINCIP pripremila odgovarajuće apoene. Za zamenu preko 2.000 evra potrebna je lična karta, a vaša diskrecija nam je važna."},
+    {title:"Zamena za firme",teaser:"Firme mogu u menjačnici PRINCIP da menjaju gotovinu za poslovanje. Za svaku zamenu menjačnica PRINCIP izdaje potvrdu.",more:"Za svaku zamenu menjačnica PRINCIP izdaje potvrdu koju možete koristiti u knjigovodstvu. Moguća je i redovna saradnja, dovoljan je jedan poziv i novac vas čeka pripremljen."}
+  ],
+  posts:[
+    {date:"10. februar 2026.",title:"Zašto se kurs evra menja?",intro:"Kurs evra se menja jer zavisi od tržišta. Zato je kurs evra danas drugačiji od kursa evra juče.",body:"Kurs evra se menja jer zavisi od tržišta. Zato je kurs evra danas drugačiji od kursa evra juče."},
+    {date:"3. februar 2026.",title:"Razlika između kupovnog, prodajnog i srednjeg kursa",intro:"Kupovni kurs je kurs po kojem menjačnica PRINCIP kupuje valutu od vas. Prodajni kurs je kurs po kojem menjačnica PRINCIP prodaje valutu vama. Srednji kurs je između kupovnog i prodajnog kursa.",body:"Kupovni kurs je kurs po kojem menjačnica PRINCIP kupuje valutu od vas. Prodajni kurs je kurs po kojem menjačnica PRINCIP prodaje valutu vama. Srednji kurs je između kupovnog i prodajnog kursa."}
+  ],
+  faqs:[
+    {q:"Da li mi treba lična karta za zamenu novca?",a:"Za evre i većinu valuta lična karta nije potrebna za uobičajene iznose. Za kupovinu američkih dolara lična karta ili pasoš su obavezni, jer je to pravilo Narodne banke Srbije radi zaštite od falsifikata. Ličnu kartu ponesite i za iznose preko 2.000 evra."},
+    {q:"Da li menjačnica PRINCIP naplaćuje proviziju?",a:"Ne. Kurs koji vidite na tabli je kurs koji dobijate na šalteru. Po važećim propisima, ovlašćeni menjači ne naplaćuju proviziju pri otkupu i prodaji ispravnih evro novčanica."},
+    {q:"Koliki kurs smeju da imaju menjačnice?",a:"Kurs u ovlašćenim menjačnicama kreće se u rasponu od ±1,25% u odnosu na zvanični srednji kurs Narodne banke Srbije. Zato je kurs u menjačnici obično povoljniji nego u bankama, koje nemaju to ograničenje. Menjačnica PRINCIP uvek drži kurs u skladu sa propisima NBS."},
+    {q:"Koje valute mogu da zamenim u menjačnici PRINCIP?",a:"Najčešće menjate evre, dolare, švajcarske franke i britanske funte. Na kursnoj listi su i australijski i kanadski dolar, kao i švedska, norveška i danska kruna. Za dostupnost određene valute pozovite menjačnicu PRINCIP unapred."},
+    {q:"Mogu li da zamenim veći iznos, na primer nekoliko hiljada evra?",a:"Možete. Za iznose preko 2.000 evra preporučujemo da pozovete dan ranije na 064 1698978, kako bi menjačnica PRINCIP pripremila dovoljno gotovine i odgovarajuće apoene. Za veće iznose ponesite ličnu kartu."},
+    {q:"Da li menjačnica PRINCIP menja oštećene ili pocepane novčanice?",a:"Zakon ne obavezuje menjačnice da prihvate oštećen novac, ali menjačnica PRINCIP može da pogleda novčanicu i proceni. Jako oštećene novčanice menjaju banke (ako je sačuvano više od 50% novčanice) ili centralna banka zemlje koja je izdala novac."},
+    {q:"Da li dobijam potvrdu o zameni?",a:"Da. Na vaš zahtev menjačnica PRINCIP izdaje potvrdu o izvršenoj transakciji. Potvrda je posebno korisna firmama za knjigovodstvo."},
+    {q:"Koje je radno vreme? Da li radite subotom i nedeljom?",a:"Menjačnica PRINCIP radi radnim danima od 08:00 do 20:00 i subotom od 09:00 do 15:00. Nedeljom ne radimo. Tokom državnih praznika radno vreme može biti izmenjeno."},
+    {q:"Gde se nalazi menjačnica PRINCIP i gde da parkiram?",a:"Menjačnica PRINCIP je na Bulevaru Kralja Aleksandra 297, na Zvezdari u Beogradu, kod Cvetkove pijace. Parking možete pronaći u sporednim ulicama, a lako se stiže i tramvajem."}
+  ]
+ },
+ en:{
+  logoSub:"Belgrade, Zvezdara", navHome:"Home", navRates:"Exchange Rates", navServices:"Services", navBlog:"Blog", navContact:"Contact", navFaq:"FAQ",
+  navCall:"Call us", navExperience:"Customer reviews", languageLabel:"Language", navInfo:"Useful info", menuSubServices:"See all services", menuSubInfo:"See all blog posts",
+  heroBadge:"No commission", heroTitle1:"The exchange office Belgrade", heroTitle2:"trusts since 2008.",
+  heroSub:"Bulevar Kralja Aleksandra 297, Zvezdara, near Cvetkova pijaca. Euros, dollars, francs and pounds, no commission.",
+  miniStripLabel:"Rate list, exchange office Belgrade:",
+  calcTitle:"Calculator", calcSell:"You sell currency", calcBuy:"You buy currency", calcPay:"You give",
+  calcReceive:"You receive", calcFee:"No commission", calcUpdated:"Last updated: today at",
+  calcNote:"Indicative. You receive the exact amount at the counter of exchange office PRINCIP.", calcDisclaimer:"The rate list is for information only.",
+  ratesTitle:"Today’s rates in Zvezdara",
+  ratesSub:"This is the rate list of exchange office PRINCIP in Zvezdara, Belgrade. The rate changes during the day. The rate on the board is the rate you get at the counter.",
+  ratesNote:"For an exchange over 2,000 euros, call exchange office PRINCIP at", ratesNotePhone:"064 1698978",
+  refresh:"Refresh rates", refreshed:"Rates have been refreshed.", currency:"Currency", buyRate:"Buy rate", sellRate:"Sell rate", trend:"Change",
+  chartTitle:"EUR / RSD, last 30 days", chartHint:"Hover over the chart to see the value for the selected day.",
+  day:"Day", todayChart:"Today • Day 30", ago30:"30 days ago", ago15:"15 days ago", today:"Today",
+  servicesTitle:"What we can do for you", servicesSub:"What you can do at exchange office PRINCIP at Bulevar Kralja Aleksandra 297, in Zvezdara.",
+  servicesAll:"All services", blogAll:"All texts",
+  expTitle:"Why our customers keep coming back", expSub:"What people who exchange money at exchange office PRINCIP in Zvezdara, Belgrade say.",
+  expAll:"All reviews", ratingLabel:"Average rating:", ratingCount:"Number of ratings:",
+  expFormTitle:"Leave a review", expFormSub:"Write your name, rating and review. Your review will be saved and shown to other visitors.",
+  expName:"Name", expNamePlaceholder:"Your name", expRating:"Rating", expText:"Review", expTextPlaceholder:"Write how the exchange went.",
+  expSubmit:"Publish review", expSaving:"Saving…", expSaved:"Thank you. Your review has been saved.", expEmpty:"Enter your name and review.",
+  blogTitle:"Good to know before you exchange", blogSub:"Short guides on rates and currencies, explained simply.", minRead:"min read", readMore:"Read more", readLess:"Show less",
+  historyTitle:"Euro rate movement", historySub:"The chart shows how the euro rate moved at exchange office PRINCIP over the last 7 and 30 days.",
+  history7:"7 days", history30:"30 days", historyNote:"Values are indicative. They show the movement of the buy rate.",
+  contactTitle:"Drop by in Zvezdara", contactSub:"Address, working hours and phone of exchange office PRINCIP.",
+  directionsTitle:"How to get here", tramText:"Trams 2, 6, 7, 12 and 14. Stop: Cvetkova pijaca. From the stop, it is 2 minutes on foot to exchange office PRINCIP.",
+  parkingText:"You can find parking in the side streets.",
+  addressLabel:"Address:", hoursLabel:"Working hours:", hoursValue:"Weekdays 08:00 to 20:00, Saturdays 09:00 to 15:00, Sundays closed.",
+  phoneLabel:"Phone:", emailLabel:"Email:", openMaps:"Open in Google Maps", mapUnavailable:"Map is not available.",
+  openToday20:"Open today until 20:00", openToday15:"Open today until 15:00", closedNow:"Closed",
+  faqTitle:"You ask, we answer", faqSub:"Answers to the questions we are asked most often.", questionsAll:"All questions",
+  footerDesc:"Exchange Office PRINCIP, Belgrade.", quickLinks:"Quick links", hoursTitle:"Working hours",
+  hoursFooter1:"Weekdays: 08:00 to 20:00", hoursFooter2:"Saturdays: 09:00 to 15:00", hoursFooter3:"Sundays: closed",
+  hoursFooterNote:"To check working hours, call us.",
+  footerLegal:"Exchange Office PRINCIP, Bulevar Kralja Aleksandra 297, Belgrade, Zvezdara. Exchange office near Cvetkova pijaca. Existing since 2008. MB 61118713. PIB 105472056.",
+  privacyLink:"Privacy policy", cookieLink:"Cookies", settingsLink:"Cookie settings",
+  nlTitle:"Exchange rate updates", nlText:"Subscribe and we will let you know about favourable rates and offers from exchange office PRINCIP.",
+  nlPlaceholder:"Your email", nlButton:"Subscribe",
+  nlConsentPre:"I agree to receive updates and accept the ", nlConsentLink:"privacy policy", nlConsentPost:".",
+  nlSuccess:"Thank you! Your subscription has been recorded.", nlErrEmail:"Please enter a valid email address.", nlErrConsent:"Consent is required to subscribe.",
+  cookieBarText:"We use essential cookies to run the site and, with your consent, marketing (remarketing) cookies. Marketing cookies load only after you accept them.",
+  cookieAcceptAll:"Accept all", cookieNecessaryOnly:"Reject all", cookieSettings:"Settings", cookieMore:"Learn more", legalClose:"Close",
+  consentTitle:"Cookie settings",
+  consentIntro:"Choose which cookies you allow. Essential cookies are always on because the site cannot work without them. You can turn marketing cookies on or off.",
+  catNecessaryTitle:"Essential", catNecessaryDesc:"Needed for basic functionality (remembering your consent and the reviews you leave).", catAlways:"Always on",
+  catMarketingTitle:"Marketing and remarketing", catMarketingDesc:"Advertising and remarketing cookies (e.g. Google, Meta). They load only with your consent.",
+  consentSave:"Save choice",
+  privacyTitle:"Privacy policy",
+  privacyBody:[
+    "Exchange office PRINCIP respects the privacy of visitors to this website. This policy explains what data we collect and how we use it.",
+    "Data you provide: if you fill in the “Leave a review” form, we store the name, rating and review text you enter, in order to show them to other visitors. We do not request sensitive personal data, and please do not include confidential information in your review.",
+    "Contact: when you call us or send an email, we use that data solely to answer your enquiry.",
+    "Storage: the reviews you leave are stored locally in your browser.",
+    "Marketing and remarketing: with your consent, we use marketing cookies and third-party tools (e.g. Google and Meta) to measure visits and show you relevant ads on other sites and networks (remarketing). These cookies do not load until you accept them, and you can withdraw consent at any time via “Cookie settings” in the site footer.",
+    "Email communication: if you give us your email or subscribe to updates, we may send you information and offers; you can unsubscribe at any time.",
+    "Your rights: you may request access, correction, deletion or restriction of processing of your data, and withdraw consent, by writing to zoran3405@gmail.com.",
+    "Controller contact: Exchange office PRINCIP, Bulevar Kralja Aleksandra 297, Belgrade, Zvezdara. Email: zoran3405@gmail.com. Phone: +381 64 1698978."
+  ],
+  cookieTitle:"Cookies",
+  cookieBody:[
+    "This site uses two types of cookies. Essential cookies remember your consent and the reviews you leave, and are always on because the site cannot work without them.",
+    "Marketing (remarketing) cookies are used for advertising and measuring visits, via third-party tools such as Google and Meta. They load only if you give consent.",
+    "You can change or withdraw your choice at any time via “Cookie settings” in the site footer, or by clearing your browser data."
+  ],
+  introEyebrow:"EXCHANGE OFFICE", introSlogan:[["You","exchange","money"],["with","people","you","trust."]], introScroll:"Swipe up", introScrollSub:"See today's rates",
+  testimonials:[
+    {text:"I have exchanged money at exchange office PRINCIP for 10 years. The rate is always the same as on the board.",name:"Miloš",meta:"Zvezdara"},
+    {text:"I arrive from Germany and exchange euros at exchange office PRINCIP right after arrival.",name:"Dijana",meta:""},
+    {text:"Our company exchanges money at exchange office PRINCIP. One call is enough.",name:"Petar",meta:"company"}
+  ],
+  services:[
+    {title:"Cash exchange in Belgrade",teaser:"Bring cash in euros, dollars, francs or pounds to exchange office PRINCIP. Exchange office PRINCIP gives you dinars. You can also do the reverse: give dinars and receive foreign currency. The exchange at exchange office PRINCIP takes about 2 minutes.",more:"The rate you see on the board is the rate you get at the counter, and exchange office PRINCIP charges no commission. No ID is required for exchanges up to 2,000 euros. Working hours are weekdays 08:00 to 20:00 and Saturdays 09:00 to 15:00."},
+    {title:"Larger amount exchange",teaser:"For an exchange over 2,000 euros, call exchange office PRINCIP one day earlier at 064 1698978. Exchange office PRINCIP will prepare the money for you.",more:"For larger amounts we recommend calling a day earlier at 064 1698978 so exchange office PRINCIP can prepare the right denominations. An ID is required for exchanges over 2,000 euros, and your discretion matters to us."},
+    {title:"Exchange for companies",teaser:"Companies can exchange cash at exchange office PRINCIP for business. For every exchange, exchange office PRINCIP issues a confirmation.",more:"For every exchange, exchange office PRINCIP issues a confirmation you can use in your accounting. Regular cooperation is possible, one call is enough and the money is prepared and waiting."}
+  ],
+  posts:[
+    {date:"10 February 2026.",title:"Why does the euro rate change?",intro:"The euro rate changes because it depends on the market. That is why today’s euro rate is different from yesterday’s euro rate.",body:"The euro rate changes because it depends on the market. That is why today’s euro rate is different from yesterday’s euro rate."},
+    {date:"3 February 2026.",title:"The difference between buy, sell and middle rates",intro:"The buy rate is the rate at which exchange office PRINCIP buys currency from you. The sell rate is the rate at which exchange office PRINCIP sells currency to you. The middle rate is between the buy and sell rates.",body:"The buy rate is the rate at which exchange office PRINCIP buys currency from you. The sell rate is the rate at which exchange office PRINCIP sells currency to you. The middle rate is between the buy and sell rates."}
+  ],
+  faqs:[
+     {q:"Do I need an ID to exchange money?",a:"For euros and most currencies, no ID is needed for ordinary amounts. To buy US dollars, an ID or passport is mandatory, a National Bank of Serbia rule to protect against counterfeits. Bring an ID for amounts over 2,000 euros too."},
+     {q:"Does exchange office PRINCIP charge commission?",a:"No. The rate you see on the board is the rate you get at the counter. Under current regulations, authorised dealers charge no commission when buying and selling valid euro banknotes."},
+     {q:"What rate are exchange offices allowed to set?",a:"Rates at authorised exchange offices stay within ±1.25% of the official middle rate of the National Bank of Serbia. That is why an exchange office is usually more favourable than a bank, which has no such limit. PRINCIP always keeps its rate within NBS rules."},
+     {q:"Which currencies can I exchange at PRINCIP?",a:"Most often euros, dollars, Swiss francs and British pounds. The rate list also includes the Australian and Canadian dollar, and the Swedish, Norwegian and Danish krone. Call PRINCIP ahead to check availability of a specific currency."},
+     {q:"Can I exchange a larger amount, for example several thousand euros?",a:"Yes. For amounts over 2,000 euros we recommend calling a day earlier at 064 1698978 so PRINCIP can prepare enough cash and the right denominations. Bring an ID for larger amounts."},
+     {q:"Does PRINCIP exchange damaged or torn banknotes?",a:"The law does not oblige exchange offices to accept damaged money, but PRINCIP can look at the banknote and assess it. Badly damaged notes are exchanged by banks (if more than 50% of the note remains) or by the central bank of the issuing country."},
+     {q:"Do I get a receipt for the exchange?",a:"Yes. On request, PRINCIP issues a confirmation of the completed transaction. The receipt is especially useful for companies and their accounting."},
+     {q:"What are your working hours? Are you open on weekends?",a:"PRINCIP works weekdays from 08:00 to 20:00 and Saturdays from 09:00 to 15:00. We are closed on Sundays. Working hours may change on public holidays."},
+     {q:"Where is PRINCIP located and where can I park?",a:"PRINCIP is at Bulevar Kralja Aleksandra 297, in Zvezdara, Belgrade, near Cvetkova pijaca. You can find parking in the side streets, and it is easy to reach by tram."}
+   ]
+ }
+};
+
+/* ---------------- ICONS ---------------- */
+function ic(name,size){
+  size = size||18;
+  var p = {
+    phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    menu:'<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+    x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    chevron:'<polyline points="6 9 12 15 18 9"/>',
+    banknote:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+    wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+    mappin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>',
+    nav:'<polygon points="3 11 22 2 13 21 11 13 3 11"/>',
+    up:'<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
+    down:'<line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/>',
+    arrow:'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+    star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+    trending:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+    swap:'<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+    building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>'
+  };
+  var fillStar = name==='star-fill';
+  var body = fillStar ? p.star : p[name];
+  var fill = fillStar ? 'currentColor' : 'none';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+fill+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
+}
+
+/* ---------------- HELPERS ---------------- */
+var NBSP=" ";
+function fmt(n,d){ if(d===undefined)d=2; return Number(n).toLocaleString("sr-RS",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function pad(n){ return String(n).padStart(2,"0"); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function keepTogether(s){
+  return String(s)
+    .replace(/Bulevar Kralja Aleksandra 297/g,"Bulevar"+NBSP+"Kralja"+NBSP+"Aleksandra"+NBSP+"297")
+    .replace(/Menjačnica PRINCIP/g,"Menjačnica"+NBSP+"PRINCIP")
+    .replace(/Exchange office PRINCIP/g,"Exchange"+NBSP+"office"+NBSP+"PRINCIP")
+    .replace(/Exchange Office PRINCIP/g,"Exchange"+NBSP+"Office"+NBSP+"PRINCIP")
+    .replace(/Cvetkov(a|e) pijac(a|e)/g,function(m){return m.replace(" ",NBSP);})
+    .replace(/064 1698978/g,"064"+NBSP+"1698978");
+}
+function reduced(){ return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+/* ---------------- STATE ---------------- */
+var S = {
+  page:"home", lang:"sr", mode:"sell", currency:"EUR", payAmount:"1000",
+  rates: INITIAL_RATES.map(function(r){return Object.assign({},r);}),
+  updatedAt:"09:00", refreshMsg:"",
+  openFaq:0, openPost:null, openSvc:null, openSub:null, historyDays:30,
+  menuOpen:false, hoverIdx:null, flash:{},
+  experiences:[],
+  expName:"", expText:"", expRating:5, expStatus:"", expError:"",
+  introPhase: reduced() ? "gone" : "show",
+  scrolled:false,
+  consentSet:false, marketing:false, modal:null,
+  nlEmail:"", nlConsent:false, nlStatus:"", nlError:""
+};
+function t(){ return DICT[S.lang]; }
+
+/* localStorage reviews (replaces the backend records API) */
+var LS_KEY="princip_iskustva";
+function loadExperiences(){ try{ var raw=localStorage.getItem(LS_KEY); S.experiences = raw? JSON.parse(raw):[]; }catch(e){ S.experiences=[]; } }
+function saveExperiences(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S.experiences)); }catch(e){} }
+var NL_KEY="princip_newsletter";
+function saveNewsletter(email){ try{ var raw=localStorage.getItem(NL_KEY); var a=raw?JSON.parse(raw):[]; a.push({email:email, ts:Date.now()}); localStorage.setItem(NL_KEY, JSON.stringify(a)); }catch(e){} }
+function submitNewsletter(){
+  var emailEl=document.getElementById("nl-email"), consentEl=document.getElementById("nl-consent");
+  var email=(emailEl?emailEl.value:"").trim();
+  S.nlEmail=email; S.nlConsent=consentEl?consentEl.checked:false;
+  if(!/.+@.+\..+/.test(email)){ S.nlError=t().nlErrEmail; S.nlStatus=""; render(); return; }
+  if(!S.nlConsent){ S.nlError=t().nlErrConsent; S.nlStatus=""; render(); return; }
+  saveNewsletter(email);
+  S.nlEmail=""; S.nlConsent=false; S.nlError=""; S.nlStatus=t().nlSuccess;
+  render();
+}
+var COOKIE_KEY="princip_consent";
+function loadConsent(){
+  try{ var raw=localStorage.getItem(COOKIE_KEY); if(raw){ var c=JSON.parse(raw); S.consentSet=true; S.marketing=!!c.marketing; } }
+  catch(e){ S.consentSet=false; S.marketing=false; }
+}
+function saveConsent(marketing){
+  S.marketing=!!marketing; S.consentSet=true;
+  try{ localStorage.setItem(COOKIE_KEY, JSON.stringify({marketing:S.marketing, ts:Date.now()})); }catch(e){}
+  S.modal=null;
+  render();
+  applyConsent();
+}
+/* Marketing/remarketing skripte se učitavaju SAMO uz saglasnost. */
+var marketingLoaded=false;
+function applyConsent(){
+  if(S.marketing && !marketingLoaded){ marketingLoaded=true; loadMarketing(); }
+}
+function loadMarketing(){
+  /* ====== OVDE IDU MARKETING / REMARKETING SKRIPTE ======
+     Pokreće se tek kada posetilac prihvati marketinške kolačiće.
+     Primeri (otkomentarisati i uneti svoje ID-jeve):
+
+     // Google Ads / Analytics (gtag):
+     // var s=document.createElement("script"); s.async=true;
+     // s.src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX";
+     // document.head.appendChild(s);
+     // window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments);}
+     // gtag("js", new Date()); gtag("config","G-XXXXXXX");
+
+     // Meta (Facebook) Pixel:
+     // !function(f,b,e,v,n,t,s){ ... standardni Meta Pixel snippet ... }(...);
+     // fbq("init","PIXEL_ID"); fbq("track","PageView");
+  ====================================================== */
+  try{ window.dispatchEvent(new CustomEvent("princip:marketing-consent")); }catch(e){}
+}
+
+/* ---------------- COMPUTED ---------------- */
+function curRate(){ return S.rates.find(function(r){return r.code===S.currency;}) || S.rates[0]; }
+function receiveNum(){ var r=curRate(); var pay=parseFloat(String(S.payAmount).replace(",",".")) || 0; return S.mode==="sell" ? pay*r.buy : pay/r.sell; }
+function rateText(){ var r=curRate(); return S.mode==="sell" ? ("1 "+S.currency+" = "+fmt(r.buy)+" RSD") : ("1 "+S.currency+" = "+fmt(r.sell)+" RSD"); }
+function openInfo(){
+  var now=new Date(), d=now.getDay(), h=now.getHours()+now.getMinutes()/60;
+  var isOpen=(d>=1&&d<=5&&h>=8&&h<20)||(d===6&&h>=9&&h<15);
+  var label = d===6 ? t().openToday15 : t().openToday20;
+  return {isOpen:isOpen, label:isOpen?label:t().closedNow};
+}
+
+/* ---------------- CHART PATHS ---------------- */
+function mainChart(){
+  var W=720,H=190, mn=Math.min.apply(null,EUR_SERIES)-0.25, mx=Math.max.apply(null,EUR_SERIES)+0.25;
+  var pts=EUR_SERIES.map(function(v,i){ return [ (i/29)*(W-20)+10, H-22-((v-mn)/(mx-mn))*(H-52) ]; });
+  var line=pts.map(function(p,i){ return (i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" ");
+  return {W:W,H:H,pts:pts,line:line};
+}
+function miniChart(days){
+  var series=EUR_SERIES.slice(-days);
+  var W=320,H=110, mn=Math.min.apply(null,series)-0.25, mx=Math.max.apply(null,series)+0.25;
+  var pts=series.map(function(v,i){ return [ (i/Math.max(1,series.length-1))*(W-16)+8, H-14-((v-mn)/(mx-mn))*(H-30) ]; });
+  var line=pts.map(function(p,i){ return (i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" ");
+  return {W:W,H:H,pts:pts,line:line,first:series[0],last:series[series.length-1]};
+}
+
+/* ---------------- RENDER PIECES ---------------- */
+function langSwitcher(){
+  return '<div class="lang" role="group" aria-label="'+esc(t().languageLabel)+'">'+
+    '<button data-act="lang" data-v="sr" class="'+(S.lang==="sr"?"on":"")+'" aria-pressed="'+(S.lang==="sr")+'" aria-label="Srpski">SR</button>'+
+    '<span class="sep" aria-hidden="true">|</span>'+
+    '<button data-act="lang" data-v="en" class="'+(S.lang==="en"?"on":"")+'" aria-pressed="'+(S.lang==="en")+'" aria-label="English">EN</button>'+
+  '</div>';
+}
+function sectionCta(label,page){
+  return '<div class="sec-cta"><a href="#" class="btn btn-navy" data-act="goto" data-page="'+(page||"home")+'">'+esc(label)+'</a></div>';
+}
+function miniRate(code){ return S.rates.find(function(r){return r.code===code;}); }
+
+function calcHTML(){
+  var r=curRate();
+  var payField = S.mode==="sell"
+    ? '<select class="field-cur" data-act="currency" aria-label="Valuta koju dajete">'+CURRENCIES.map(function(c){return '<option '+(c===S.currency?"selected":"")+'>'+c+'</option>';}).join("")+'</select>'
+    : '<span class="suffix">RSD</span>';
+  var outField = S.mode==="sell"
+    ? '<span class="suffix">RSD</span>'
+    : '<select class="field-cur" data-act="currency" aria-label="Valuta koju dobijate">'+CURRENCIES.map(function(c){return '<option '+(c===S.currency?"selected":"")+'>'+c+'</option>';}).join("")+'</select>';
+  return ''+
+  '<div class="card calc" id="kalkulator">'+
+    '<div class="calc-head"><div><p class="k">'+esc(t().calcTitle)+'</p><p class="v num" id="calc-head-rate">1 EUR = '+fmt(r.buy)+' RSD</p></div></div>'+
+    '<div class="calc-body">'+
+      '<div class="toggle">'+
+        '<button data-act="mode" data-v="sell" class="'+(S.mode==="sell"?"on":"")+'">'+esc(t().calcSell)+'</button>'+
+        '<button data-act="mode" data-v="buy" class="'+(S.mode==="buy"?"on":"")+'">'+esc(t().calcBuy)+'</button>'+
+      '</div>'+
+      '<label class="field-lab">'+esc(t().calcPay)+'</label>'+
+      '<div class="field">'+
+        '<input id="pay-input" class="num" inputmode="decimal" value="'+esc(S.payAmount)+'" aria-label="Iznos koji dajete" />'+payField+
+      '</div>'+
+      '<div class="calc-mid"><span class="hr"></span><span class="dot">'+ic("down",16)+'</span><span id="rate-text">'+esc(rateText())+'</span><span class="hr"></span></div>'+
+      '<label class="field-lab">'+esc(t().calcReceive)+'</label>'+
+      '<div class="field-out"><div class="val num" id="receive-val">'+fmt(receiveNum(), S.mode==="sell"?0:2)+'</div>'+outField+'</div>'+
+      '<div class="calc-meta"><span>'+esc(t().calcFee)+'</span><span>'+esc(t().calcUpdated)+' <b class="num" id="updated-at">'+esc(S.updatedAt)+'</b></span></div>'+
+      '<p class="calc-note">'+keepTogether(esc(t().calcNote))+'</p>'+
+      '<p class="calc-disc">'+esc(t().calcDisclaimer)+'</p>'+
+    '</div>'+
+  '</div>';
+}
+
+var BILLS=[
+  {l:5,s:58,d:13,dl:-2,r:200,dx:20,sym:"€",c:"#099F67"},
+  {l:19,s:44,d:16,dl:-7,r:-180,dx:-15,sym:"$",c:"#0E2340"},
+  {l:33,s:66,d:11,dl:-4,r:240,dx:10,sym:"€",c:"#099F67"},
+  {l:47,s:40,d:15,dl:-9,r:160,dx:-20,sym:"£",c:"#ffbf3d"},
+  {l:61,s:54,d:12,dl:-1,r:-220,dx:24,sym:"€",c:"#0E2340"},
+  {l:75,s:48,d:17,dl:-6,r:190,dx:-10,sym:"$",c:"#099F67"},
+  {l:89,s:60,d:10,dl:-3,r:-200,dx:14,sym:"€",c:"#099F67"},
+  {l:13,s:38,d:18,dl:-11,r:210,dx:-18,sym:"CHF",c:"#0E2340"},
+  {l:41,s:50,d:14,dl:-8,r:-170,dx:12,sym:"£",c:"#099F67"},
+  {l:69,s:42,d:19,dl:-5,r:230,dx:-22,sym:"$",c:"#ffbf3d"},
+  {l:55,s:64,d:12,dl:-13,r:-210,dx:18,sym:"€",c:"#099F67"}
+];
+function billSVG(sym,c){
+  var fs = sym.length>1 ? 6.5 : 12;
+  return '<svg viewBox="0 0 64 38" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+    '<rect x="1.5" y="1.5" width="61" height="35" rx="7" fill="'+c+'" fill-opacity=".12" stroke="'+c+'" stroke-opacity=".55" stroke-width="1.5"/>'+
+    '<circle cx="32" cy="19" r="8.5" fill="none" stroke="'+c+'" stroke-opacity=".5" stroke-width="1.5"/>'+
+    '<text x="32" y="'+(19+fs*0.36)+'" text-anchor="middle" font-family="Sora, sans-serif" font-size="'+fs+'" font-weight="800" fill="'+c+'" fill-opacity=".85">'+sym+'</text>'+
+    '<circle cx="9" cy="9" r="2" fill="'+c+'" fill-opacity=".4"/><circle cx="55" cy="29" r="2" fill="'+c+'" fill-opacity=".4"/>'+
+  '</svg>';
+}
+var BILLS_LIGHT = BILLS.map(function(b){
+  var c = b.c==="#0E2340" ? "#ffffff" : (b.c==="#ffbf3d" ? "#ffd27a" : "#56CCA0");
+  return Object.assign({}, b, {c:c});
+});
+var _moneyFallCache={};
+function moneyFallHTML(variant){
+  if(reduced()) return "";
+  var key=variant||"hero";
+  if(_moneyFallCache[key]) return _moneyFallCache[key];
+  var bills = key==="intro" ? BILLS_LIGHT : BILLS;
+  var cls = "money-fall"+(key==="intro"?" mf-intro":"");
+  var ext = bills.concat(bills.map(function(b){ return Object.assign({},b,{l:(b.l+6)%100, d:Math.max(8,b.d*0.85), dl:b.dl-5, s:Math.max(26,Math.round(b.s*0.82))}); }));
+  var fall = ext.map(function(b){
+    return '<span class="bill" style="left:'+b.l+'%;width:'+b.s+'px">'+
+      '<span class="bill-inner" style="animation-duration:'+b.d+'s;animation-delay:'+b.dl+'s;--rot:'+b.r+'deg;--dx:'+b.dx+'px">'+billSVG(b.sym,b.c)+'</span></span>';
+  }).join("");
+  var follow = "";
+  _moneyFallCache[key] = '<div class="'+cls+'" aria-hidden="true">'+ fall + follow +'</div>';
+  return _moneyFallCache[key];
+}
+function heroHTML(){
+  return '<section class="snap s-hero" id="top-sec">'+ moneyFallHTML() +'<div class="wrap"><div class="hero-grid">'+
+    '<div>'+
+      '<p class="eyebrow">'+esc(t().heroBadge)+'</p>'+
+      '<h1 class="hero-title"><span class="l">'+keepTogether(esc(t().heroTitle1))+'</span><span class="l keep">'+keepTogether(esc(t().heroTitle2)).replace(/ - /g,NBSP+"-"+NBSP)+'</span></h1>'+
+      '<p class="hero-p">'+keepTogether(esc(t().heroSub))+'</p>'+
+      '<div class="mini-strip"><span class="lab">'+esc(t().miniStripLabel)+'</span>'+
+        (miniRate("EUR")?'<span class="num">EUR <b>'+fmt(miniRate("EUR").buy)+'</b> / <b>'+fmt(miniRate("EUR").sell)+'</b></span>':"")+
+        '<span class="vl" aria-hidden="true">|</span>'+
+        (miniRate("USD")?'<span class="num">USD <b>'+fmt(miniRate("USD").buy)+'</b> / <b>'+fmt(miniRate("USD").sell)+'</b></span>':"")+
+        '<span class="vl" aria-hidden="true">|</span>'+
+        (miniRate("CHF")?'<span class="num">CHF <b>'+fmt(miniRate("CHF").buy)+'</b> / <b>'+fmt(miniRate("CHF").sell)+'</b></span>':"")+
+      '</div>'+
+    '</div>'+
+    calcHTML()+
+  '</div></div></section>';
+}
+
+function tickerHTML(){
+  var items = S.lang==="sr"
+    ? ["Menjačnica Beograd, Zvezdara","Postojimo od 2008.","Bez provizije","Bulevar Kralja Aleksandra 297","Kurs sa table važi i na šalteru","Zamena evra Beograd","Kurs evra","Kurs dolara","Kurs franka","Kurs funte","Zamena gotovine","Postojimo od 2008."]
+    : ["Exchange Office Belgrade, Zvezdara","Existing since 2008.","No commission","Bulevar Kralja Aleksandra 297","The rate on the board applies at the counter","Euro exchange Belgrade","Euro rate","Dollar rate","Franc rate","Pound rate","Cash exchange","Existing since 2008."];
+  var block='<span class="ticker-block">'+items.map(function(it){return '<span class="ticker-item">'+esc(it)+'</span><span class="ticker-sep" aria-hidden="true">•</span>';}).join("")+'</span>';
+  return '<div class="ticker" aria-hidden="true"><div class="ticker-track">'+block+block+'</div></div>';
+}
+
+function ratesHTML(){
+  var rows = S.rates.map(function(r){
+    var fl = S.flash[r.code]==="up"?"flash-up":S.flash[r.code]==="down"?"flash-down":"";
+    return '<tr class="'+(r.code==="EUR"?"eur ":"")+fl+'">'+
+      '<td><span class="ccode">'+r.code+'</span><b>'+r.code+'</b><span class="cname">'+esc(CURRENCY_NAMES[r.code]?CURRENCY_NAMES[r.code][S.lang]:r.name)+'</span></td>'+
+      '<td class="r num">'+fmt(r.buy)+'</td>'+
+      '<td class="r num">'+fmt(r.sell)+'</td>'+
+      '<td class="r"><span class="trend '+(r.up?"up":"down")+'"><span class="trend-pulse">'+ic(r.up?"up":"down",14)+'</span>'+(r.up?"+":"−")+fmt(r.trend)+'%</span></td>'+
+    '</tr>';
+  }).join("");
+  var c=mainChart();
+  var grid=[0,1,2,3].map(function(i){return '<line x1="0" x2="720" y1="'+(28+i*46)+'" y2="'+(28+i*46)+'" stroke="var(--line)" stroke-dasharray="3 5"/>';}).join("");
+  var marker = '<g><circle cx="'+c.pts[29][0]+'" cy="'+c.pts[29][1]+'" r="6" fill="#0E2340"/><circle cx="'+c.pts[29][0]+'" cy="'+c.pts[29][1]+'" r="3" fill="#fff"/></g>';
+  return '<section class="snap s-gray" id="kursna-lista" style="scroll-margin-top:70px"><div class="wrap">'+
+    '<div class="rate-head"><div><h2 class="sec-title rates-title">'+esc(t().ratesTitle)+'</h2><p class="sec-sub">'+keepTogether(esc(t().ratesSub))+'</p></div>'+
+      '<button class="btn btn-navy" data-act="refresh" style="width:fit-content">'+ic("refresh",16)+' '+esc(t().refresh)+'</button></div>'+
+    (S.refreshMsg?'<p style="margin-top:12px;font-weight:700;color:var(--green-dark)">'+esc(S.refreshMsg)+'</p>':"")+
+    '<div style="margin-top:20px;display:flex;flex-direction:column;gap:20px">'+
+      '<div class="card" style="overflow:hidden"><div class="table-wrap"><table class="rates">'+
+        '<thead><tr><th>'+esc(t().currency)+'</th><th class="r">'+esc(t().buyRate)+'</th><th class="r">'+esc(t().sellRate)+'</th><th class="r">'+esc(t().trend)+'</th></tr></thead>'+
+        '<tbody>'+rows+'</tbody></table></div></div>'+
+      '<p class="rates-note">'+esc(t().ratesNote)+' <a href="tel:+381641698978">'+keepTogether(esc(t().ratesNotePhone))+'</a>.</p>'+
+      '<div class="card chart-card" id="chart-card">'+
+        '<div class="chart-top"><div><h3>'+ic("trending",20)+' '+esc(t().chartTitle)+'</h3><p class="sec-sub" style="margin-top:4px">'+esc(t().chartHint)+'</p></div>'+
+          '<div class="chart-read" style="text-align:right"><div class="big num" id="chart-read-val">'+fmt(EUR_SERIES[29])+' RSD</div><div class="sm" id="chart-read-lab">'+esc(t().todayChart)+'</div></div></div>'+
+        '<div style="margin-top:16px;overflow-x:auto"><svg id="main-chart" viewBox="0 0 720 190" style="min-width:560px;width:100%" role="img" aria-label="'+esc(t().chartTitle)+'">'+
+          grid+
+          '<path id="chart-area" class="chart-area" d="'+c.line+' L710,180 L10,180 Z" fill="rgba(9,159,103,.12)"/>'+
+          '<path id="chart-stroke" class="chart-line" d="'+c.line+'" fill="none" stroke="#099F67" stroke-width="3" stroke-linecap="round"/>'+
+          '<g id="chart-marker">'+marker+'</g>'+
+        '</svg></div>'+
+        '<div class="chart-x"><span>'+esc(t().ago30)+'</span><span>'+esc(t().ago15)+'</span><span>'+esc(t().today)+'</span></div>'+
+      '</div>'+
+    '</div></div></section>';
+}
+
+function serviceCardsHTML(){
+  var svcIcons=["swap","coins","building"];
+  return t().services.map(function(sv,i){
+    var open=S.openSvc===i;
+    return '<article class="card lift svc'+(open?' open':'')+'" data-act="svc" data-v="'+i+'" role="button" tabindex="0" aria-expanded="'+open+'">'+
+      '<span class="svc-ic">'+ic(svcIcons[i]||"banknote",26)+'</span>'+
+      '<span class="n num">0'+(i+1)+'</span>'+
+      '<h3>'+esc(sv.title)+'</h3>'+
+      '<p>'+keepTogether(esc(sv.teaser))+'</p>'+
+      (open&&sv.more?'<p class="svc-full">'+keepTogether(esc(sv.more))+'</p>':'')+
+      '<span class="more">'+(open?esc(t().readLess):esc(t().readMore))+' '+ic("arrow",16)+'</span>'+
+    '</article>';
+  }).join("");
+}
+function servicesHTML(){
+  var cards=serviceCardsHTML();
+  return '<section class="snap s-white" id="usluge"><div class="wrap">'+
+    '<h2 class="sec-title">'+esc(t().servicesTitle)+'</h2><p class="sec-sub">'+keepTogether(esc(t().servicesSub))+'</p>'+
+    '<div class="grid-3" style="margin-top:24px">'+cards+'</div>'+sectionCta(t().servicesAll,"usluge")+'</div></section>';
+}
+
+function starsRow(n,size){ var s=""; for(var i=0;i<5;i++){ s+='<span style="color:var(--gold)">'+ic((i<n?"star-fill":"star"),size||18)+'</span>'; } return s; }
+
+function tstCardsHTML(){
+  return t().testimonials.map(function(it){
+    return '<article class="card lift tst"><div class="stars" aria-label="Ocena: 5 od 5">'+starsRow(5,18)+'</div>'+
+      '<p>“'+esc(it.text)+'”</p><div class="by"><p class="nm">'+esc(it.name)+'</p>'+(it.meta?'<p class="mt">'+esc(it.meta)+'</p>':"")+'</div></article>';
+  }).join("");
+}
+function ratingBarHTML(){
+  return '<div class="rating-bar"><span class="stars" aria-hidden="true">'+starsRow(5,17)+'</span>'+
+    '<p><span>'+esc(t().ratingLabel)+' <span class="num" id="rating-avg">4,9</span> / 5</span> <span class="cnt">• '+esc(t().ratingCount)+' <span class="num" id="rating-cnt">214</span></span></p></div>';
+}
+function expFormHTML(){
+  var pick=[1,2,3,4,5].map(function(n){return '<button data-act="exp-rating" data-v="'+n+'" class="'+(S.expRating===n?"on":"")+'" aria-pressed="'+(S.expRating===n)+'">'+n+' ★</button>';}).join("");
+  return '<div class="card form-card">'+
+    '<h3>'+esc(t().expFormTitle)+'</h3><p class="sec-sub" style="margin-top:4px">'+esc(t().expFormSub)+'</p>'+
+    '<div class="form-grid" style="margin-top:8px">'+
+      '<div><label class="field-lab" style="margin-top:8px">'+esc(t().expName)+'</label><input id="exp-name" class="inp" value="'+esc(S.expName)+'" placeholder="'+esc(t().expNamePlaceholder)+'" /></div>'+
+      '<div><label class="field-lab" style="margin-top:8px">'+esc(t().expRating)+'</label><div class="rate-pick">'+pick+'</div></div>'+
+    '</div>'+
+    '<label class="field-lab">'+esc(t().expText)+'</label>'+
+    '<textarea id="exp-text" class="inp" rows="2" placeholder="'+esc(t().expTextPlaceholder)+'">'+esc(S.expText)+'</textarea>'+
+    (S.expError?'<p style="margin-top:16px;font-size:14px;font-weight:700;color:var(--danger)">'+esc(S.expError)+'</p>':"")+
+    (S.expStatus?'<p style="margin-top:16px;font-size:14px;font-weight:700;color:var(--green-dark)">'+esc(S.expStatus)+'</p>':"")+
+    '<button data-act="exp-submit" class="btn btn-navy" style="margin-top:16px">'+esc(t().expSubmit)+'</button>'+
+  '</div>';
+}
+function userListHTML(){
+  return S.experiences.length ? '<div class="grid-3m" style="margin-top:20px">'+S.experiences.map(function(it){
+      return '<article class="card lift" style="padding:20px"><div class="stars" aria-label="Ocena: '+it.rating+' od 5">'+starsRow(it.rating,16)+'</div>'+
+        '<p style="margin-top:12px;line-height:1.6;overflow-wrap:anywhere">“'+esc(it.text)+'”</p><p style="margin-top:16px;font-weight:800;overflow-wrap:anywhere">'+esc(it.name)+'</p></article>';
+    }).join("")+'</div>' : "";
+}
+function reviewsHTML(){
+  return '<section class="snap s-mint" id="iskustvo"><div class="wrap">'+
+    '<h2 class="sec-title" style="max-width:620px">'+esc(t().expTitle)+'</h2><p class="sec-sub">'+keepTogether(esc(t().expSub))+'</p>'+
+    '<div class="grid-3m" style="margin-top:24px">'+tstCardsHTML()+'</div>'+sectionCta(t().expAll,"iskustva")+
+    ratingBarHTML()+ expFormHTML()+ userListHTML()+
+  '</div></section>';
+}
+function blogHTML(){
+  var posts=t().posts.map(function(post,i){
+    var open=S.openPost===i, minutes=[3,4][i];
+    return '<div class="post lift '+(open?"open":"")+'" data-act="post" data-v="'+i+'" role="button" tabindex="0" aria-expanded="'+open+'">'+phImg()+
+      '<span class="body">'+
+        '<span class="meta"><span>'+esc(post.date)+'</span><span aria-hidden="true">•</span><span>'+minutes+' '+esc(t().minRead)+'</span></span>'+
+        '<span class="ttl">'+esc(post.title)+'</span>'+
+        '<span class="post-intro">'+esc(post.intro)+'</span>'+
+        (open?'<span class="full">'+esc(post.body)+'</span>':"")+
+        '<span class="more">'+(open?esc(t().readLess):esc(t().readMore))+' '+ic("arrow",16)+'</span>'+
+      '</span></div>';
+  }).join("");
+  var m=miniChart(S.historyDays);
+  var mini='<svg viewBox="0 0 '+m.W+' '+m.H+'" style="width:100%" role="img" aria-label="'+esc(t().chartTitle)+'">'+
+    '<path d="'+m.line+' L312,96 L8,96 Z" fill="rgba(9,159,103,.12)"/>'+
+    '<path d="'+m.line+'" fill="none" stroke="#099F67" stroke-width="2.5" stroke-linecap="round"/>'+
+    '<circle cx="'+m.pts[m.pts.length-1][0]+'" cy="'+m.pts[m.pts.length-1][1]+'" r="4" fill="#0E2340"/></svg>';
+  var histCard='<article class="card lift" style="display:flex;flex-direction:column;overflow:hidden">'+phImg()+
+    '<span class="body" style="display:flex;flex:1;flex-direction:column;padding:20px">'+
+      '<span class="ttl" style="margin-top:0">'+esc(t().historyTitle)+'</span>'+
+      '<span class="post-intro">'+keepTogether(esc(t().historySub))+'</span>'+
+      '<span class="hist"><span class="toggle-days">'+
+        '<button data-act="days" data-v="7" class="'+(S.historyDays===7?"on":"")+'">'+esc(t().history7)+'</button>'+
+        '<button data-act="days" data-v="30" class="'+(S.historyDays===30?"on":"")+'">'+esc(t().history30)+'</button>'+
+      '</span><span style="margin-top:16px;display:block">'+mini+
+        '<span class="hist-foot"><span class="num">'+fmt(m.first)+' RSD</span><span class="num big">'+fmt(m.last)+' RSD</span></span>'+
+      '</span></span>'+
+      '<span class="post-intro" style="margin-top:12px;font-size:12px;flex:0">'+esc(t().historyNote)+'</span>'+
+    '</span></article>';
+  return '<section class="snap s-gray" id="korisno"><div class="wrap">'+
+    '<h2 class="sec-title">'+esc(t().blogTitle)+'</h2><p class="sec-sub">'+esc(t().blogSub)+'</p>'+
+    '<div class="grid-3m" style="margin-top:24px">'+posts+histCard+'</div>'+sectionCta(t().blogAll,"korisno")+'</div></section>';
+}
+function phImg(){
+  return '<span class="ph-img" role="img" aria-label="Placeholder za sliku"><span class="tag">'+(S.lang==="sr"?"Privremeno":"Temporary")+'</span>'+
+    '<span class="t1">Slika 1200 x 630</span><span class="t2">16:9</span><span style="margin-top:4px;color:#9CA3AF">'+ic("image",26)+'</span></span>';
+}
+
+function contactHTML(){
+  var oi=openInfo();
+  var addr=keepTogether(esc(S.lang==="sr"?"Menjačnica PRINCIP, Bulevar Kralja Aleksandra 297, Beograd, Zvezdara, kod Cvetkove pijace":"Exchange office PRINCIP, Bulevar Kralja Aleksandra 297, Belgrade, Zvezdara, near Cvetkova pijaca"));
+  return '<section class="snap s-white" id="kontakt"><div class="wrap">'+
+    '<h2 class="sec-title">'+esc(t().contactTitle)+'</h2><p class="sec-sub">'+esc(t().contactSub)+'</p>'+
+    '<div class="contact-grid" style="margin-top:24px">'+
+      '<div class="card" style="display:flex;flex-direction:column;padding:20px">'+
+        '<div class="map-box"><span style="color:var(--green)">'+ic("mappin",28)+'</span>'+
+          '<p style="margin-top:12px;font-size:14px;font-weight:700;color:var(--ink-2)">'+esc(t().mapUnavailable)+'</p>'+
+          '<p style="margin-top:8px;font-size:14px;font-weight:800;overflow-wrap:anywhere">'+addr+'</p></div>'+
+        '<a href="https://www.google.com/maps/search/?api=1&query=Bulevar+Kralja+Aleksandra+297+Beograd" target="_blank" rel="noopener" class="btn btn-navy" style="margin-top:20px">'+ic("nav",16)+' '+esc(t().openMaps)+'</a>'+
+      '</div>'+
+      '<div class="card" style="padding:20px">'+
+        '<div class="contact-list">'+
+          '<p class="li">'+ic("mappin",18)+' <span style="overflow-wrap:anywhere"><b>'+esc(t().addressLabel)+'</b> '+addr+'</span></p>'+
+          '<p class="li">'+ic("clock",18)+' <span><b>'+esc(t().hoursLabel)+'</b> '+esc(t().hoursValue)+'</span></p>'+
+          '<p class="li">'+ic("phone",16)+' <span><b>'+esc(t().phoneLabel)+'</b> +381 64 1698978</span></p>'+
+          '<a class="li" href="mailto:zoran3405@gmail.com">'+ic("mail",18)+' <span style="overflow-wrap:anywhere"><b>'+esc(t().emailLabel)+'</b> zoran3405@gmail.com</span></a>'+
+        '</div>'+
+        '<div class="dir"><h3>'+esc(t().directionsTitle)+'</h3><p>'+keepTogether(esc(t().tramText))+'</p><p>'+esc(t().parkingText)+'</p></div>'+
+      '</div>'+
+    '</div></div></section>';
+}
+
+function faqHTML(){
+  var items=t().faqs.map(function(item,i){
+    var open=S.openFaq===i;
+    return '<article class="card faq"><button class="faq-q" data-act="faq" data-v="'+i+'" aria-expanded="'+open+'"><span style="overflow-wrap:anywhere">'+esc(item.q)+'</span><span class="faq-arrow '+(open?"open":"")+'">'+ic("chevron",18)+'</span></button>'+
+      '<div class="faq-panel '+(open?"open":"")+'"><div class="in">'+esc(item.a)+'</div></div></article>';
+  }).join("");
+  return '<section class="s-mint s-pad" id="pitanja"><div class="wrap" style="max-width:720px">'+
+    '<h2 class="sec-title">'+esc(t().faqTitle)+'</h2><p class="sec-sub">'+esc(t().faqSub)+'</p>'+
+    '<div style="margin-top:24px;display:grid;gap:16px">'+items+'</div></div></section>';
+}
+
+function footerHTML(){
+  return '<footer class="footer">'+
+    '<div class="wrap nl-wrap"><div class="nl-card">'+
+      '<div class="nl-head"><span class="nl-icon">'+ic("mail",22)+'</span>'+
+        '<div class="nl-copy"><h3>'+esc(t().nlTitle)+'</h3><p>'+esc(t().nlText)+'</p></div></div>'+
+      '<div class="nl-form">'+
+        '<div class="nl-field"><input id="nl-email" type="email" inputmode="email" autocomplete="email" placeholder="'+esc(t().nlPlaceholder)+'" value="'+esc(S.nlEmail)+'" aria-label="'+esc(t().nlPlaceholder)+'" />'+
+          '<button type="button" class="btn btn-green" data-act="nl-submit">'+esc(t().nlButton)+'</button></div>'+
+        '<div class="nl-consent"><input id="nl-consent" type="checkbox" '+(S.nlConsent?"checked":"")+' aria-label="'+esc(t().nlConsentPre)+esc(t().nlConsentLink)+'" /> <span>'+esc(t().nlConsentPre)+'<a data-act="open-privacy">'+esc(t().nlConsentLink)+'</a>'+esc(t().nlConsentPost)+'</span></div>'+
+        (S.nlError?'<p class="nl-msg err">'+esc(S.nlError)+'</p>':"")+
+        (S.nlStatus?'<p class="nl-msg ok">'+esc(S.nlStatus)+'</p>':"")+
+      '</div>'+
+    '</div></div>'+
+    '<div class="wrap footer-grid">'+
+    '<div><img class="logo-img footer-logo" src="logo-dark.png" alt="Menjačnica PRINCIP, Beograd, Zvezdara" width="620" height="181" />'+
+      '<p>'+esc(t().footerDesc)+'</p>'+
+      '<div class="cl"><p class="li">'+ic("mappin",16)+' <span>'+keepTogether(esc("Bulevar Kralja Aleksandra 297, Beograd, Zvezdara"))+'</span></p>'+
+        '<a class="li" href="tel:+381641698978">'+ic("phone",16)+' +381 64 1698978</a>'+
+        '<a class="li" href="mailto:zoran3405@gmail.com">'+ic("mail",16)+' zoran3405@gmail.com</a></div></div>'+
+    '<nav><h3>'+esc(t().quickLinks)+'</h3><ul>'+
+      '<li><a href="#" data-act="goto" data-page="home" data-hash="top">'+esc(t().navHome)+'</a></li>'+
+      '<li><a href="#" data-act="goto" data-page="home" data-hash="kalkulator">'+esc(t().calcTitle)+'</a></li>'+
+      '<li><a href="#" data-act="goto" data-page="home" data-hash="kursna-lista">'+esc(t().navRates)+'</a></li>'+
+      '<li><a href="#" data-act="goto" data-page="usluge">'+esc(t().navServices)+'</a></li>'+
+      '<li><a href="#" data-act="goto" data-page="korisno">'+esc(t().navInfo)+'</a></li>'+
+      '<li><a href="#" data-act="goto" data-page="iskustva">'+esc(t().navExperience)+'</a></li>'+
+      '<li><a href="#" data-act="goto" data-page="home" data-hash="pitanja">'+esc(t().navFaq)+'</a></li>'+
+      '<li><a href="#" data-act="goto" data-page="home" data-hash="kontakt">'+esc(t().navContact)+'</a></li></ul></nav>'+
+    '<div><h3>'+esc(t().hoursTitle)+'</h3><p style="margin-top:12px">'+esc(t().hoursFooter1)+'<br>'+esc(t().hoursFooter2)+'<br>'+esc(t().hoursFooter3)+'<br><span style="font-weight:700">'+esc(t().hoursFooterNote)+'</span></p></div>'+
+  '</div>'+
+  '<div class="footer-legal-links"><a data-act="open-privacy">'+esc(t().privacyLink)+'</a><a data-act="open-cookies">'+esc(t().cookieLink)+'</a><a data-act="open-consent">'+esc(t().settingsLink)+'</a></div>'+
+  '<div class="footer-legal">'+keepTogether(esc(t().footerLegal))+'</div></footer>';
+}
+function cookieBarHTML(){
+  if(S.consentSet) return "";
+  return '<div class="cookie-bar" role="region" aria-label="'+esc(t().cookieTitle)+'"><div class="ck-inner">'+
+    '<p>'+esc(t().cookieBarText)+' <a class="ck-more" data-act="open-cookies">'+esc(t().cookieMore)+'</a></p>'+
+    '<div class="ck-actions">'+
+      '<button type="button" class="ck-link" data-act="open-consent">'+esc(t().cookieSettings)+'</button>'+
+      '<button type="button" class="ck-reject" data-act="consent-necessary">'+esc(t().cookieNecessaryOnly)+'</button>'+
+      '<button type="button" class="ck-primary" data-act="consent-all">'+esc(t().cookieAcceptAll)+'</button>'+
+    '</div>'+
+  '</div></div>';
+}
+function consentModalHTML(){
+  var m = S.marketing;
+  return '<div class="modal-ov" data-act="modal-close" role="dialog" aria-modal="true" aria-label="'+esc(t().consentTitle)+'">'+
+    '<div class="modal-box">'+
+      '<div class="modal-head"><h3>'+esc(t().consentTitle)+'</h3><button class="modal-x" data-act="modal-close" aria-label="'+esc(t().legalClose)+'">'+ic("x",18)+'</button></div>'+
+      '<div class="modal-body">'+
+        '<p>'+esc(t().consentIntro)+'</p>'+
+        '<div class="cat"><div class="cat-top"><span class="cat-name">'+esc(t().catNecessaryTitle)+'</span><span class="cat-always">'+esc(t().catAlways)+'</span></div><p class="cat-desc">'+esc(t().catNecessaryDesc)+'</p></div>'+
+        '<div class="cat"><div class="cat-top"><span class="cat-name">'+esc(t().catMarketingTitle)+'</span>'+
+          '<button type="button" role="switch" aria-checked="'+m+'" class="switch'+(m?" on":"")+'" data-act="toggle-marketing"><span class="knob"></span></button></div>'+
+          '<p class="cat-desc">'+esc(t().catMarketingDesc)+'</p></div>'+
+      '</div>'+
+      '<div class="modal-foot"><button type="button" class="ck-ghost" data-act="consent-save">'+esc(t().consentSave)+'</button><button type="button" class="ck-primary" data-act="consent-all">'+esc(t().cookieAcceptAll)+'</button></div>'+
+    '</div></div>';
+}
+function modalHTML(){
+  if(!S.modal) return "";
+  if(S.modal==="consent") return consentModalHTML();
+  var title = S.modal==="privacy" ? t().privacyTitle : t().cookieTitle;
+  var body = S.modal==="privacy" ? t().privacyBody : t().cookieBody;
+  var paras = body.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join("");
+  return '<div class="modal-ov" data-act="modal-close" role="dialog" aria-modal="true" aria-label="'+esc(title)+'">'+
+    '<div class="modal-box">'+
+      '<div class="modal-head"><h3>'+esc(title)+'</h3><button class="modal-x" data-act="modal-close" aria-label="'+esc(t().legalClose)+'">'+ic("x",18)+'</button></div>'+
+      '<div class="modal-body">'+paras+'</div>'+
+    '</div></div>';
+}
+
+function navDrop(label,hash,subLabel,subPage){
+  return '<span class="nav-dd">'+
+    '<a href="#" class="nav-dd-top" data-act="goto" data-page="home" data-hash="'+hash+'">'+esc(label)+' <span class="dd-car">'+ic("chevron",14)+'</span></a>'+
+    '<span class="nav-dd-panel"><a href="#" data-act="goto" data-page="'+subPage+'">'+esc(subLabel)+'</a></span>'+
+  '</span>';
+}
+function headerHTML(){
+  return '<header class="header'+(S.scrolled?" scrolled":"")+'"><div class="wrap-wide header-inner">'+
+    '<a href="#" class="logo" data-act="goto" data-page="home" data-hash="top" aria-label="Menjačnica PRINCIP, Početna"><img class="logo-img" src="logo-light.png" alt="Menjačnica PRINCIP, Beograd, Zvezdara" width="620" height="181" /></a>'+
+    '<nav class="nav" aria-label="Glavna navigacija">'+
+      '<a href="#" data-act="goto" data-page="home" data-hash="top">'+esc(t().navHome)+'</a>'+
+      '<a href="#" data-act="goto" data-page="home" data-hash="kalkulator">'+esc(t().calcTitle)+'</a>'+
+      '<a href="#" data-act="goto" data-page="home" data-hash="kursna-lista">'+esc(t().navRates)+'</a>'+
+      navDrop(t().navServices,"usluge",t().menuSubServices,"usluge")+
+      navDrop(t().navInfo,"korisno",t().menuSubInfo,"korisno")+
+      '<a href="#" data-act="goto" data-page="home" data-hash="kontakt">'+esc(t().navContact)+'</a>'+
+    '</nav>'+
+    '<div class="header-right">'+langSwitcher()+'</div>'+
+    '<a href="tel:+381641698978" class="btn btn-green call-top">'+ic("phone",16)+' '+esc(t().navCall)+'</a>'+
+    '<button class="hamburger" data-act="menu-open" aria-label="Otvorite meni">'+ic("menu",20)+'</button>'+
+  '</div></header>';
+}
+
+function menuHTML(){
+  if(!S.menuOpen) return "";
+  var links=[
+    {label:t().navHome,num:"01",main:{page:"home",hash:"top"}},
+    {label:t().calcTitle,num:"02",main:{page:"home",hash:"kalkulator"}},
+    {label:t().navRates,num:"03",main:{page:"home",hash:"kursna-lista"}},
+    {label:t().navServices,num:"04",main:{page:"home",hash:"usluge"},sub:{label:t().menuSubServices,page:"usluge"}},
+    {label:t().navInfo,num:"05",main:{page:"home",hash:"korisno"},sub:{label:t().menuSubInfo,page:"korisno"}},
+    {label:t().navExperience,num:"06",main:{page:"iskustva",hash:""}},
+    {label:t().navContact,num:"07",main:{page:"home",hash:"kontakt"}}
+  ];
+  return '<div class="menu-overlay" role="dialog" aria-modal="true"><div class="wrap menu-inner">'+
+    '<div class="menu-top"><a href="#" class="logo" data-act="goto" data-page="home" data-hash="top"><img class="logo-img" src="logo-light.png" alt="Menjačnica PRINCIP, Beograd, Zvezdara" width="620" height="181" /></a>'+
+      '<button class="menu-x" data-act="menu-close" aria-label="Zatvorite meni">'+ic("x",20)+'</button></div>'+
+    '<nav class="menu-nav">'+links.map(function(l){
+      if(l.sub){
+        var open=S.openSub===l.sub.page;
+        return '<div class="mitem has-sub"><a class="ml-main" href="#" data-act="goto" data-page="'+l.main.page+'" data-hash="'+(l.main.hash||"")+'">'+esc(l.label)+'</a>'+
+          '<span class="mitem-right"><button class="sub-toggle'+(open?' open':'')+'" data-act="toggle-sub" data-v="'+l.sub.page+'" aria-expanded="'+open+'" aria-label="Prikaži podmeni">'+ic("chevron",18)+'</button><span class="n num">'+l.num+'</span></span></div>'+
+          '<div class="msub'+(open?' open':'')+'"><a class="ml-sub" href="#" data-act="goto" data-page="'+l.sub.page+'">'+esc(l.sub.label)+' '+ic("arrow",14)+'</a></div>';
+      }
+      return '<div class="mitem"><a class="ml-main" href="#" data-act="goto" data-page="'+l.main.page+'" data-hash="'+(l.main.hash||"")+'">'+esc(l.label)+'</a><span class="n num">'+l.num+'</span></div>';
+    }).join("")+'</nav>'+
+    '<div><a href="tel:+381641698978" class="btn btn-green" data-act="menu-close" style="width:100%;margin-bottom:16px;padding:14px">'+ic("phone",18)+' '+esc(t().navCall)+'</a>'+
+      '<div>'+langSwitcher()+'</div></div>'+
+  '</div></div>';
+}
+
+function introHTML(){
+  if(S.introPhase==="gone") return "";
+  var floaters=[
+    {s:"€",left:"7%",top:"14%",size:92,delay:"0s",dur:"7s"},{s:"$",left:"84%",top:"12%",size:64,delay:"1.1s",dur:"8.5s"},
+    {s:"£",left:"12%",top:"72%",size:58,delay:"0.6s",dur:"7.5s"},{s:"CHF",left:"88%",top:"68%",size:38,delay:"1.8s",dur:"9s"},
+    {s:"€",left:"72%",top:"38%",size:42,delay:"0.3s",dur:"6.5s"},{s:"$",left:"22%",top:"42%",size:34,delay:"2.2s",dur:"8s"},
+    {s:"£",left:"48%",top:"86%",size:48,delay:"1.4s",dur:"7s"},{s:"CHF",left:"38%",top:"8%",size:26,delay:"0.9s",dur:"9.5s"}
+  ].map(function(f,i){return '<span class="intro-float" style="left:'+f.left+';top:'+f.top+';font-size:'+f.size+'px;animation-delay:'+f.delay+';animation-duration:'+f.dur+'">'+f.s+'</span>';}).join("");
+  var letters="PRINCIP".split("").map(function(ltr,i){return '<span class="intro-letter" style="--d:'+(i*0.08)+'s">'+ltr+'</span>';}).join("");
+  var sl=t().introSlogan, idx=0;
+  var slogan=sl.map(function(line){
+    return '<span class="sl">'+line.map(function(w){var d=0.85+idx*0.12; idx++; return '<span class="intro-word" style="--d:'+d+'s">'+esc(w)+'&nbsp;</span>';}).join("")+'</span>';
+  }).join("");
+  return '<div class="intro'+(S.introPhase==="leaving"?" leaving":"")+'" role="dialog" aria-modal="true">'+
+    moneyFallHTML("intro")+
+    '<div class="intro-center">'+
+      '<div class="intro-brand" aria-label="PRINCIP">'+
+        '<img class="ib-princip" src="princip.png" alt="PRINCIP" />'+
+        '<span class="ib-z" aria-hidden="true"></span>'+
+        '<img class="ib-menj" src="menjacnica.png" alt="MENJAČNICA" />'+
+      '</div>'+
+      '<span class="intro-line" aria-hidden="true"></span>'+
+      '<p class="intro-slogan">'+slogan+'</p>'+
+      '<p class="intro-address">'+keepTogether("Bulevar Kralja Aleksandra 297")+'</p>'+
+    '</div>'+
+    '<button class="intro-scroll" data-act="intro-dismiss" aria-label="'+esc(t().introScroll)+', '+esc(t().introScrollSub)+'"><span class="intro-arrow">'+ic("chevron",20)+'</span><span class="is-main">'+esc(t().introScroll)+'</span><span class="is-sub">'+esc(t().introScrollSub)+'</span></button>'+
+  '</div>';
+}
+
+/* ---------------- PAGES (router) ---------------- */
+var pendingScroll=null;
+function goto(page,hash){
+  S.menuOpen=false; S.modal=null; S.page=page||"home";
+  pendingScroll = (S.page==="home") ? (hash||"top") : null;
+  render();
+  var target=pendingScroll; pendingScroll=null;
+  requestAnimationFrame(function(){
+    if(S.page!=="home"){ window.scrollTo(0,0); return; }
+    if(target && target!=="top"){ var el=document.getElementById(target); if(el){ el.scrollIntoView(); return; } }
+    window.scrollTo(0,0);
+  });
+}
+function pageHero(title,sub){
+  return '<section class="page-hero"><div class="wrap">'+
+    '<span class="ph-eyebrow">'+esc(S.lang==="sr"?"Menjačnica PRINCIP":"Exchange office PRINCIP")+'</span>'+
+    '<h1>'+esc(title)+'</h1><p>'+keepTogether(esc(sub))+'</p></div></section>';
+}
+function pageInfoHTML(){
+  var cards=t().posts.map(function(post,i){
+    var open=S.openPost===i, minutes=[3,4,5,6,7,4,5][i]||4;
+    return '<div class="post lift '+(open?"open":"")+'" data-act="post" data-v="'+i+'" role="button" tabindex="0" aria-expanded="'+open+'">'+phImg()+
+      '<span class="body">'+
+        '<span class="meta"><span>'+esc(post.date)+'</span><span aria-hidden="true">•</span><span>'+minutes+' '+esc(t().minRead)+'</span></span>'+
+        '<span class="ttl">'+esc(post.title)+'</span>'+
+        '<span class="post-intro">'+esc(post.intro)+'</span>'+
+        (open?'<span class="full">'+esc(post.body)+'</span>':"")+
+        '<span class="more">'+(open?esc(t().readLess):esc(t().readMore))+' '+ic("arrow",16)+'</span>'+
+      '</span></div>';
+  }).join("");
+  return pageHero(t().blogTitle,t().blogSub)+
+    '<section class="page-body s-gray"><div class="wrap"><div class="grid-3m">'+cards+'</div></div></section>';
+}
+function pageServicesHTML(){
+  var cards=serviceCardsHTML();
+  return pageHero(t().servicesTitle,t().servicesSub)+
+    '<section class="page-body"><div class="wrap"><div class="grid-3">'+cards+'</div></div></section>';
+}
+function pageReviewsHTML(){
+  return pageHero(t().expTitle,t().expSub)+
+    '<section class="page-body s-mint"><div class="wrap">'+
+      '<div class="grid-3m">'+tstCardsHTML()+'</div>'+
+      ratingBarHTML()+ expFormHTML()+ userListHTML()+
+    '</div></section>';
+}
+/* ---------------- FULL RENDER ---------------- */
+function render(){
+  document.documentElement.lang = S.lang;
+  var html;
+  if(S.page==="home"){
+    html = introHTML()+ headerHTML()+ menuHTML()+
+      '<main id="top">'+ heroHTML()+ tickerHTML()+ ratesHTML()+ servicesHTML()+ reviewsHTML()+ blogHTML()+ contactHTML()+ faqHTML()+ '</main>';
+  } else {
+    var inner = S.page==="korisno" ? pageInfoHTML()
+              : S.page==="usluge"  ? pageServicesHTML()
+              : S.page==="iskustva"? pageReviewsHTML()
+              : "";
+    html = headerHTML()+ menuHTML()+ '<main id="top" class="subpage">'+ inner +'</main>';
+  }
+  document.getElementById("app").innerHTML = html + footerHTML()+
+    '<a class="fab-call" href="tel:+381641698978" aria-label="'+esc(t().navCall)+'">'+ic("phone",18)+' '+esc(t().navCall)+'</a>'+
+    cookieBarHTML()+ modalHTML();
+  document.body.classList.toggle("cookie-open", !S.consentSet);
+  afterRender();
+}
+
+/* surgical updates that must not trigger full re-render (keep input focus) */
+function updateCalcOutputs(){
+  var rv=document.getElementById("receive-val"); if(rv) rv.textContent=fmt(receiveNum(), S.mode==="sell"?0:2);
+  var rt=document.getElementById("rate-text"); if(rt) rt.textContent=rateText();
+}
+
+function afterRender(){
+  // Sadržaj je uvek vidljiv (bez oslanjanja na IntersectionObserver, koji
+  // u nekim ugrađenim pregledačima na telefonu ne okida). Grafikon je
+  // nacrtan po defaultu; ovde samo vežemo interakciju mišem.
+  var svg=document.getElementById("main-chart");
+  if(svg){
+    svg.addEventListener("mousemove", onChartMove);
+    svg.addEventListener("mouseleave", onChartLeave);
+  }
+  // count-up ocena (ne krije sadržaj — statička vrednost već stoji u HTML-u)
+  countUp(document.getElementById("rating-avg"),4.9,1);
+  countUp(document.getElementById("rating-cnt"),214,0);
+  // intro scroll lock + listeners
+  setupIntro();
+  // reveal animacije (bezbedne)
+  setupReveal();
+  initBills();
+}
+
+/* ---- Reveal pri skrolu (otporno na ugrađene pregledače) ----
+   Animacija se izvede SAMO JEDNOM — kad intro ode i korisnik prvi put vidi stranicu.
+   Kasniji re-renderi (jezik, FAQ, kalkulator…) NE skrivaju sadržaj ponovo. */
+var revealBound=false, revealRAF=false, revealDone=false;
+function revealCheck(){
+  var h=window.innerHeight||document.documentElement.clientHeight||800;
+  var list=document.querySelectorAll(".rv-pre");
+  for(var i=0;i<list.length;i++){
+    if(list[i].getBoundingClientRect().top < h*0.90){ list[i].classList.remove("rv-pre"); }
+  }
+}
+function revealOnScroll(){ if(!revealRAF){ revealRAF=true; requestAnimationFrame(function(){ revealRAF=false; revealCheck(); }); } }
+function setupReveal(){
+  var els=[].slice.call(document.querySelectorAll("main > section, main .card, main article, .footer-grid"));
+  els.forEach(function(el){
+    el.classList.add("rv");
+    // suptilni stagger samo za kartice u mreži (ne za cele sekcije)
+    if(el.tagName!=="SECTION" && el.parentElement){
+      var sibs=[].slice.call(el.parentElement.children).filter(function(c){ return els.indexOf(c)>=0; });
+      var idx=sibs.indexOf(el);
+      el.style.transitionDelay = (idx>0 ? Math.min(idx*90,270) : 0)+"ms";
+    }
+  });
+  // Ne diraj vidljivost: na re-renderima, pod reduced-motion, i dok intro još stoji.
+  if(revealDone || reduced() || S.introPhase!=="gone") return;
+  revealDone=true;
+  var h=window.innerHeight||800;
+  els.forEach(function(el){ if(el.getBoundingClientRect().top > h*0.86) el.classList.add("rv-pre"); });
+  if(!revealBound){
+    revealBound=true;
+    window.addEventListener("scroll", revealOnScroll, {passive:true});
+    window.addEventListener("scroll", revealOnScroll, {passive:true, capture:true});
+    document.addEventListener("scroll", revealOnScroll, {passive:true, capture:true});
+    window.addEventListener("resize", revealOnScroll, {passive:true});
+  }
+  // Umesto naglog otkrivanja svega (što bi ubilo animaciju ako korisnik malo zastane
+  // na prvom ekranu), periodično proveravamo šta je UŠLO u vidokrug. Radi i kada scroll
+  // događaji ne okidaju u ugrađenom pregledaču, a sekcije ispod ostaju skrivene do reda —
+  // pa animacija uvek ima šta da prikaže. Petlja se gasi kad je sve otkriveno.
+  requestAnimationFrame(revealCheck);
+  setTimeout(revealCheck, 150);
+  var revealTimer=setInterval(function(){
+    revealCheck();
+    if(!document.querySelectorAll(".rv-pre").length) clearInterval(revealTimer);
+  }, 200);
+}
+function onChartMove(e){
+  var rect=e.currentTarget.getBoundingClientRect();
+  var idx=Math.max(0,Math.min(29,Math.round(((e.clientX-rect.left)/rect.width)*29)));
+  var c=mainChart();
+  var val=document.getElementById("chart-read-val"), lab=document.getElementById("chart-read-lab"), mk=document.getElementById("chart-marker");
+  if(val) val.textContent=fmt(EUR_SERIES[idx])+" RSD";
+  if(lab) lab.textContent=t().day+" "+(idx+1);
+  if(mk) mk.innerHTML='<circle cx="'+c.pts[idx][0]+'" cy="'+c.pts[idx][1]+'" r="6" fill="#0E2340"/><circle cx="'+c.pts[idx][0]+'" cy="'+c.pts[idx][1]+'" r="3" fill="#fff"/>';
+}
+function onChartLeave(){
+  var c=mainChart();
+  var val=document.getElementById("chart-read-val"), lab=document.getElementById("chart-read-lab"), mk=document.getElementById("chart-marker");
+  if(val) val.textContent=fmt(EUR_SERIES[29])+" RSD";
+  if(lab) lab.textContent=t().todayChart;
+  if(mk) mk.innerHTML='<circle cx="'+c.pts[29][0]+'" cy="'+c.pts[29][1]+'" r="6" fill="#0E2340"/><circle cx="'+c.pts[29][0]+'" cy="'+c.pts[29][1]+'" r="3" fill="#fff"/>';
+}
+function countUp(el,end,dec){
+  if(!el) return;
+  var fin=end.toLocaleString("sr-RS",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  el.textContent=fin; // uvek prikaži konačnu vrednost (bezbedno ako observer ne okine)
+  if(reduced() || !("IntersectionObserver" in window)) return;
+  var done=false;
+  var obs=new IntersectionObserver(function(ent){
+    if(ent[0].isIntersecting && !done){ done=true; obs.disconnect();
+      var start=performance.now(), dur=600;
+      function tick(now){ var p=Math.min(1,(now-start)/dur); var eased=1-Math.pow(1-p,3); var v=end*eased;
+        el.textContent=v.toLocaleString("sr-RS",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+        if(p<1) requestAnimationFrame(tick); else el.textContent=end.toLocaleString("sr-RS",{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+      requestAnimationFrame(tick);
+    }
+  },{threshold:0.4});
+  obs.observe(el);
+}
+
+/* intro scroll-lock behaviour */
+var introHandlers=null;
+function setupIntro(){
+  if(introHandlers){ teardownIntro(); }
+  var lock=function(on){ var v=on?"hidden":""; document.body.style.overflow=v; document.documentElement.style.overflow=v; };
+  if(S.introPhase==="gone"){ lock(false); return; }
+  if(S.introPhase==="leaving"){
+    // Drži skrol zaključan i stranicu na vrhu tokom izlazne animacije,
+    // da se home page NE pomeri iza intro-a; otključaj tek kad intro nestane.
+    lock(true); window.scrollTo(0,0);
+    setTimeout(function(){ S.introPhase="gone"; render(); window.scrollTo(0,0); lock(false); }, 800);
+    return;
+  }
+  lock(true);
+  window.scrollTo(0,0);
+  var startY=null;
+  function leave(){ if(S.introPhase==="show"){ S.introPhase="leaving"; render(); } }
+  var onWheel=function(e){ if(e.deltaY>0) leave(); };
+  var onKey=function(e){ if(["ArrowDown","PageDown"," "].indexOf(e.key)>=0){ e.preventDefault(); leave(); } };
+  var onTS=function(e){ startY=e.touches[0]?e.touches[0].clientY:null; };
+  var onTM=function(e){ if(startY===null) return; var cy=e.touches[0]?e.touches[0].clientY:startY; if(startY-cy>24) leave(); };
+  window.addEventListener("wheel",onWheel,{passive:true});
+  window.addEventListener("touchstart",onTS,{passive:true});
+  window.addEventListener("touchmove",onTM,{passive:true});
+  window.addEventListener("keydown",onKey);
+  introHandlers={onWheel:onWheel,onKey:onKey,onTS:onTS,onTM:onTM};
+}
+function teardownIntro(){
+  if(!introHandlers) return;
+  window.removeEventListener("wheel",introHandlers.onWheel);
+  window.removeEventListener("touchstart",introHandlers.onTS);
+  window.removeEventListener("touchmove",introHandlers.onTM);
+  window.removeEventListener("keydown",introHandlers.onKey);
+  introHandlers=null;
+}
+
+/* ---------------- ACTIONS ---------------- */
+function refreshRates(){
+  var drifts=S.rates.map(function(){ return (Math.random()-0.45)*0.18; });
+  var nf={};
+  S.rates.forEach(function(r,i){ if(drifts[i]>=0.01) nf[r.code]="up"; else if(drifts[i]<=-0.01) nf[r.code]="down"; });
+  S.flash=nf;
+  S.rates=S.rates.map(function(r,i){
+    var drift=drifts[i];
+    var buy=Math.max(1, Math.round((r.buy+drift)*100)/100);
+    var sell=Math.max(buy+0.4, Math.round((r.sell+drift)*100)/100);
+    return Object.assign({},r,{buy:buy,sell:sell,trend:Math.round((Math.abs(drift)+0.03)*100)/100, up: drift>=-0.02});
+  });
+  var now=new Date(); S.updatedAt=pad(now.getHours())+":"+pad(now.getMinutes());
+  S.refreshMsg=t().refreshed;
+  render();
+  setTimeout(function(){ S.flash={}; S.refreshMsg=""; render(); }, 1200);
+}
+function submitExperience(){
+  var name=(document.getElementById("exp-name").value||"").trim();
+  var text=(document.getElementById("exp-text").value||"").trim();
+  S.expName=name; S.expText=text;
+  if(!name||!text){ S.expError=t().expEmpty; S.expStatus=""; render(); return; }
+  S.experiences=[{id:String(Date.now()),name:name,text:text,rating:S.expRating}].concat(S.experiences);
+  saveExperiences();
+  S.expName=""; S.expText=""; S.expRating=5; S.expStatus=t().expSaved; S.expError="";
+  render();
+}
+
+/* ---------------- EVENT DELEGATION ---------------- */
+document.addEventListener("click", function(e){
+  var el=e.target.closest("[data-act]");
+  if(!el) return;
+  var act=el.getAttribute("data-act"), v=el.getAttribute("data-v");
+  switch(act){
+    case "lang": S.lang=v; teardownIntro(); render(); break;
+    case "mode": S.mode=v; render(); break;
+    case "refresh": refreshRates(); break;
+    case "faq": S.openFaq = (S.openFaq===+v? null : +v); render(); break;
+    case "post": S.openPost = (S.openPost===+v? null : +v); render(); break;
+    case "svc": S.openSvc = (S.openSvc===+v? null : +v); render(); break;
+    case "toggle-sub": S.openSub = (S.openSub===v? null : v); render(); break;
+    case "days": S.historyDays = +v; render(); break;
+    case "menu-open": S.menuOpen=true; render(); break;
+    case "menu-close": S.menuOpen=false; render(); break;
+    case "goto": e.preventDefault(); goto(el.getAttribute("data-page")||"home", el.getAttribute("data-hash")); break;
+    case "exp-rating": S.expRating=+v; S.expName=(document.getElementById("exp-name")||{}).value||S.expName; S.expText=(document.getElementById("exp-text")||{}).value||S.expText; render(); break;
+    case "exp-submit": e.preventDefault(); submitExperience(); break;
+    case "intro-dismiss": if(S.introPhase==="show"){ S.introPhase="leaving"; render(); } break;
+    case "nl-submit": e.preventDefault(); submitNewsletter(); break;
+    case "consent-all": saveConsent(true); break;
+    case "consent-necessary": saveConsent(false); break;
+    case "consent-save": saveConsent(S.marketing); break;
+    case "toggle-marketing": S.marketing=!S.marketing; render(); break;
+    case "open-consent": e.preventDefault(); S.modal="consent"; render(); break;
+    case "open-privacy": e.preventDefault(); S.modal="privacy"; render(); break;
+    case "open-cookies": e.preventDefault(); S.modal="cookies"; render(); break;
+    case "modal-close": if(el.classList.contains("modal-ov") && e.target.closest(".modal-box")) break; S.modal=null; render(); break;
+  }
+});
+document.addEventListener("input", function(e){
+  if(e.target && e.target.id==="pay-input"){
+    S.payAmount = e.target.value.replace(/[^\d,.]/g,"");
+    if(e.target.value!==S.payAmount) e.target.value=S.payAmount;
+    updateCalcOutputs();
+  }
+});
+document.addEventListener("change", function(e){
+  if(e.target && e.target.classList && e.target.classList.contains("field-cur")){
+    S.currency=e.target.value; render();
+  }
+});
+// keyboard open for blog posts (role=button)
+document.addEventListener("keydown", function(e){
+  if((e.key==="Enter"||e.key===" ")){
+    var el=e.target.closest && e.target.closest('[data-act="post"],[data-act="svc"]');
+    if(el){ e.preventDefault(); var v=+el.getAttribute("data-v"); var a=el.getAttribute("data-act"); if(a==="post") S.openPost=(S.openPost===v?null:v); else S.openSvc=(S.openSvc===v?null:v); render(); }
+  }
+});
+// header shadow on scroll
+window.addEventListener("scroll", function(){
+  var sc=window.scrollY>8;
+  if(sc!==S.scrolled){ S.scrolled=sc; var h=document.querySelector(".header"); if(h) h.classList.toggle("scrolled",sc); }
+}, {passive:true});
+
+/* Pređeš preko novčanice -> prikači se i lebdi oko kursora na svom mestu (ne u red),
+   tako da se sve vide. Rajom i dalje stalno pada; kad se skupi previše, najstarija se
+   vraća u padanje, pa novčanica uvek ima na nebu. */
+var _trail=[], _pool=[], _fx=null, _fy=null, _lastCatch=0;
+var CATCH_R2=100*100, TRAIL_MAX=5, CATCH_GAP=90;
+var SLOTS=[{x:0,y:-4},{x:-60,y:-34},{x:60,y:-28},{x:-48,y:42},{x:52,y:46}];
+function freeSlot(){
+  for(var si=0;si<SLOTS.length;si++){
+    var used=false;
+    for(var ti=0;ti<_trail.length;ti++){ if(_trail[ti].slot===si){ used=true; break; } }
+    if(!used) return si;
+  }
+  return 0;
+}
+function initBills(){
+  _trail=[]; _pool=[];
+  var fb=document.getElementsByClassName("bill");
+  for(var i=0;i<fb.length;i++){ _pool.push({el:fb[i], left:fb[i].style.left}); }
+}
+function catchBill(item){
+  var el=item.el, inner=el.firstElementChild, cont=el.parentElement;
+  if(!inner||!cont) return;
+  var dur=inner.style.animationDuration||"13s";
+  var r=inner.getBoundingClientRect(), cr=cont.getBoundingClientRect();
+  var lx=r.left + r.width/2 - cr.left, ly=r.top + r.height/2 - cr.top;
+  inner.style.animation="none"; inner.style.transform="none"; inner.style.opacity="0.72";
+  el.style.left="0px"; el.style.top="0px";
+  el.style.transform="translate3d("+(lx-el.offsetWidth/2).toFixed(1)+"px,"+(ly-el.offsetHeight/2).toFixed(1)+"px,0)";
+  _trail.push({el:el, x:lx, y:ly, left:item.left, slot:freeSlot(), dur:dur});
+}
+function releaseBill(t){
+  var el=t.el, inner=el.firstElementChild;
+  el.style.transform=""; el.style.left=t.left; el.style.top="0px";
+  if(inner){
+    inner.style.transform=""; inner.style.opacity="";
+    inner.style.animation=(t.dur||"13s")+" linear 0s infinite bill-fall";
+  }
+  _pool.push({el:el, left:t.left});
+}
+function billLoop(){
+  if(_fx!==null){
+    var now=performance.now();
+    if(now-_lastCatch>CATCH_GAP && _pool.length){
+      var best=-1, bestD=CATCH_R2;
+      for(var i=0;i<_pool.length;i++){
+        var pe=_pool[i].el, pin=pe.firstElementChild; if(!pin) continue;
+        var pr=pin.getBoundingClientRect();
+        var dx=_fx-(pr.left+pr.width/2), dy=_fy-(pr.top+pr.height/2), d2=dx*dx+dy*dy;
+        if(d2<bestD){ bestD=d2; best=i; }
+      }
+      if(best>=0){
+        if(_trail.length>=TRAIL_MAX){ releaseBill(_trail.shift()); }
+        catchBill(_pool.splice(best,1)[0]); _lastCatch=now;
+      }
+    }
+    for(var j=0;j<_trail.length;j++){
+      var t=_trail[j], cont=t.el.parentElement; if(!cont) continue;
+      var cr=cont.getBoundingClientRect(), sl=SLOTS[t.slot]||SLOTS[0];
+      var tx=_fx-cr.left+sl.x, ty=_fy-cr.top+sl.y;
+      t.x += (tx-t.x)*0.22; t.y += (ty-t.y)*0.22;
+      t.el.style.transform="translate3d("+(t.x-t.el.offsetWidth/2).toFixed(1)+"px,"+(t.y-t.el.offsetHeight/2).toFixed(1)+"px,0)";
+    }
+  }
+  requestAnimationFrame(billLoop);
+}
+if(!reduced()){
+  window.addEventListener("pointermove", function(e){ _fx=e.clientX; _fy=e.clientY; }, {passive:true});
+  requestAnimationFrame(billLoop);
+}
+
+/* ---------------- INIT ---------------- */
+loadExperiences();
+loadConsent();
+render();
+applyConsent();
+</script>
+</body>
+</html>
