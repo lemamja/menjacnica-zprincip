@@ -531,6 +531,7 @@ body.cookie-open .fab-call{display:none!important}
    Nalepi URL webhooka iz Make-a izmedju navodnika. Prazno = cuva se samo lokalno. */
 var NL_WEBHOOK  = "https://hook.eu1.make.com/gfcqjkhs6wpxuwk4pdv3m3suc7wzlpm9";   // Newsletter (email prijave)
 var EXP_WEBHOOK = "https://hook.eu1.make.com/gg8xl2qtnmu0ulcdwxr1s156k96h1dmn";   // Iskustva klijenata (recenzije)
+var GA_ID      = "";   // Google Analytics 4 Measurement ID (npr. "G-XXXXXXXXXX"). Prazno = GA se ne učitava.
 function sendToWebhook(url, data){
   if(!url) return;
   try{ fetch(url, {method:"POST", body:new URLSearchParams(data)}).catch(function(){}); }catch(e){}
@@ -599,12 +600,12 @@ var DICT = {
   nlPlaceholder:"Vaš email", nlButton:"Prijavite se",
   nlConsentPre:"Slažem se da primam obaveštenja i prihvatam ", nlConsentLink:"politiku privatnosti", nlConsentPost:".",
   nlSuccess:"Hvala! Vaša prijava je zabeležena.", nlErrEmail:"Unesite ispravnu email adresu.", nlErrConsent:"Potrebna je saglasnost za prijavu.",
-  cookieBarText:"Koristimo neophodne kolačiće za rad sajta, a uz vašu saglasnost i marketinške (remarketing) kolačiće. Marketinški se učitavaju tek kada ih prihvatite.",
+  cookieBarText:"Koristimo neophodne kolačiće za rad sajta, a uz vašu saglasnost i kolačiće za statistiku (Google Analytics) i marketing (remarketing). Oni se učitavaju tek kada ih prihvatite.",
   cookieAcceptAll:"Prihvatite sve", cookieNecessaryOnly:"Odbijte sve", cookieSettings:"Podešavanja", cookieMore:"Saznajte više", legalClose:"Zatvorite",
   consentTitle:"Podešavanja kolačića",
-  consentIntro:"Izaberite koje kolačiće dozvoljavate. Neophodni su uvek uključeni jer bez njih sajt ne radi. Marketinške možete uključiti ili isključiti.",
+  consentIntro:"Izaberite koje kolačiće dozvoljavate. Neophodni su uvek uključeni jer bez njih sajt ne radi. Statistiku i marketing možete uključiti ili isključiti.",
   catNecessaryTitle:"Neophodni", catNecessaryDesc:"Potrebni za osnovno funkcionisanje (pamćenje vaše saglasnosti i utisaka koje ostavite).", catAlways:"Uvek uključeno",
-  catMarketingTitle:"Marketing i remarketing", catMarketingDesc:"Kolačići za oglašavanje i remarketing (npr. Google, Meta). Učitavaju se samo uz vašu saglasnost.",
+  catMarketingTitle:"Marketing i remarketing", catMarketingDesc:"Kolačići za oglašavanje i remarketing (npr. Google, Meta). Učitavaju se samo uz vašu saglasnost.", catStatsTitle:"Statistika (Google Analytics)", catStatsDesc:"Kolačići Google Analytics-a (_ga) koji anonimno mere broj poseta i korišćenje sajta. Učitavaju se samo uz vašu saglasnost.",
   consentSave:"Sačuvajte izbor",
   privacyTitle:"Politika privatnosti",
   privacyBody:[
@@ -612,6 +613,7 @@ var DICT = {
     "Podaci koje ostavljate: ako popunite formu „Ostavite iskustvo“, čuvamo ime, ocenu i tekst utiska koji unesete, kako bismo ih prikazali ostalim posetiocima. Ne tražimo osetljive lične podatke i molimo da u utisak ne unosite poverljive informacije.",
     "Kontakt: kada nas pozovete telefonom ili pošaljete email, te podatke koristimo isključivo da bismo odgovorili na vaš upit.",
     "Čuvanje: utisci koje ostavite čuvaju se lokalno u vašem pregledaču.",
+    "Statistika (Google Analytics): uz vašu saglasnost koristimo Google Analytics (kolačići _ga) da bismo anonimno merili broj poseta i način korišćenja sajta, kako bismo ga poboljšali. Ovi kolačići se ne učitavaju dok ih ne prihvatite, a saglasnost možete povući u svakom trenutku preko „Podešavanja kolačića“ u podnožju sajta.",
     "Marketing i remarketing: uz vašu saglasnost koristimo marketinške kolačiće i alate trećih strana (npr. Google i Meta) kako bismo merili posete i prikazivali vam relevantne oglase na drugim sajtovima i mrežama (remarketing). Ovi kolačići se ne učitavaju dok ih ne prihvatite, a saglasnost možete povući u svakom trenutku preko „Podešavanja kolačića“ u podnožju sajta.",
     "Email komunikacija: ako nam ostavite email ili se prijavite za obaveštenja, možemo vam slati informacije i ponude; od ovih poruka možete se odjaviti u svakom trenutku.",
     "Vaša prava: možete tražiti uvid, ispravku, brisanje ili ograničenje obrade svojih podataka, kao i povlačenje saglasnosti, slanjem zahteva na zoran3405@gmail.com.",
@@ -619,7 +621,8 @@ var DICT = {
   ],
   cookieTitle:"Kolačići (cookies)",
   cookieBody:[
-    "Ovaj sajt koristi dve vrste kolačića. Neophodni kolačići pamte vašu saglasnost i utiske koje ostavite i uvek su uključeni jer bez njih sajt ne radi.",
+    "Ovaj sajt koristi tri vrste kolačića. Neophodni kolačići pamte vašu saglasnost i utiske koje ostavite i uvek su uključeni jer bez njih sajt ne radi.",
+    "Statistički kolačići (Google Analytics, _ga) anonimno mere broj poseta i korišćenje sajta. Učitavaju se isključivo ako date saglasnost.",
     "Marketinški kolačići (remarketing) služe za oglašavanje i merenje poseta, preko alata trećih strana kao što su Google i Meta. Učitavaju se isključivo ako date saglasnost.",
     "Svoj izbor možete promeniti ili povući u svakom trenutku preko „Podešavanja kolačića“ u podnožju sajta, ili brisanjem podataka pregledača."
   ],
@@ -695,12 +698,12 @@ var DICT = {
   nlPlaceholder:"Your email", nlButton:"Subscribe",
   nlConsentPre:"I agree to receive updates and accept the ", nlConsentLink:"privacy policy", nlConsentPost:".",
   nlSuccess:"Thank you! Your subscription has been recorded.", nlErrEmail:"Please enter a valid email address.", nlErrConsent:"Consent is required to subscribe.",
-  cookieBarText:"We use essential cookies to run the site and, with your consent, marketing (remarketing) cookies. Marketing cookies load only after you accept them.",
+  cookieBarText:"We use essential cookies to run the site and, with your consent, statistics (Google Analytics) and marketing (remarketing) cookies. They load only after you accept them.",
   cookieAcceptAll:"Accept all", cookieNecessaryOnly:"Reject all", cookieSettings:"Settings", cookieMore:"Learn more", legalClose:"Close",
   consentTitle:"Cookie settings",
-  consentIntro:"Choose which cookies you allow. Essential cookies are always on because the site cannot work without them. You can turn marketing cookies on or off.",
+  consentIntro:"Choose which cookies you allow. Essential cookies are always on because the site cannot work without them. You can turn statistics and marketing cookies on or off.",
   catNecessaryTitle:"Essential", catNecessaryDesc:"Needed for basic functionality (remembering your consent and the reviews you leave).", catAlways:"Always on",
-  catMarketingTitle:"Marketing and remarketing", catMarketingDesc:"Advertising and remarketing cookies (e.g. Google, Meta). They load only with your consent.",
+  catMarketingTitle:"Marketing and remarketing", catMarketingDesc:"Advertising and remarketing cookies (e.g. Google, Meta). They load only with your consent.", catStatsTitle:"Statistics (Google Analytics)", catStatsDesc:"Google Analytics cookies (_ga) that anonymously measure the number of visits and how the site is used. They load only with your consent.",
   consentSave:"Save choice",
   privacyTitle:"Privacy policy",
   privacyBody:[
@@ -708,6 +711,7 @@ var DICT = {
     "Data you provide: if you fill in the “Leave a review” form, we store the name, rating and review text you enter, in order to show them to other visitors. We do not request sensitive personal data, and please do not include confidential information in your review.",
     "Contact: when you call us or send an email, we use that data solely to answer your enquiry.",
     "Storage: the reviews you leave are stored locally in your browser.",
+    "Statistics (Google Analytics): with your consent, we use Google Analytics (the _ga cookies) to anonymously measure the number of visits and how the site is used, so we can improve it. These cookies do not load until you accept them, and you can withdraw consent at any time via “Cookie settings” in the site footer.",
     "Marketing and remarketing: with your consent, we use marketing cookies and third-party tools (e.g. Google and Meta) to measure visits and show you relevant ads on other sites and networks (remarketing). These cookies do not load until you accept them, and you can withdraw consent at any time via “Cookie settings” in the site footer.",
     "Email communication: if you give us your email or subscribe to updates, we may send you information and offers; you can unsubscribe at any time.",
     "Your rights: you may request access, correction, deletion or restriction of processing of your data, and withdraw consent, by writing to zoran3405@gmail.com.",
@@ -715,7 +719,8 @@ var DICT = {
   ],
   cookieTitle:"Cookies",
   cookieBody:[
-    "This site uses two types of cookies. Essential cookies remember your consent and the reviews you leave, and are always on because the site cannot work without them.",
+    "This site uses three types of cookies. Essential cookies remember your consent and the reviews you leave, and are always on because the site cannot work without them.",
+    "Statistics cookies (Google Analytics, _ga) anonymously measure the number of visits and how the site is used. They load only if you give consent.",
     "Marketing (remarketing) cookies are used for advertising and measuring visits, via third-party tools such as Google and Meta. They load only if you give consent.",
     "You can change or withdraw your choice at any time via “Cookie settings” in the site footer, or by clearing your browser data."
   ],
@@ -811,7 +816,7 @@ var S = {
   expName:"", expText:"", expRating:5, expStatus:"", expError:"",
   introPhase: reduced() ? "gone" : "show",
   scrolled:false,
-  consentSet:false, marketing:false, modal:null,
+  consentSet:false, marketing:false, analytics:false, modal:null,
   nlEmail:"", nlConsent:false, nlStatus:"", nlError:""
 };
 function t(){ return DICT[S.lang]; }
@@ -835,20 +840,33 @@ function submitNewsletter(){
 }
 var COOKIE_KEY="princip_consent";
 function loadConsent(){
-  try{ var raw=localStorage.getItem(COOKIE_KEY); if(raw){ var c=JSON.parse(raw); S.consentSet=true; S.marketing=!!c.marketing; } }
-  catch(e){ S.consentSet=false; S.marketing=false; }
+  try{ var raw=localStorage.getItem(COOKIE_KEY); if(raw){ var c=JSON.parse(raw); S.consentSet=true; S.marketing=!!c.marketing; S.analytics=!!c.analytics; } }
+  catch(e){ S.consentSet=false; S.marketing=false; S.analytics=false; }
 }
-function saveConsent(marketing){
-  S.marketing=!!marketing; S.consentSet=true;
-  try{ localStorage.setItem(COOKIE_KEY, JSON.stringify({marketing:S.marketing, ts:Date.now()})); }catch(e){}
+function saveConsent(marketing, analytics){
+  S.marketing=!!marketing; S.analytics=!!analytics; S.consentSet=true;
+  try{ localStorage.setItem(COOKIE_KEY, JSON.stringify({marketing:S.marketing, analytics:S.analytics, ts:Date.now()})); }catch(e){}
   S.modal=null;
   render();
   applyConsent();
 }
 /* Marketing/remarketing skripte se učitavaju SAMO uz saglasnost. */
-var marketingLoaded=false;
+var marketingLoaded=false, analyticsLoaded=false;
 function applyConsent(){
   if(S.marketing && !marketingLoaded){ marketingLoaded=true; loadMarketing(); }
+  if(S.analytics && !analyticsLoaded && GA_ID){ analyticsLoaded=true; loadAnalytics(); }
+}
+/* Google Analytics se učitava SAMO uz saglasnost za statistiku i samo ako je GA_ID unet. */
+function loadAnalytics(){
+  if(!GA_ID) return;
+  var sc=document.createElement("script"); sc.async=true;
+  sc.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(GA_ID);
+  document.head.appendChild(sc);
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag=gtag;
+  gtag("js", new Date());
+  gtag("config", GA_ID, { anonymize_ip:true });
 }
 function loadMarketing(){
   /* ====== OVDE IDU MARKETING / REMARKETING SKRIPTE ======
@@ -1213,13 +1231,16 @@ function cookieBarHTML(){
   '</div></div>';
 }
 function consentModalHTML(){
-  var m = S.marketing;
+  var m = S.marketing, a = S.analytics;
   return '<div class="modal-ov" data-act="modal-close" role="dialog" aria-modal="true" aria-label="'+esc(t().consentTitle)+'">'+
     '<div class="modal-box">'+
       '<div class="modal-head"><h3>'+esc(t().consentTitle)+'</h3><button class="modal-x" data-act="modal-close" aria-label="'+esc(t().legalClose)+'">'+ic("x",18)+'</button></div>'+
       '<div class="modal-body">'+
         '<p>'+esc(t().consentIntro)+'</p>'+
         '<div class="cat"><div class="cat-top"><span class="cat-name">'+esc(t().catNecessaryTitle)+'</span><span class="cat-always">'+esc(t().catAlways)+'</span></div><p class="cat-desc">'+esc(t().catNecessaryDesc)+'</p></div>'+
+        '<div class="cat"><div class="cat-top"><span class="cat-name">'+esc(t().catStatsTitle)+'</span>'+
+          '<button type="button" role="switch" aria-checked="'+a+'" class="switch'+(a?" on":"")+'" data-act="toggle-analytics"><span class="knob"></span></button></div>'+
+          '<p class="cat-desc">'+esc(t().catStatsDesc)+'</p></div>'+
         '<div class="cat"><div class="cat-top"><span class="cat-name">'+esc(t().catMarketingTitle)+'</span>'+
           '<button type="button" role="switch" aria-checked="'+m+'" class="switch'+(m?" on":"")+'" data-act="toggle-marketing"><span class="knob"></span></button></div>'+
           '<p class="cat-desc">'+esc(t().catMarketingDesc)+'</p></div>'+
@@ -1588,10 +1609,11 @@ document.addEventListener("click", function(e){
     case "exp-submit": e.preventDefault(); submitExperience(); break;
     case "intro-dismiss": if(S.introPhase==="show"){ S.introPhase="leaving"; render(); } break;
     case "nl-submit": e.preventDefault(); submitNewsletter(); break;
-    case "consent-all": saveConsent(true); break;
-    case "consent-necessary": saveConsent(false); break;
-    case "consent-save": saveConsent(S.marketing); break;
+    case "consent-all": saveConsent(true, true); break;
+    case "consent-necessary": saveConsent(false, false); break;
+    case "consent-save": saveConsent(S.marketing, S.analytics); break;
     case "toggle-marketing": S.marketing=!S.marketing; render(); break;
+    case "toggle-analytics": S.analytics=!S.analytics; render(); break;
     case "open-consent": e.preventDefault(); S.modal="consent"; render(); break;
     case "open-privacy": e.preventDefault(); S.modal="privacy"; render(); break;
     case "open-cookies": e.preventDefault(); S.modal="cookies"; render(); break;
