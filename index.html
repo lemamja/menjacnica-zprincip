@@ -54,7 +54,7 @@ img{max-width:100%}
 .sec-sub{margin-top:12px; max-width:620px; line-height:1.6; color:var(--ink-2)}
 
 /* sections: one screen each */
-.snap{display:flex; flex-direction:column; justify-content:center; padding:clamp(32px,3.6vw,56px) 0}
+.snap{display:flex; flex-direction:column; justify-content:center; padding:clamp(48px,5.3vw,72px) 0}
 .s-hero{background:#fff; --ink:#0E2340; --ink-2:#4b5563; --line:#e5e7eb; --surface-2:#fff; --surface-3:#f6f7f6; --green-dark:#077A4F; position:relative; overflow:hidden}
 .s-hero>.wrap{position:relative; z-index:1}
 /* Animacija: novčanice padaju u pozadini hero sekcije */
@@ -75,7 +75,7 @@ img{max-width:100%}
 .s-mint{background:#E9F6F0; --ink:#0E2340; --ink-2:#4b5563; --line:#e5e7eb; --surface-2:#fff; --surface-3:#fff; --green-dark:#077A4F}
 .s-gray .card,.s-mint .card{background:#fff; border-color:#e5e7eb; box-shadow:0 12px 30px rgba(15,35,64,.07)}
 .s-pad{padding:96px 0}
-@media(max-width:640px){.snap{padding:36px 0} .s-pad{padding:56px 0}}
+@media(max-width:640px){.snap{padding:44px 0} .s-pad{padding:56px 0}}
 
 /* header */
 .header{position:sticky; top:var(--safe-top); z-index:40; border-bottom:1px solid var(--line);
@@ -406,13 +406,13 @@ textarea.inp{font-weight:500; line-height:1.6; resize:vertical}
 }
 @media(max-width:900px){
   html{scroll-snap-type:none}
-  .snap{min-height:auto; scroll-snap-align:none; justify-content:flex-start; padding:44px 0}
+  .snap{min-height:auto; scroll-snap-align:none; justify-content:flex-start}
   .logo-name{font-size:14px}
   .logo-badge{height:36px; width:36px}
   .hero-grid{gap:20px}
 }
 @media(max-width:640px){
-  .snap{padding:36px 0}
+  .snap{padding:44px 0}
   .wrap, .wrap-wide{padding-left:14px; padding-right:14px}
   .header-inner{gap:8px}
   .logo{gap:8px}
@@ -1418,7 +1418,7 @@ function revealCheck(){
   var h=window.innerHeight||document.documentElement.clientHeight||800;
   var list=document.querySelectorAll(".rv-pre");
   for(var i=0;i<list.length;i++){
-    var r=list[i].getBoundingClientRect(); if(r.top < h*0.82 && r.bottom > 48){ list[i].classList.remove("rv-pre"); }
+    var r=list[i].getBoundingClientRect(); if(r.top < h*0.92 && r.bottom > 0){ list[i].classList.remove("rv-pre"); }
   }
 }
 function revealOnScroll(){ if(!revealRAF){ revealRAF=true; requestAnimationFrame(function(){ revealRAF=false; revealCheck(); }); } }
@@ -1437,12 +1437,12 @@ function setupReveal(){
   if(revealDone || reduced() || S.introPhase!=="gone") return;
   revealDone=true;
   var h=window.innerHeight||800;
-  els.forEach(function(el){ if(el.getBoundingClientRect().top > h*0.86) el.classList.add("rv-pre"); });
+  els.forEach(function(el){ if(el.getBoundingClientRect().top > h*0.9) el.classList.add("rv-pre"); });
   if("IntersectionObserver" in window){
     try{
       var io=new IntersectionObserver(function(ents){
         ents.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove("rv-pre"); io.unobserve(e.target); } });
-      }, {root:null, rootMargin:"0px 0px -16% 0px", threshold:0.01});
+      }, {root:null, rootMargin:"0px 0px -8% 0px", threshold:0.01});
       els.forEach(function(el){ if(el.classList.contains("rv-pre")) io.observe(el); });
     }catch(e){}
   }
@@ -1451,6 +1451,8 @@ function setupReveal(){
     window.addEventListener("scroll", revealOnScroll, {passive:true});
     window.addEventListener("scroll", revealOnScroll, {passive:true, capture:true});
     document.addEventListener("scroll", revealOnScroll, {passive:true, capture:true});
+    window.addEventListener("wheel", revealOnScroll, {passive:true});
+    window.addEventListener("touchmove", revealOnScroll, {passive:true});
     window.addEventListener("resize", revealOnScroll, {passive:true});
   }
   // Umesto naglog otkrivanja svega (što bi ubilo animaciju ako korisnik malo zastane
@@ -1458,11 +1460,11 @@ function setupReveal(){
   // događaji ne okidaju u ugrađenom pregledaču, a sekcije ispod ostaju skrivene do reda —
   // pa animacija uvek ima šta da prikaže. Petlja se gasi kad je sve otkriveno.
   requestAnimationFrame(revealCheck);
-  setTimeout(revealCheck, 150);
+  setTimeout(revealCheck, 120);
   var revealTimer=setInterval(function(){
     revealCheck();
     if(!document.querySelectorAll(".rv-pre").length) clearInterval(revealTimer);
-  }, 200);
+  }, 150);
 }
 function onChartMove(e){
   var rect=e.currentTarget.getBoundingClientRect();
