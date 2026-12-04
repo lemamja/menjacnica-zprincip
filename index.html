@@ -1619,7 +1619,9 @@ function catchBill(item){
   inner.style.animation="none"; inner.style.transform="none"; inner.style.opacity="0.72";
   el.style.left="0px"; el.style.top="0px";
   el.style.transform="translate3d("+(lx-el.offsetWidth/2).toFixed(1)+"px,"+(ly-el.offsetHeight/2).toFixed(1)+"px,0)";
-  _trail.push({el:el, x:lx, y:ly, left:item.left, slot:freeSlot(), dur:dur});
+  var slot=freeSlot(), base=SLOTS[slot]||SLOTS[0];
+  var ox=base.x + (Math.random()*2-1)*24, oy=base.y + (Math.random()*2-1)*24, rot=(Math.random()*2-1)*28;
+  _trail.push({el:el, x:lx, y:ly, left:item.left, slot:slot, dur:dur, ox:ox, oy:oy, rot:rot});
 }
 function releaseBill(t){
   var el=t.el, inner=el.firstElementChild;
@@ -1648,10 +1650,10 @@ function billLoop(){
     }
     for(var j=0;j<_trail.length;j++){
       var t=_trail[j], cont=t.el.parentElement; if(!cont) continue;
-      var cr=cont.getBoundingClientRect(), sl=SLOTS[t.slot]||SLOTS[0];
-      var tx=_fx-cr.left+sl.x, ty=_fy-cr.top+sl.y;
+      var cr=cont.getBoundingClientRect();
+      var tx=_fx-cr.left+t.ox, ty=_fy-cr.top+t.oy;
       t.x += (tx-t.x)*0.22; t.y += (ty-t.y)*0.22;
-      t.el.style.transform="translate3d("+(t.x-t.el.offsetWidth/2).toFixed(1)+"px,"+(t.y-t.el.offsetHeight/2).toFixed(1)+"px,0)";
+      t.el.style.transform="translate3d("+(t.x-t.el.offsetWidth/2).toFixed(1)+"px,"+(t.y-t.el.offsetHeight/2).toFixed(1)+"px,0) rotate("+t.rot.toFixed(1)+"deg)";
     }
   }
   requestAnimationFrame(billLoop);
