@@ -1411,7 +1411,7 @@ function revealCheck(){
   var h=window.innerHeight||document.documentElement.clientHeight||800;
   var list=document.querySelectorAll(".rv-pre");
   for(var i=0;i<list.length;i++){
-    if(list[i].getBoundingClientRect().top < h*0.90){ list[i].classList.remove("rv-pre"); }
+    var r=list[i].getBoundingClientRect(); if(r.top < h*0.82 && r.bottom > 48){ list[i].classList.remove("rv-pre"); }
   }
 }
 function revealOnScroll(){ if(!revealRAF){ revealRAF=true; requestAnimationFrame(function(){ revealRAF=false; revealCheck(); }); } }
@@ -1431,6 +1431,14 @@ function setupReveal(){
   revealDone=true;
   var h=window.innerHeight||800;
   els.forEach(function(el){ if(el.getBoundingClientRect().top > h*0.86) el.classList.add("rv-pre"); });
+  if("IntersectionObserver" in window){
+    try{
+      var io=new IntersectionObserver(function(ents){
+        ents.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove("rv-pre"); io.unobserve(e.target); } });
+      }, {root:null, rootMargin:"0px 0px -16% 0px", threshold:0.01});
+      els.forEach(function(el){ if(el.classList.contains("rv-pre")) io.observe(el); });
+    }catch(e){}
+  }
   if(!revealBound){
     revealBound=true;
     window.addEventListener("scroll", revealOnScroll, {passive:true});
