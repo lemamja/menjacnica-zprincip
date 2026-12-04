@@ -553,8 +553,8 @@ var DICT = {
  sr:{
   logoSub:"Beograd, Zvezdara", navHome:"Početna", navRates:"Kursna lista", navServices:"Usluge", navBlog:"Blog", navContact:"Kontakt", navFaq:"Česta pitanja",
   navCall:"Pozovite nas", navExperience:"Iskustva klijenata", languageLabel:"Jezik", navInfo:"Korisne informacije", menuSubServices:"Pogledajte sve usluge", menuSubInfo:"Pogledajte sve blog tekstove",
-  heroBadge:"Bez provizije", heroTitle1:"Menjačnica kojoj Beograd", heroTitle2:"*veruje* od 2008.",
-  heroSub:"Bulevar Kralja Aleksandra 297, Zvezdara, kod Cvetkove pijace. Evri, dolari, franci i funte, bez provizije.",
+  heroBadge:"Postojimo od 2008.", heroTitle1:"Najpovoljniji *kurs*", heroTitle2:"na Zvezdari.",
+  heroSub:"Menjačnica PRINCIP, Bulevar Kralja Aleksandra 297, kod Cvetkove pijace. Evre, dolare, franke i funte menjate bez provizije.",
   miniStripLabel:"Kursna lista, menjačnica Beograd:",
   calcTitle:"Kalkulator", calcSell:"Vi prodajete valutu", calcBuy:"Vi kupujete valutu", calcPay:"Vi dajete",
   calcReceive:"Vi dobijate", calcFee:"Bez provizije", calcUpdated:"Poslednje ažuriranje: danas u",
@@ -645,8 +645,8 @@ var DICT = {
  en:{
   logoSub:"Belgrade, Zvezdara", navHome:"Home", navRates:"Exchange Rates", navServices:"Services", navBlog:"Blog", navContact:"Contact", navFaq:"FAQ",
   navCall:"Call us", navExperience:"Customer reviews", languageLabel:"Language", navInfo:"Useful info", menuSubServices:"See all services", menuSubInfo:"See all blog posts",
-  heroBadge:"No commission", heroTitle1:"The exchange office Belgrade", heroTitle2:"*trusts* since 2008.",
-  heroSub:"Bulevar Kralja Aleksandra 297, Zvezdara, near Cvetkova pijaca. Euros, dollars, francs and pounds, no commission.",
+  heroBadge:"In business since 2008.", heroTitle1:"The best *rate*", heroTitle2:"in Zvezdara.",
+  heroSub:"Exchange office PRINCIP, Bulevar Kralja Aleksandra 297, near Cvetkova pijaca. Exchange euros, dollars, francs and pounds with no commission.",
   miniStripLabel:"Rate list, exchange office Belgrade:",
   calcTitle:"Calculator", calcSell:"You sell currency", calcBuy:"You buy currency", calcPay:"You give",
   calcReceive:"You receive", calcFee:"No commission", calcUpdated:"Last updated: today at",
@@ -968,7 +968,7 @@ function heroHTML(){
   return '<section class="snap s-hero" id="top-sec">'+ moneyFallHTML() +'<div class="wrap"><div class="hero-grid">'+
     '<div>'+
       '<p class="eyebrow">'+esc(t().heroBadge)+'</p>'+
-      '<h1 class="hero-title"><span class="l">'+keepTogether(esc(t().heroTitle1))+'</span><span class="l keep">'+hlTitle(t().heroTitle2)+'</span></h1>'+
+      '<h1 class="hero-title"><span class="l">'+hlTitle(t().heroTitle1)+'</span><span class="l keep">'+hlTitle(t().heroTitle2)+'</span></h1>'+
       '<p class="hero-p">'+keepTogether(esc(t().heroSub))+'</p>'+
       '<div class="mini-strip"><span class="lab">'+esc(t().miniStripLabel)+'</span>'+
         (miniRate("EUR")?'<span class="num">EUR <b>'+fmt(miniRate("EUR").buy)+'</b> / <b>'+fmt(miniRate("EUR").sell)+'</b></span>':"")+
