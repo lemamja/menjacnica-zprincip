@@ -54,7 +54,7 @@ img{max-width:100%}
 .sec-sub{margin-top:12px; max-width:620px; line-height:1.6; color:var(--ink-2)}
 
 /* sections: one screen each */
-.snap{display:flex; flex-direction:column; justify-content:center; padding:clamp(64px,7vw,100px) 0}
+.snap{display:flex; flex-direction:column; justify-content:center; padding:clamp(32px,3.6vw,56px) 0}
 .s-hero{background:#fff; --ink:#0E2340; --ink-2:#4b5563; --line:#e5e7eb; --surface-2:#fff; --surface-3:#f6f7f6; --green-dark:#077A4F; position:relative; overflow:hidden; min-height:86vh}
 .s-hero>.wrap{position:relative; z-index:1}
 /* Animacija: novčanice padaju u pozadini hero sekcije */
@@ -75,7 +75,7 @@ img{max-width:100%}
 .s-mint{background:#E9F6F0; --ink:#0E2340; --ink-2:#4b5563; --line:#e5e7eb; --surface-2:#fff; --surface-3:#fff; --green-dark:#077A4F}
 .s-gray .card,.s-mint .card{background:#fff; border-color:#e5e7eb; box-shadow:0 12px 30px rgba(15,35,64,.07)}
 .s-pad{padding:96px 0}
-@media(max-width:640px){.snap{padding:56px 0} .s-pad{padding:56px 0}}
+@media(max-width:640px){.snap{padding:36px 0} .s-pad{padding:56px 0}}
 
 /* header */
 .header{position:sticky; top:var(--safe-top); z-index:40; border-bottom:1px solid var(--line);
@@ -406,13 +406,13 @@ textarea.inp{font-weight:500; line-height:1.6; resize:vertical}
 }
 @media(max-width:900px){
   html{scroll-snap-type:none}
-  .snap{min-height:auto; scroll-snap-align:none; justify-content:flex-start; padding:72px 0}
+  .snap{min-height:auto; scroll-snap-align:none; justify-content:flex-start; padding:44px 0}
   .logo-name{font-size:14px}
   .logo-badge{height:36px; width:36px}
   .hero-grid{gap:20px}
 }
 @media(max-width:640px){
-  .snap{padding:56px 0}
+  .snap{padding:36px 0}
   .wrap, .wrap-wide{padding-left:14px; padding-right:14px}
   .header-inner{gap:8px}
   .logo{gap:8px}
@@ -623,7 +623,7 @@ var DICT = {
     "Marketinški kolačići (remarketing) služe za oglašavanje i merenje poseta, preko alata trećih strana kao što su Google i Meta. Učitavaju se isključivo ako date saglasnost.",
     "Svoj izbor možete promeniti ili povući u svakom trenutku preko „Podešavanja kolačića“ u podnožju sajta, ili brisanjem podataka pregledača."
   ],
-  introEyebrow:"MENJAČNICA", introSlogan:[["Novac","menjate"],["kod","ljudi","kojima","verujete."]], introScroll:"Prevucite nagore", introScrollSub:"Pogledajte današnje kurseve",
+  introEyebrow:"MENJAČNICA", introSlogan:[["Novac","menjate"],["kod","ljudi","kojima","verujete."]], introScroll:"Prevucite nagore", introScrollSub:"I pogledajte najpovoljnije kurseve",
   testimonials:[
     {text:"Menjam novac u menjačnici PRINCIP već 10 godina. Kurs je uvek isti kao na tabli.",name:"Miloš",meta:"Zvezdara"},
     {text:"Dolazim iz Nemačke i evre zamenim u menjačnici PRINCIP odmah po dolasku.",name:"Dijana",meta:""},
@@ -719,7 +719,7 @@ var DICT = {
     "Marketing (remarketing) cookies are used for advertising and measuring visits, via third-party tools such as Google and Meta. They load only if you give consent.",
     "You can change or withdraw your choice at any time via “Cookie settings” in the site footer, or by clearing your browser data."
   ],
-  introEyebrow:"EXCHANGE OFFICE", introSlogan:[["You","exchange","money"],["with","people","you","trust."]], introScroll:"Swipe up", introScrollSub:"See today's rates",
+  introEyebrow:"EXCHANGE OFFICE", introSlogan:[["You","exchange","money"],["with","people","you","trust."]], introScroll:"Swipe up", introScrollSub:"and see the best rates",
   testimonials:[
     {text:"I have exchanged money at exchange office PRINCIP for 10 years. The rate is always the same as on the board.",name:"Miloš",meta:"Zvezdara"},
     {text:"I arrive from Germany and exchange euros at exchange office PRINCIP right after arrival.",name:"Dijana",meta:""},
