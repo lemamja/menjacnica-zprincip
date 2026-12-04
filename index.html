@@ -520,7 +520,7 @@ body.cookie-open .fab-call{display:none!important}
 /* ====== POVEZIVANJE FORMI (Make.com webhook -> Google Sheets) ======
    Nalepi URL webhooka iz Make-a izmedju navodnika. Prazno = cuva se samo lokalno. */
 var NL_WEBHOOK  = "https://hook.eu1.make.com/gfcqjkhs6wpxuwk4pdv3m3suc7wzlpm9";   // Newsletter (email prijave)
-var EXP_WEBHOOK = "";   // Iskustva klijenata (recenzije)
+var EXP_WEBHOOK = "https://hook.eu1.make.com/gg8xl2qtnmu0ulcdwxr1s156k96h1dmn";   // Iskustva klijenata (recenzije)
 function sendToWebhook(url, data){
   if(!url) return;
   try{ fetch(url, {method:"POST", body:new URLSearchParams(data)}).catch(function(){}); }catch(e){}
