@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nemanja Nedeljković | Digitalni marketing, dizajn i izrada sajtova</title>
+<meta name="description" content="Portfolio Nemanje Nedeljkovića: digitalni marketing, grafički dizajn, društvene mreže, Google i Meta oglašavanje i izrada sajtova. Beograd.">
+<meta property="og:title" content="Nemanja Nedeljković | Portfolio">
+<meta property="og:description" content="Digitalni marketing, grafički dizajn, društvene mreže, oglašavanje i izrada sajtova.">
+<meta property="og:image" content="https://nemanja-nedeljkovic-portfolio.vercel.app/assets/prag-desktop.jpg">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1b2d;--ink2:#22324a;--muted:#5b6678;--line:#e4e7ec;--bg:#f7f6f2;--card:#fff;--acc:#e0613a;--acc2:#f2b134;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(247,246,242,.85);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;letter-spacing:.02em}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--ink2);font-weight:500}
+.nav ul a:hover{color:var(--acc)}
+.nav .cta{padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.hero{padding:88px 0 64px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-180px;top:-140px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(242,177,52,.35),transparent 65%)}
+.hero:after{content:"";position:absolute;left:-200px;bottom:-260px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(224,97,58,.18),transparent 65%)}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--acc)}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(42px,7vw,86px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 22px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:720px}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 34px;list-style:none}
+.roles li{padding:8px 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.stat strong{display:block;font-family:"Playfair Display",serif;font-size:30px;line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+section{padding:84px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(32px,4.5vw,52px);line-height:1.08;letter-spacing:-.015em}
+.sec-head p{max-width:460px;color:var(--muted)}
+.proj{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
+.proj>*{min-width:0}
+.proj:nth-child(even) .shots{order:2}
+.shots{position:relative;padding-right:56px;padding-bottom:28px}
+.desk{display:block;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(15,27,45,.45),0 0 0 1px rgba(15,27,45,.06);transition:transform .35s}
+.desk:hover{transform:translateY(-4px)}
+.bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#eef0f3;border-bottom:1px solid var(--line)}
+.bar i{width:9px;height:9px;border-radius:50%;background:#cfd4db}
+.bar i:first-child{background:#f26b5b}.bar i:nth-child(2){background:#f5bf4f}.bar i:nth-child(3){background:#5bc363}
+.bar span{margin-left:10px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desk img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.phone{position:absolute;right:0;bottom:0;width:27%;min-width:110px;border-radius:22px;overflow:hidden;border:6px solid var(--ink);background:var(--ink);box-shadow:0 24px 40px -18px rgba(15,27,45,.6)}
+.phone img{aspect-ratio:9/19;object-fit:cover;object-position:top;width:100%}
+.num{font-family:"Playfair Display",serif;font-size:15px;color:var(--acc);font-weight:700}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.info h3{font-family:"Playfair Display",serif;font-size:clamp(26px,3vw,36px);line-height:1.15;margin-bottom:14px}
+.info p{color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 24px}
+.tags li{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.dark{background:var(--ink);color:#fff}
+.dark .sec-head p{color:#aab4c3}
+.gd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.gd{background:#16243a;border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.06);transition:transform .3s}
+.gd:hover{transform:translateY(-4px)}
+.gd-img{display:block;width:100%;border:0;padding:0;cursor:zoom-in;background:#e9e9e9}
+.gd-img img{aspect-ratio:1/0.97;object-fit:cover;width:100%;transition:transform .5s}
+.gd:hover .gd-img img{transform:scale(1.03)}
+.gd figcaption{padding:20px 22px 24px}
+.gd h3{font-family:"Playfair Display",serif;font-size:24px}
+.gd .kicker{color:var(--acc2);letter-spacing:.04em;text-transform:none;font-size:14px}
+.gd p:last-child{color:#c3cad6;font-size:15px;margin-top:6px}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
+.tl{list-style:none;border-left:2px solid var(--line);padding-left:26px}
+.tl li{position:relative;padding-bottom:24px}
+.tl li:before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl time{font-size:13px;font-weight:600;color:var(--acc);letter-spacing:.04em}
+.tl h4{font-size:17px;margin:2px 0}
+.tl p{font-size:14.5px;color:var(--muted)}
+.skills{display:grid;gap:18px}
+.skill{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.skill h4{font-size:15px;margin-bottom:10px}
+.skill ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.skill li{font-size:13px;padding:4px 11px;border-radius:8px;background:var(--bg);color:var(--ink2)}
+.contact{background:linear-gradient(135deg,var(--ink),#1d3557);color:#fff;border-radius:28px;padding:64px clamp(24px,5vw,72px);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.contact:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(242,177,52,.35),transparent 70%)}
+.contact p{color:#c3cad6;margin-top:14px;max-width:520px}
+.clist{display:grid;gap:14px;position:relative;z-index:1}
+.clist a{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:600;transition:background .2s;word-break:break-all}
+.clist a:hover{background:rgba(255,255,255,.16)}
+.clist small{display:block;font-weight:500;color:#aab4c3;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--acc);font-size:18px}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lb{position:fixed;inset:0;background:rgba(10,16,28,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:4vw;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-height:92vh;border-radius:12px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+ .nav ul{display:none}
+ .proj{grid-template-columns:1fr;gap:28px}
+ .proj:nth-child(even) .shots{order:0}
+ .gd-grid{grid-template-columns:1fr 1fr}
+ .cols,.contact{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+ .gd-grid{grid-template-columns:1fr}
+ .hero{padding-top:56px}
+ section{padding:64px 0}
+ .shots{padding-right:40px}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top"><b>NN</b>Nemanja Nedeljković</a>
+ <ul><li><a href="#sajtovi">Sajtovi</a></li><li><a href="#dizajn">Grafički dizajn</a></li><li><a href="#iskustvo">Iskustvo</a></li></ul>
+ <a class="cta" href="#kontakt">Kontakt</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <span class="eyebrow">Portfolio · Beograd</span>
+ <h1>Digitalni marketing,<br>dizajn i <em>sajtovi</em>.</h1>
+ <p class="lead">Ja sam Nemanja Nedeljković. Od 2016. godine radim u digitalnom marketingu: vodim društvene mreže, pravim kreative i oglase na Google-u i Meti, uređujem sajtove i radim SEO. Danas pravim i kompletne sajtove, od ideje i dizajna do objave.</p>
+ <ul class="roles"><li>Digitalni marketing</li><li>Grafički dizajn</li><li>Društvene mreže</li><li>Google Ads i Meta Ads</li><li>SEO</li><li>Izrada sajtova</li></ul>
+ <div class="actions"><a class="btn" href="#sajtovi">Pogledaj radove</a><a class="btn ghost" href="#kontakt">Kontaktiraj me</a></div>
+ <div class="stats">
+  <div class="stat"><strong>2016.</strong><span>početak rada u digitalnom marketingu</span></div>
+  <div class="stat"><strong>5</strong><span>sajtova u ovom portfoliju</span></div>
+  <div class="stat"><strong>11</strong><span>projekata grafičkog dizajna</span></div>
+  <div class="stat"><strong>EPS</strong><span>vodeći stručni saradnik u marketingu</span></div>
+ </div>
+</div></section>
+
+<section id="sajtovi"><div class="wrap">
+ <div class="sec-head"><h2>Web projekti</h2><p>Sajtovi koje sam dizajnirao i napravio. Svaki je uživo, pa klikni i isprobaj ga na računaru ili telefonu.</p></div>
+ 
+<article class="proj reveal">
+  <div class="shots">
+    <a class="desk" href="https://lemamja.github.io/menjacnica-zprincip/" target="_blank" rel="noopener" aria-label="Otvori Menjačnica Z.PRINCIP">
+      <div class="bar"><i></i><i></i><i></i><span>lemamja.github.io/menjacnica-zprincip</span></div>
+      <img src="assets/zprincip-desktop-v2.avif" alt="Menjačnica Z.PRINCIP, desktop prikaz" loading="lazy" width="1440" height="900">
+    </a>
+    <a class="phone" href="https://lemamja.github.io/menjacnica-zprincip/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <img src="assets/zprincip-mobile-v2.avif" alt="" loading="lazy">
+    </a>
+  </div>
+  <div class="info">
+    <span class="num">01</span>
+    <p class="kicker">Kompletan sajt za lokalnu firmu</p>
+    <h3>Menjačnica Z.PRINCIP</h3>
+    <p>Sajt menjačnice na Zvezdari u Beogradu. Uvod je 3D animacija u kojoj se linije slažu u znak evra, a mapa kraja sa obeleženom menjačnicom je takođe u 3D-u. Tu su i zvanični srednji kurs NBS, kalkulator, grafikon za poslednjih 30 dana i najava većeg iznosa.</p>
+    <ul class="tags"><li>Web dizajn</li><li>UI/UX</li><li>3D animacije</li><li>Responzivno</li><li>SR / EN</li></ul>
+    <a class="btn" href="https://lemamja.github.io/menjacnica-zprincip/" target="_blank" rel="noopener">Pogledaj sajt <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article class="proj reveal">
+  <div class="shots">
+    <a class="desk" href="https://www.pravdazazokija.rs/" target="_blank" rel="noopener" aria-label="Otvori Pravda za Zokija">
+      <div class="bar"><i></i><i></i><i></i><span>pravdazazokija.rs</span></div>
+      <img src="assets/pravda-desktop.jpg" alt="Pravda za Zokija, desktop prikaz" loading="lazy" width="1440" height="900">
+    </a>
+    <a class="phone" href="https://www.pravdazazokija.rs/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <img src="assets/pravda-mobile.jpg" alt="" loading="lazy">
+    </a>
+  </div>
+  <div class="info">
+    <span class="num">02</span>
+    <p class="kicker">Sajt kampanje i peticije</p>
+    <h3>Pravda za Zokija</h3>
+    <p>Sajt na kome porodica iznosi priču, hronologiju događaja, snimak i dokumenta: peticija, poruke podrške i kontakt, na latinici, ćirilici i engleskom. Analitika i Meta Pixel uključuju se tek uz saglasnost posetioca. Hostovan na Vercelu.</p>
+    <ul class="tags"><li>Web dizajn</li><li>Kampanja</li><li>LAT / ĆIR / EN</li><li>Vercel</li></ul>
+    <a class="btn" href="https://www.pravdazazokija.rs/" target="_blank" rel="noopener">Pogledaj sajt <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article class="proj reveal">
+  <div class="shots">
+    <a class="desk" href="https://lemamja.github.io/zijinbor/#/pocetna" target="_blank" rel="noopener" aria-label="Otvori Serbia Zijin Copper, redizajn">
+      <div class="bar"><i></i><i></i><i></i><span>lemamja.github.io/zijinbor</span></div>
+      <img src="assets/zijin-desktop.jpg" alt="Serbia Zijin Copper, redizajn, desktop prikaz" loading="lazy" width="1440" height="900">
+    </a>
+    <a class="phone" href="https://lemamja.github.io/zijinbor/#/pocetna" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <img src="assets/zijin-mobile.jpg" alt="" loading="lazy">
+    </a>
+  </div>
+  <div class="info">
+    <span class="num">03</span>
+    <p class="kicker">Prototip redizajna korporativnog sajta</p>
+    <h3>Serbia Zijin Copper, redizajn</h3>
+    <p>Predlog novog izgleda sajta zijinbor.com (nije zvanična stranica): animirani uvod sa logotipom, ključne brojke o kompaniji, proizvodni lanac od rude do metala, vesti, list kompanije i karijera.</p>
+    <ul class="tags"><li>Redizajn</li><li>UI/UX</li><li>Animacije</li><li>SR / EN / 中文</li></ul>
+    <a class="btn" href="https://lemamja.github.io/zijinbor/#/pocetna" target="_blank" rel="noopener">Pogledaj sajt <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article class="proj reveal">
+  <div class="shots">
+    <a class="desk" href="https://zvezdana-mapa.vercel.app" target="_blank" rel="noopener" aria-label="Otvori Zvezdana mapa">
+      <div class="bar"><i></i><i></i><i></i><span>zvezdana-mapa.vercel.app</span></div>
+      <img src="assets/zvezdana-desktop-v3.avif" alt="Zvezdana mapa, desktop prikaz" loading="lazy" width="1440" height="900">
+    </a>
+    <a class="phone" href="https://zvezdana-mapa.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <img src="assets/zvezdana-mobile-v3.avif" alt="" loading="lazy">
+    </a>
+  </div>
+  <div class="info">
+    <span class="num">04</span>
+    <p class="kicker">Web servis za natalne karte</p>
+    <h3>Zvezdana mapa</h3>
+    <p>Korisnik upiše datum, vreme i mesto rođenja, a zvezdano nebo se zavrti unazad do tog trenutka. Zatim dobija tumačenje Sunca, Meseca i podznaka i ličnu zvezdanu mapu koju može da sačuva ili podeli. Puna karta u PDF-u poručuje se na sajtu i plaća IPS QR kodom.</p>
+    <ul class="tags"><li>Web aplikacija</li><li>Animacije</li><li>UX pisanje</li><li>Responzivno</li><li>SR / EN</li></ul>
+    <a class="btn" href="https://zvezdana-mapa.vercel.app" target="_blank" rel="noopener">Pogledaj sajt <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article class="proj reveal">
+  <div class="shots">
+    <a class="desk" href="https://prag-nekretnine.vercel.app" target="_blank" rel="noopener" aria-label="Otvori Prag nekretnine">
+      <div class="bar"><i></i><i></i><i></i><span>prag-nekretnine.vercel.app</span></div>
+      <img src="assets/prag-desktop.jpg" alt="Prag nekretnine, desktop prikaz" loading="lazy" width="1440" height="900">
+    </a>
+    <a class="phone" href="https://prag-nekretnine.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <img src="assets/prag-mobile.jpg" alt="" loading="lazy">
+    </a>
+  </div>
+  <div class="info">
+    <span class="num">05</span>
+    <p class="kicker">Sajt agencije za nekretnine</p>
+    <h3>Prag nekretnine</h3>
+    <p>Sajt agencije za nekretnine sa animiranim uvodom koji te skrolovanjem vodi kroz sobe: pretraga i filtriranje ponude po gradu i tipu nekretnine, izdvojene nekretnine, pregled cele ponude sa cenama, stranice pojedinačnih oglasa, opis načina rada i kontakt forma. Hostovan na Vercelu.</p>
+    <ul class="tags"><li>Web dizajn</li><li>UI/UX</li><li>Animacije</li><li>Responzivno</li><li>Vercel</li></ul>
+    <a class="btn" href="https://prag-nekretnine.vercel.app" target="_blank" rel="noopener">Pogledaj sajt <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+</div></section>
+
+<section id="dizajn" class="dark"><div class="wrap">
+ <div class="sec-head"><h2>Grafički dizajn</h2><p>Brend identiteti, logotipi, štampa i vizuali za društvene mreže. Klikni na sliku da je uvećaš.</p></div>
+ <div class="gd-grid">
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-riari.jpg" aria-label="Uvećaj Riari Delights"><img src="assets/gd-riari.jpg" alt="Riari Delights: Brend identitet i dizajn" loading="lazy"></button>
+  <figcaption><h3>Riari Delights</h3><p class="kicker">Brend identitet i dizajn</p><p>Vizuelni identitet za brend domaće čokolade i kolača: logo, boje, tipografija i primena na pakovanju.</p></figcaption>
+</figure>
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-vitality.jpg" aria-label="Uvećaj Vitality Shop"><img src="assets/gd-vitality.jpg" alt="Vitality Shop: Logo i vizuali za društvene mreže" loading="lazy"></button>
+  <figcaption><h3>Vitality Shop</h3><p class="kicker">Logo i vizuali za društvene mreže</p><p>Logo i vizuali za društvene mreže za prodavnicu suplemenata za teretanu, sa energičnim bojama i tipografijom.</p></figcaption>
+</figure>
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-excel.jpg" aria-label="Uvećaj Excel Grasic"><img src="assets/gd-excel.jpg" alt="Excel Grasic: Press wall, kesa i podloga za miš" loading="lazy"></button>
+  <figcaption><h3>Excel Grasic</h3><p class="kicker">Press wall, kesa i podloga za miš</p><p>Press wall, promotivna kesa i podloga za miš za brend koji drži kurseve Excel-a.</p></figcaption>
+</figure>
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-sava.jpg" aria-label="Uvećaj Sava osiguranje"><img src="assets/gd-sava.jpg" alt="Sava osiguranje: Press wall, vizuali za društvene mreže, kese, bilbord" loading="lazy"></button>
+  <figcaption><h3>Sava osiguranje</h3><p class="kicker">Press wall, vizuali za društvene mreže, kese, bilbord</p><p>Press wall, vizuali za društvene mreže, promotivne kese i bilbord za osiguravajuću kuću.</p></figcaption>
+</figure>
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-eps.jpg" aria-label="Uvećaj EPS"><img src="assets/gd-eps.jpg" alt="EPS: Stand, posteri, čestitke i vizuali za društvene mreže" loading="lazy"></button>
+  <figcaption><h3>EPS</h3><p class="kicker">Stand, posteri, čestitke i vizuali za društvene mreže</p><p>Vizuelni identitet za sajam energetske industrije: brendiranje, posteri, čestitke i vizuali za društvene mreže.</p></figcaption>
+</figure>
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-ljubav.jpg" aria-label="Uvećaj LjubaV"><img src="assets/gd-ljubav.jpg" alt="LjubaV: Logotip za retro-modern dekor" loading="lazy"></button>
+  <figcaption><h3>LjubaV</h3><p class="kicker">Logotip za retro-modern dekor</p><p>Logotip za brend ručno rađenih tapiserija i dekoracija, spoj tradicije i savremenog stila.</p></figcaption>
+</figure>
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-lendorra.jpg" aria-label="Uvećaj Lendorra"><img src="assets/gd-lendorra.jpg" alt="Lendorra: Logotip" loading="lazy"></button>
+  <figcaption><h3>Lendorra</h3><p class="kicker">Logotip</p><p>Logotip za Lendorra, platformu na kojoj članice pozajmljuju haljine jedna drugoj. Ženska silueta je spojena sa slovom L, u tamnoljubičastoj boji.</p></figcaption>
+</figure>
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-tt-varprom.jpg" aria-label="Uvećaj TT Varprom"><img src="assets/gd-tt-varprom.jpg" alt="TT Varprom: Logotip" loading="lazy"></button>
+  <figcaption><h3>TT Varprom</h3><p class="kicker">Logotip</p><p>Logotip za bravarsku radnju TT Varprom, koja se bavi mašinskom obradom metala. Znak prikazuje alat za obradu i varnice, u beloj i narandžastoj na tamnoj podlozi.</p></figcaption>
+</figure>
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-make-money.jpg" aria-label="Uvećaj Make Money"><img src="assets/gd-make-money.jpg" alt="Make Money: Logotip" loading="lazy"></button>
+  <figcaption><h3>Make Money</h3><p class="kicker">Logotip</p><p>Logotip za Make Money, studio iz Beograda za fotografiju i video produkciju namenjenu fitnes centrima, trenerima i instruktorima. Kamera i novčić sa znakom dolara spojeni su u jedan znak, u zlatnoj boji na crnoj podlozi.</p></figcaption>
+</figure>
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-dental-planet.jpg" aria-label="Uvećaj Dental Planet"><img src="assets/gd-dental-planet.jpg" alt="Dental Planet: Logotip" loading="lazy"></button>
+  <figcaption><h3>Dental Planet</h3><p class="kicker">Logotip</p><p>Logotip za stomatološku ordinaciju Dental Planet dr Milić. Zub sa prstenom planete smešten je u okrugli znak, u plavoj i beloj boji.</p></figcaption>
+</figure>
+<figure class="gd reveal">
+  <button class="gd-img" data-full="assets/gd-selfie-box.jpg" aria-label="Uvećaj Selfie box"><img src="assets/gd-selfie-box.jpg" alt="Selfie box: Logotip" loading="lazy"></button>
+  <figcaption><h3>Selfie box</h3><p class="kicker">Logotip</p><p>Logotip za Selfie box iz Beograda, koji iznajmljuje magično ogledalo za fotografisanje na svadbama, veridbama, rođendanima i korporativnim događajima. Slovo S sa blendom fotoaparata u svom luku prelazi iz zelene u plavu boju.</p></figcaption>
+</figure></div>
+</div></section>
+
+<section id="iskustvo"><div class="wrap">
+ <div class="sec-head"><h2>Iskustvo i veštine</h2><p>Kratak pregled. Kompletna biografija dostupna je na zahtev.</p></div>
+ <div class="cols">
+  <ol class="tl reveal">
+   <li><time>2023. – danas</time><h4>Vodeći stručni saradnik u marketingu</h4><p>Elektroprivreda Srbije · digitalni marketing</p></li>
+   <li><time>2023. – 2025.</time><h4>Google Ads / Meta Ads</h4><p>ViviconMedia · eksterna saradnja, kampanje za više klijenata</p></li>
+   <li><time>2020. – 2023.</time><h4>Specijalista u marketingu</h4><p>Sava neživotno i Sava životno osiguranje · društvene mreže, kreative, oglasi, newsletter, SEO</p></li>
+   <li><time>2019. – 2020.</time><h4>Stručni saradnik u marketingu</h4><p>PlusPlus d.o.o. · premiumpet.si</p></li>
+   <li><time>2017. – 2018.</time><h4>Stručni saradnik u marketingu</h4><p>Intersport S Trgovina d.o.o. · intersport.rs</p></li>
+   <li><time>2016. – 2017.</time><h4>Asistent za internet prodaju i marketing</h4><p>Univers Co d.o.o. · trefsport.com, runner.rs</p></li>
+   <li><time>2015. – 2016.</time><h4>Web administrator (praksa)</h4><p>Skillset · dnevnevesti.rs, klubslikara.rs</p></li>
+  </ol>
+  <div class="skills reveal">
+   <div class="skill"><h4>Oglašavanje i analitika</h4><ul><li>Google Ads</li><li>Meta (Facebook i Instagram) Ads</li><li>Google Analytics</li><li>Google Tag Manager</li><li>Search Console</li><li>Google Trends</li></ul></div>
+   <div class="skill"><h4>SEO</h4><ul><li>Ahrefs</li><li>SEMrush</li><li>Screaming Frog</li><li>Seobility</li><li>Seolyze</li></ul></div>
+   <div class="skill"><h4>Dizajn i video</h4><ul><li>Photoshop</li><li>Illustrator</li><li>After Effects</li><li>Premiere Pro</li></ul></div>
+   <div class="skill"><h4>Web</h4><ul><li>HTML / CSS</li><li>WordPress</li><li>Wix</li><li>CMS</li><li>MailChimp</li><li>Mailjet</li></ul></div>
+   <div class="skill"><h4>Učenje u toku</h4><ul><li>Nauči Dizajn (od decembra 2026.)</li></ul></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="kontakt" style="padding-top:20px"><div class="wrap">
+ <div class="contact reveal">
+  <div><span class="eyebrow" style="color:var(--acc2)">Kontakt</span><h2 style="margin-top:14px">Imaš projekat ili ponudu?</h2><p>Javi se za sajt, kampanju, vizuale za društvene mreže ili saradnju u marketingu.</p></div>
+  <div class="clist">
+   <a href="tel:+381637567759"><span class="ico">☎</span><span><small>Telefon</small>063/756-77-59</span></a>
+   <a href="mailto:nemanjanedeljkovic_89@yahoo.com"><span class="ico">✉</span><span><small>E-mail</small>nemanjanedeljkovic_89@yahoo.com</span></a>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Nemanja Nedeljković</span><span>Beograd, Srbija</span></div></footer>
+<div class="lb" id="lb" role="dialog" aria-label="Uvećana slika"><img alt=""></div>
+<script>
+const nav=document.querySelector('.nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.gd-img').forEach(b=>b.addEventListener('click',()=>{li.src=b.dataset.full;li.alt=b.querySelector('img').alt;lb.classList.add('open')}));
+lb.addEventListener('click',()=>lb.classList.remove('open'));addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body></html>
