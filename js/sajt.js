@@ -172,7 +172,7 @@ function tacka(m) {
 function ocitaj() {
   const v = IST[G.c], n = v.length, i = G.i < 0 ? n - 1 : G.i, r = v[n - 1] - v[0], z = (r >= 0 ? "+" : "−") + fmt(Math.abs(r)), d = dm(new Date(IST.dani[i]));
   $("gV").textContent = fmt(v[i]);
-  $("gD").textContent = G.i < 0 ? T(`Na dan ${d} Promena od ${dm(new Date(IST.dani[0]))}: ${z} dinara`, `On ${d}. Change since ${dm(new Date(IST.dani[0]))}: ${z} dinars`) : T(`Na dan ${d}`, `On ${d}`);
+  $("gD").textContent = G.i < 0 ? T(`Na dan ${d} Od ${dm(new Date(IST.dani[0]))} promena ${z}`, `On ${d}. Change since ${dm(new Date(IST.dani[0]))}: ${z}`) : T(`Na dan ${d}`, `On ${d}`);
   $("gP").setAttribute("aria-valuenow", i); $("gP").setAttribute("aria-valuetext", `${d} ${fmt(v[i])} ${T("dinara", "dinars")}`);
 }
 function pokaziDan(i) { if (i === G.i) return; G.i = i; tacka(mere()); ocitaj(); }
