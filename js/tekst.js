@@ -39,37 +39,36 @@ const EN = {
  "k3h": "Sell rate",
  "k3p": "The rate at which we sell currency to you.",
  "t1h": "Why does the euro rate change?",
- "t1p": "It follows the market, so today’s rate differs from yesterday’s. An authorised exchange office stays within 1.25% above or below the official middle rate.",
+ "t1p": "It follows the market, so today’s rate differs from yesterday’s. The euro has a limit: an exchange office may not buy it at more than 1.25% below, or sell it at more than 1.25% above, the official middle rate.",
  "fTitle": "You ask, we answer",
- "nlTitle": "We’ll tell you when the rate is good",
- "nlText": "Leave your email and we’ll send you news about rates and offers.",
- "nlLab": "Your email",
- "nlBtn": "Subscribe",
- "nlC1": "I agree to receive updates and accept the",
- "priv": "privacy policy",
  "foot": "Bulevar Kralja Aleksandra 297, Belgrade, Zvezdara. Weekdays 08:00 to 20:00, Saturdays 09:00 to 15:00, closed on Sundays. Call us about public holidays.",
  "fPriv": "Privacy policy",
- "fCook": "Cookies",
- "fSet": "Cookie settings",
  "dCall": "Call",
- "ckText": "We only need to remember your choice. With your consent we turn on statistics and marketing.",
- "ckAll": "Accept all",
- "ckNo": "Reject all",
- "ckSet": "Settings",
  "st1": "dinars for one euro",
  "st1p": "The official middle rate of the National Bank of Serbia. Call 064 1698978 for our own rate.",
  "st2": "dinars for one hundred euros",
  "st2p": "A guide, at the middle rate. We charge no commission and no hidden costs.",
  "w3": "2 minutes on foot",
  "wHours": "Opening hours",
- "wCont": "Contact"
+ "wCont": "Contact",
+ "din": "dinars",
+ "gN": "The official middle rate of the National Bank of Serbia. Move along the line to see the rate for that day.",
+ "nBtn": "Tell us in advance",
+ "aT": "Tell us about a larger amount",
+ "aP": "Fill in what you need and send us a message. We’ll get back to you to agree the rate and prepare the money.",
+ "aL": "By regulation, buying more than 5,000 euros in foreign cash must be announced on the previous working day.",
+ "aA": "Amount",
+ "aDay": "When you’re coming",
+ "aName": "Your name (optional)",
+ "aS": "Send a text",
+ "aM": "Send an email"
 };
 const TXT = {
  "sr": {
   "faqs": [
    {
     "q": "Da li mi treba lična karta za zamenu novca?",
-    "a": "Za evre i većinu valuta lična karta nije potrebna za uobičajene iznose. Za kupovinu američkih dolara lična karta ili pasoš su obavezni, jer je to pravilo Narodne banke Srbije radi zaštite od falsifikata. Ličnu kartu ponesite i za iznose preko 2.000 evra."
+    "a": "Za evre i većinu valuta lična karta nije potrebna za uobičajene iznose. Kada kupujete novčanice od 50 ili 100 američkih dolara, lična karta ili pasoš su obavezni, jer se vaši podaci i brojevi novčanica upisuju u potvrdu. To pravilo Narodne banke Srbije vas štiti od falsifikata. Ličnu kartu ponesite i za iznose preko 2.000 evra."
    },
    {
     "q": "Da li menjačnica Z.PRINCIP naplaćuje proviziju?",
@@ -77,7 +76,7 @@ const TXT = {
    },
    {
     "q": "Koliki kurs smeju da imaju menjačnice?",
-    "a": "Kurs u ovlašćenim menjačnicama kreće se u rasponu od ±1,25% u odnosu na zvanični srednji kurs Narodne banke Srbije. Zato je kurs u menjačnici obično povoljniji nego u bankama, koje nemaju to ograničenje. Menjačnica Z.PRINCIP uvek drži kurs u skladu sa propisima NBS."
+    "a": "Za evro postoji granica. Kupovni kurs ne sme biti više od 1,25% ispod, a prodajni više od 1,25% iznad zvaničnog srednjeg kursa Narodne banke Srbije za taj dan. Za ostale valute ta granica ne važi, pa kurs proverite na tabli ili pozovite."
    },
    {
     "q": "Koje valute mogu da zamenim u menjačnici Z.PRINCIP?",
@@ -85,7 +84,7 @@ const TXT = {
    },
    {
     "q": "Mogu li da zamenim veći iznos, na primer nekoliko hiljada evra?",
-    "a": "Možete. Za iznose preko 2.000 evra preporučujemo da pozovete dan ranije na 064 1698978, kako bi menjačnica Z.PRINCIP pripremila dovoljno gotovine i odgovarajuće apoene. Za veće iznose ponesite ličnu kartu."
+    "a": "Možete. Za iznose preko 2.000 evra javite se dan ranije na 064 1698978 ili preko forme „Najavite veći iznos“, da pripremimo dovoljno gotovine i odgovarajuće apoene. Ako kupujete devize u vrednosti preko 5.000 evra, najava prethodnog radnog dana je obavezna po propisu. Ponesite ličnu kartu."
    },
    {
     "q": "Da li menjačnica Z.PRINCIP menja oštećene ili pocepane novčanice?",
@@ -105,26 +104,19 @@ const TXT = {
    }
   ],
   "privacy": [
-   "Menjačnica Z.PRINCIP poštuje privatnost posetilaca ovog sajta. Ova politika objašnjava koje podatke prikupljamo i kako ih koristimo.",
-   "Kontakt: kada nas pozovete telefonom ili pošaljete email, te podatke koristimo isključivo da bismo odgovorili na vaš upit.",
-   "Statistika (Google Analytics): uz vašu saglasnost koristimo Google Analytics (kolačići _ga) da bismo anonimno merili broj poseta i način korišćenja sajta, kako bismo ga poboljšali. Ovi kolačići se ne učitavaju dok ih ne prihvatite, a saglasnost možete povući u svakom trenutku preko „Podešavanja kolačića“ u podnožju sajta.",
-   "Marketing i remarketing: uz vašu saglasnost koristimo marketinške kolačiće i alate trećih strana (npr. Google i Meta) kako bismo merili posete i prikazivali vam relevantne oglase na drugim sajtovima i mrežama (remarketing). Ovi kolačići se ne učitavaju dok ih ne prihvatite, a saglasnost možete povući u svakom trenutku preko „Podešavanja kolačića“ u podnožju sajta.",
-   "Email komunikacija: ako nam ostavite email ili se prijavite za obaveštenja, možemo vam slati informacije i ponude uz vašu saglasnost. Svaki mejl sadrži link za odjavu, a odjaviti se možete i slanjem zahteva na zoran3405@gmail.com.",
-   "Vaša prava: možete tražiti uvid, ispravku, brisanje ili ograničenje obrade svojih podataka, kao i povlačenje saglasnosti, slanjem zahteva na zoran3405@gmail.com.",
+   "Menjačnica Z.PRINCIP poštuje privatnost posetilaca ovog sajta. Sajt nema reklame, ne meri posete i ne koristi kolačiće za praćenje.",
+   "Kontakt i najava zamene: forma za najavu samo sastavi poruku na vašem uređaju. Sajt je ne šalje i ne čuva, nego je vi šaljete svojim SMS-om ili mejlom. Podatke iz poruke, mejla ili poziva koristimo samo da vam odgovorimo i pripremimo zamenu.",
+   "Šta se pamti: vaš pregledač pamti samo jezik koji ste izabrali.",
+   "Tehnički podaci: sajt je na servisu GitHub Pages, a srednji kurs preuzima sa kurs.resenje.org. Kao i pri svakoj poseti sajtu, te usluge vide vašu IP adresu.",
+   "Vaša prava: možete tražiti uvid, ispravku, brisanje ili ograničenje obrade svojih podataka, slanjem zahteva na zoran3405@gmail.com.",
    "Kontakt rukovaoca: Menjačnica Z.PRINCIP, Bulevar Kralja Aleksandra 297, Beograd, Zvezdara. Email: zoran3405@gmail.com. Telefon: +381 64 1698978."
-  ],
-  "cookies": [
-   "Ovaj sajt koristi tri vrste kolačića. Neophodni pamte samo vaš izbor i uvek su uključeni jer bez njih sajt ne radi.",
-   "Statistički kolačići (Google Analytics, _ga) anonimno mere broj poseta i korišćenje sajta. Učitavaju se isključivo ako date saglasnost.",
-   "Marketinški kolačići (remarketing) služe za oglašavanje i merenje poseta, preko alata trećih strana kao što su Google i Meta. Učitavaju se isključivo ako date saglasnost.",
-   "Svoj izbor možete promeniti ili povući u svakom trenutku preko „Podešavanja kolačića“ u podnožju sajta, ili brisanjem podataka pregledača."
   ]
  },
  "en": {
   "faqs": [
    {
     "q": "Do I need an ID to exchange money?",
-    "a": "For euros and most currencies, no ID is needed for ordinary amounts. To buy US dollars, an ID or passport is mandatory, a National Bank of Serbia rule to protect against counterfeits. Bring an ID for amounts over 2,000 euros too."
+    "a": "For euros and most currencies, no ID is needed for ordinary amounts. When you buy 50 or 100 US dollar notes, an ID or passport is mandatory, because your details and the note numbers go on the receipt. This National Bank of Serbia rule protects you against counterfeits. Bring an ID for amounts over 2,000 euros too."
    },
    {
     "q": "Does exchange office Z.PRINCIP charge commission?",
@@ -132,7 +124,7 @@ const TXT = {
    },
    {
     "q": "What rate are exchange offices allowed to set?",
-    "a": "Rates at authorised exchange offices stay within ±1.25% of the official middle rate of the National Bank of Serbia. That is why an exchange office is usually more favourable than a bank, which has no such limit. Z.PRINCIP always keeps its rate within NBS rules."
+    "a": "The euro has a limit. The buy rate may not be more than 1.25% below, and the sell rate not more than 1.25% above, the official middle rate of the National Bank of Serbia for that day. The limit does not cover other currencies, so check the board or call us."
    },
    {
     "q": "Which currencies can I exchange at Z.PRINCIP?",
@@ -140,7 +132,7 @@ const TXT = {
    },
    {
     "q": "Can I exchange a larger amount, for example several thousand euros?",
-    "a": "Yes. For amounts over 2,000 euros we recommend calling a day earlier at 064 1698978 so Z.PRINCIP can prepare enough cash and the right denominations. Bring an ID for larger amounts."
+    "a": "Yes. For amounts over 2,000 euros, call a day earlier on 064 1698978 or use the form “Tell us about a larger amount”, so we can prepare enough cash and the right notes. If you are buying foreign cash worth more than 5,000 euros, announcing it on the previous working day is required by regulation. Bring an ID."
    },
    {
     "q": "Does Z.PRINCIP exchange damaged or torn banknotes?",
@@ -160,19 +152,12 @@ const TXT = {
    }
   ],
   "privacy": [
-   "Exchange office Z.PRINCIP respects the privacy of visitors to this website. This policy explains what data we collect and how we use it.",
-   "Contact: when you call us or send an email, we use that data solely to answer your enquiry.",
-   "Statistics (Google Analytics): with your consent, we use Google Analytics (the _ga cookies) to anonymously measure the number of visits and how the site is used, so we can improve it. These cookies do not load until you accept them, and you can withdraw consent at any time via “Cookie settings” in the site footer.",
-   "Marketing and remarketing: with your consent, we use marketing cookies and third-party tools (e.g. Google and Meta) to measure visits and show you relevant ads on other sites and networks (remarketing). These cookies do not load until you accept them, and you can withdraw consent at any time via “Cookie settings” in the site footer.",
-   "Email communication: if you give us your email or subscribe to updates, we may send you information and offers with your consent. Every email includes an unsubscribe link, and you can also unsubscribe by writing to zoran3405@gmail.com.",
-   "Your rights: you may request access, correction, deletion or restriction of processing of your data, and withdraw consent, by writing to zoran3405@gmail.com.",
+   "Exchange office Z.PRINCIP respects the privacy of visitors to this website. The site has no ads, does not measure visits and uses no tracking cookies.",
+   "Contact and advance notice: the form only puts a message together on your device. The site does not send or store it; you send it yourself by text or email. We use details from a message, email or call only to answer you and prepare the exchange.",
+   "What is remembered: your browser only remembers the language you chose.",
+   "Technical data: the site is hosted on GitHub Pages and loads the middle rate from kurs.resenje.org. As with any website visit, these services see your IP address.",
+   "Your rights: you may request access, correction, deletion or restriction of processing of your data, by writing to zoran3405@gmail.com.",
    "Controller contact: Exchange office Z.PRINCIP, Bulevar Kralja Aleksandra 297, Belgrade, Zvezdara. Email: zoran3405@gmail.com. Phone: +381 64 1698978."
-  ],
-  "cookies": [
-   "This site uses three types of cookies. Essential cookies only remember your choice and are always on because the site cannot work without them.",
-   "Statistics cookies (Google Analytics, _ga) anonymously measure the number of visits and how the site is used. They load only if you give consent.",
-   "Marketing (remarketing) cookies are used for advertising and measuring visits, via third-party tools such as Google and Meta. They load only if you give consent.",
-   "You can change or withdraw your choice at any time via “Cookie settings” in the site footer, or by clearing your browser data."
   ]
  }
 };

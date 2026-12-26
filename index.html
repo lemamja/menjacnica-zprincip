@@ -74,7 +74,7 @@
         <output id="out" for="amt"></output>
         <p id="rate"></p>
         <dl id="notes"></dl>
-        <p class="big" id="hint" hidden></p>
+        <p class="big" id="hint" hidden><span></span> <a href="#najava" data-k="nBtn">Najavite zamenu</a></p>
       </div>
     </div>
     <p class="fine" data-k="cNote">Iznos je okviran, jer je računat po srednjem kursu NBS. Tačan iznos dobijate na šalteru.</p>
@@ -87,6 +87,12 @@
     <p data-k="rSub">Zvanični srednji kurs Narodne banke Srbije, za orijentaciju. Dodirnite valutu i odmah izračunajte svoj iznos.</p></div>
     <table><thead><tr><th data-k="bCur">Valuta</th><th data-k="bBuy">Kupujemo</th><th data-k="bSell">Prodajemo</th></tr></thead><tbody id="rows"></tbody></table>
     <p class="fine" id="stamp2"></p>
+    <div class="graf" id="graf">
+      <div class="ghead"><div><h3 id="gT"></h3><p class="gv"><span id="gV"></span> <small data-k="din">dinara</small></p><p id="gD"></p></div>
+      <div class="curs" id="gC" role="group" aria-label="Valuta"></div></div>
+      <div class="gp" id="gP" tabindex="0" role="slider" aria-valuemin="0"><svg id="gS" aria-hidden="true"><g class="gg"></g><g class="gr"></g><path class="gl"/><line class="gx"/><circle class="gc" r="5"/></svg></div>
+      <p class="fine" data-k="gN">Zvanični srednji kurs Narodne banke Srbije. Pređite preko linije da vidite kurs za taj dan.</p>
+    </div>
   </div>
 </section>
 
@@ -95,9 +101,24 @@
     <div class="art"><canvas id="gl2" aria-hidden="true"></canvas></div>
     <div class="arts">
       <article><h2 data-k="s1h">Gotovina za oko dva minuta</h2><p data-k="s1p">Donesite evre, dolare, franke ili funte i izlazite sa dinarima. Može i obrnuto. Za zamenu do 2.000 evra nije potrebna lična karta. Za kupovinu američkih dolara uvek ponesite ličnu kartu ili pasoš.</p></article>
-      <article><h2 data-k="s2h">Veći iznosi, pripremljeni unapred</h2><p data-k="s2p">Za više od 2.000 evra javite se dan ranije, pa vas novac čeka pripremljen, u apoenima koji vam trebaju. Ponesite ličnu kartu. Vaša diskrecija nam je važna.</p><a class="btn line" href="tel:+381641698978">064 1698978</a></article>
+      <article><h2 data-k="s2h">Veći iznosi, pripremljeni unapred</h2><p data-k="s2p">Za više od 2.000 evra javite se dan ranije, pa vas novac čeka pripremljen, u apoenima koji vam trebaju. Ponesite ličnu kartu. Vaša diskrecija nam je važna.</p><a class="btn green" href="#najava" data-k="nBtn">Najavite zamenu</a></article>
       <article><h2 data-k="s3h">Bez provizije, sa potvrdom</h2><p data-k="s3p">Ne naplaćujemo proviziju. Firmama za svaku zamenu izdajemo potvrdu za knjigovodstvo, a moguća je i redovna saradnja.</p></article>
     </div>
+  </div>
+</section>
+
+<section class="naj" id="najava">
+  <div class="in two">
+    <div><h2 class="rv" data-k="aT">Najavite veći iznos</h2><p data-k="aP">Popunite šta vam treba i pošaljite nam poruku. Javljamo se da dogovorimo kurs i pripremimo novac.</p><p class="law" data-k="aL">Kupovina deviza preko 5.000 evra po propisu mora da se najavi prethodnog radnog dana.</p></div>
+    <form id="nf" autocomplete="off">
+      <div class="mode" role="group" aria-label="Smer zamene"><button type="button" id="aSell" aria-pressed="true" data-k="mSell">Menjam devize u dinare</button><button type="button" id="aBuy" aria-pressed="false" data-k="mBuy">Kupujem devize</button></div>
+      <div class="fr"><label><span data-k="aA">Iznos</span><input id="aAmt" inputmode="decimal" value="3.000" maxlength="11"></label><label><span data-k="bCur">Valuta</span><select id="aCur"></select></label></div>
+      <label><span data-k="aDay">Kada dolazite</span><select id="aDay"></select></label>
+      <label><span data-k="aName">Vaše ime (nije obavezno)</span><input id="aName" maxlength="40" autocomplete="given-name"></label>
+      <p class="msg" id="aMsg" aria-live="polite"></p>
+      <div class="acts"><a class="btn green sms" id="aSms" data-k="aS">Pošaljite SMS</a><a class="btn green eml" id="aMail" data-k="aM">Pošaljite mejl</a><button type="button" class="btn line2" id="aCopy"></button></div>
+      <p class="fine" id="aNote" role="status"></p>
+    </form>
   </div>
 </section>
 
@@ -106,7 +127,7 @@
     <h2 class="rv" data-k="wTitle">Bulevar Kralja Aleksandra 297</h2>
     <div class="route" id="route"><i class="ln"></i><i class="dt"></i><i class="dt e"></i><span data-k="w1">Stanica Cvetkova pijaca<br>tramvaji 2, 6, 7, 12 i 14</span><span class="m" data-k="w3">2 minuta peške</span><span class="r">Z.PRINCIP<br><span data-k="w2">Zvezdara, Beograd</span></span></div>
     <div class="wgrid">
-      <div><h3 data-k="wHours">Radno vreme</h3><div id="days"></div></div>
+      <div><h3 data-k="wHours">Radno vreme</h3><div id="days"></div><p class="hol" id="hol" hidden></p></div>
       <div><h3 data-k="wCont">Kontakt</h3><p class="tel"><a href="tel:+381641698978">064 1698978</a></p><p><a class="mail" href="mailto:zoran3405@gmail.com">zoran3405@gmail.com</a></p><p data-k="wSub">Ako dolazite kolima, parking potražite u sporednim ulicama.</p><p><a class="btn navy" href="https://www.google.com/maps/search/?api=1&amp;query=Bulevar+Kralja+Aleksandra+297+Beograd" target="_blank" rel="noopener" data-k="map">Otvorite mapu</a></p></div>
     </div>
   </div>
@@ -122,7 +143,7 @@
       <div class="lab c"><b data-k="k3h">Prodajni kurs</b><p data-k="k3p">Po njemu mi prodajemo valutu vama.</p></div>
     </div>
     <div class="tips">
-      <article><h3 data-k="t1h">Zašto se kurs evra menja?</h3><p data-k="t1p">Zavisi od tržišta, pa je današnji kurs drugačiji od jučerašnjeg. Kurs u ovlašćenoj menjačnici kreće se najviše 1,25% iznad ili ispod zvaničnog srednjeg kursa.</p></article>
+      <article><h3 data-k="t1h">Zašto se kurs evra menja?</h3><p data-k="t1p">Zavisi od tržišta, pa je današnji kurs drugačiji od jučerašnjeg. Za evro postoji granica: menjačnica ga ne sme kupovati za više od 1,25% ispod, ni prodavati za više od 1,25% iznad zvaničnog srednjeg kursa.</p></article>
     </div>
   </div>
 </section>
@@ -131,17 +152,6 @@
   <div class="in"><h2 class="rv" data-k="fTitle">Vi pitate, mi odgovaramo</h2><div id="faqs"></div></div>
 </section>
 
-<section class="news">
-  <div class="in two">
-    <div><h2 class="rv" data-k="nlTitle">Javimo vam kad je kurs povoljan</h2><p data-k="nlText">Ostavite email i poslaćemo vam obaveštenje o kursu i akcijama.</p></div>
-    <form id="nl" novalidate>
-      <label for="nlEmail" data-k="nlLab">Vaš email</label>
-      <div class="row"><input id="nlEmail" type="email" autocomplete="email" placeholder="ime@primer.rs"><button class="btn green" data-k="nlBtn">Prijavite se</button></div>
-      <label class="chk"><input type="checkbox" id="nlOk"><span><span data-k="nlC1">Slažem se da primam obaveštenja i prihvatam</span> <button type="button" class="lk" data-doc="privacy" data-k="priv">politiku privatnosti</button>.</span></label>
-      <p id="nlMsg" role="status"></p>
-    </form>
-  </div>
-</section>
 </main>
 
 <footer>
@@ -149,13 +159,12 @@
     <img src="img/logo-dark.png" width="620" height="181" alt="Menjačnica Z.PRINCIP" loading="lazy">
     <p data-k="foot">Bulevar Kralja Aleksandra 297, Beograd, Zvezdara. Radnim danima 08:00 do 20:00, subotom 09:00 do 15:00, nedeljom zatvoreno. Za praznike pozovite.</p>
     <p>MB 61118713, PIB 105472056</p>
-    <p class="links"><button class="lk" data-doc="privacy" data-k="fPriv">Politika privatnosti</button><button class="lk" data-doc="cookies" data-k="fCook">Kolačići</button><button class="lk" data-doc="consent" data-k="fSet">Podešavanja kolačića</button></p>
+    <p class="links"><button class="lk" data-doc="privacy" data-k="fPriv">Politika privatnosti</button></p>
   </div>
 </footer>
 
 <div class="dock"><a href="tel:+381641698978"><span data-k="dCall">Pozovite</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Bulevar+Kralja+Aleksandra+297+Beograd" target="_blank" rel="noopener" data-k="nWay">Kako do nas</a></div>
 
-<aside class="ck" id="ck" hidden><p data-k="ckText">Neophodno pamtimo samo vaš izbor. Uz vašu saglasnost uključujemo statistiku i marketing.</p><div><button class="btn green" id="ckAll" data-k="ckAll">Prihvatite sve</button><button class="btn line2" id="ckNo" data-k="ckNo">Odbijte sve</button><button class="lk" data-doc="consent" data-k="ckSet">Podešavanja</button></div></aside>
 <dialog id="doc"><button id="docX" aria-label="Zatvori">×</button><div id="docIn"></div></dialog>
 
 <script src="js/three.min.js" defer></script>

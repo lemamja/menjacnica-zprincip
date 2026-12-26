@@ -1,15 +1,13 @@
 /* ===== PODEŠAVANJA =====
    KURS_CSV: adresa Google tabele objavljene kao CSV (kolone: valuta, kupovni, prodajni;
    poseban red "azurirano" sa vremenom u drugoj koloni). Dok je prazno, prikazuje se srednji kurs NBS iz NBS ispod.
-   Kad se poveže kurs menjačnice, vratiti i tekstove st1p, st2p i rSub u index.html i tekst.js.
-   PRIJAVA_URL: adresa za prijave na obaveštenja. Dok je prazno, prijava se ne šalje. */
+   Kad se poveže kurs menjačnice, vratiti i tekstove st1p, st2p i rSub u index.html i tekst.js. */
 const KURS_CSV = "";
-const PRIJAVA_URL = "https://hook.eu1.make.com/gfcqjkhs6wpxuwk4pdv3m3suc7wzlpm9";
-/* GA_ID: Google Analytics. Dok je prazno, nema praćenja, pa se ni obaveštenje o kolačićima ne prikazuje. */
-const GA_ID = "";
 
 /* zvanični srednji kurs Narodne banke Srbije i dan za koji važi */
 const NBS = {dan: "26.12.2026.", kurs: {EUR:117.779,USD:109.9916,CHF:127.4527,GBP:140.6316,AUD:71.6548,CAD:76.684,SEK:10.4777,NOK:11.0686,DKK:15.7471}};
+/* srednji kurs za poslednjih 30 dana, dok ne stigne svež */
+let IST = {"dani":["2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26"],"EUR":[117.6432,117.6319,117.6464,117.644,117.65,117.6467,117.6479,117.6471,117.646,117.6541,117.6728,117.7042,117.7475,117.7693,117.786,117.7827,117.786,117.7875,117.7912,117.8007,117.8054,117.779,117.779],"USD":[107.3093,107.1426,107.7348,108.0393,108.3134,108.7308,108.8123,108.7111,108.1902,108.2673,108.1154,109.2078,109.2176,109.6753,109.6398,110.3041,109.701,110.2363,110.2191,110.3209,110.2221,109.9916,109.9916],"CHF":[128.9947,128.4191,128.491,128.4183,127.9082,127.641,127.7809,127.3375,126.7874,126.5915,126.8846,126.3734,126.4471,126.3755,126.0013,126.3627,126.6925,127.0768,127.2455,127.3108,127.5779,127.4527,127.4527],"GBP":[140.587,140.5903,140.9614,140.9754,140.9657,140.9111,140.8619,141.1314,140.5735,140.8862,140.9424,140.9631,140.9981,140.9061,140.5058,140.8042,140.4388,140.8268,140.6462,140.7248,140.7808,140.6316,140.6316]};
 const SREDNJI = !KURS_CSV;
 const IME = {EUR:["evro","euro"],USD:["američki dolar","US dollar"],CHF:["švajcarski franak","Swiss franc"],GBP:["britanska funta","British pound"],AUD:["australijski dolar","Australian dollar"],CAD:["kanadski dolar","Canadian dollar"],SEK:["švedska kruna","Swedish krona"],NOK:["norveška kruna","Norwegian krone"],DKK:["danska kruna","Danish krone"]};
 const APOENI = {RSD:[5000,2000,1000,500,200,100,50,20,10],EUR:[200,100,50,20,10,5],USD:[100,50,20,10,5,1],CHF:[200,100,50,20,10],GBP:[50,20,10,5],AUD:[100,50,20,10,5],CAD:[100,50,20,10,5],SEK:[1000,500,200,100,50,20],NOK:[1000,500,200,100,50],DKK:[500,200,100,50]};
@@ -84,7 +82,8 @@ function calc() {
   $("notes").innerHTML = kom.length ? `<dt>${T("Na primer, u apoenima", "For example, in notes")}</dt>` + kom.map(([n, k]) => `<dd><b>${fmt(n, 0)}</b><span>× ${k}</span></dd>`).join("") : "";
   const eur = (sell ? a * b : a) / kurs.EUR[0];
   $("hint").hidden = eur <= 2000;
-  $("hint").textContent = T("Za više od 2.000 evra pozovite dan ranije na 064 1698978 i ponesite ličnu kartu.", "For more than 2,000 euros, call 064 1698978 a day earlier and bring an ID.");
+  $("hint").firstChild.textContent = !sell && eur > 5000 ? T("Kupovina deviza preko 5.000 evra mora da se najavi prethodnog radnog dana.", "Buying more than 5,000 euros in foreign cash must be announced on the previous working day.")
+    : T("Za više od 2.000 evra javite se dan ranije i ponesite ličnu kartu.", "For more than 2,000 euros, let us know a day earlier and bring an ID.");
 }
 $("amt").oninput = e => { const v = e.target.value.replace(/[^\d.,]/g, ""); if (v !== e.target.value) e.target.value = v; calc(); };
 $("cform").onsubmit = e => e.preventDefault();
@@ -92,21 +91,145 @@ $("quick").onclick = e => { const n = e.target.dataset.n; if (n) { $("amt").valu
 $("curs").onclick = e => { const c = e.target.dataset.c; if (c) { cur = c; calcUI(); calc(); } };
 for (const [id, m, v] of [["mSell", "sell", "100"], ["mBuy", "buy", "10000"]]) $(id).onclick = () => { if (mode !== m) { mode = m; $("amt").value = v; calcUI(); calc(); } };
 
-/* ---------- radno vreme (uvek po beogradskom vremenu) ---------- */
+/* ---------- radno vreme i praznici (uvek po beogradskom vremenu) ----------
+   Dok ne znamo kako menjačnica radi na praznik, sajt poziva na telefon.
+   Kad znate, upišite dan ovde: null = ne radi, [9, 15] = radi od 9 do 15.  Primer: {"2027-01-01": null, "2027-01-02": [9, 15]} */
+const PRAZNIK_RADI = {};
+const dan = (y, m, d) => new Date(Date.UTC(y, m - 1, d)), iso = d => d.toISOString().slice(0, 10), plus = (d, n) => new Date(+d + n * 864e5);
+function praznici(y) {
+  const a = y % 4, b = y % 7, c = y % 19, e = (19 * c + 15) % 30, f = (2 * a + 4 * b - e + 34) % 7, u = plus(dan(y, Math.floor((e + f + 114) / 31), (e + f + 114) % 31 + 1), 13);
+  const N = ["Nova godina", "New Year"], S = ["Dan državnosti", "Statehood Day"], R = ["Praznik rada", "Labour Day"];
+  return {[iso(plus(u, -2))]: ["Veliki petak", "Good Friday"], [iso(plus(u, 1))]: ["Vaskrsni ponedeljak", "Easter Monday"], [`${y}-01-01`]: N, [`${y}-01-02`]: N, [`${y}-01-07`]: ["Božić", "Orthodox Christmas"],
+    [`${y}-02-15`]: S, [`${y}-02-16`]: S, [`${y}-05-01`]: R, [`${y}-05-02`]: R, [`${y}-11-11`]: ["Dan primirja", "Armistice Day"]};
+}
 function sada() {
-  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {timeZone: "Europe/Belgrade", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date()).map(x => [x.type, x.value]));
-  return [["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), +p.hour + p.minute / 60];
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {timeZone: "Europe/Belgrade", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return [dan(+p.year, +p.month, +p.day), +p.hour + p.minute / 60];
 }
+const DANI = [["nedelja", "Sunday"], ["ponedeljak", "Monday"], ["utorak", "Tuesday"], ["sreda", "Wednesday"], ["četvrtak", "Thursday"], ["petak", "Friday"], ["subota", "Saturday"]];
+const U = ["u nedelju", "u ponedeljak", "u utorak", "u sredu", "u četvrtak", "u petak", "u subotu"];
+const dm = d => T(`${d.getUTCDate()}.${d.getUTCMonth() + 1}.`, d.toLocaleDateString("en-GB", {day: "numeric", month: "long", timeZone: "UTC"}));
+/* sati za dan: niz = radi, null = ne radi, "?" = praznik, radno vreme nije potvrđeno */
+function sati(d) {
+  const k = iso(d), w = d.getUTCDay();
+  if (k in PRAZNIK_RADI) return PRAZNIK_RADI[k];
+  return w === 0 ? null : praznici(d.getUTCFullYear())[k] ? "?" : w === 6 ? [9, 15] : [8, 20];
+}
+const hh = h => String(h).padStart(2, "0") + ":00";
 function radno() {
-  const [d, h] = sada(), sat = x => x === 0 ? null : x === 6 ? [9, 15] : [8, 20], s = sat(d), on = s && h >= s[0] && h < s[1];
-  let t;
-  if (on) t = T(`Otvoreno, radimo do ${s[1]}:00`, `Open until ${s[1]}:00`);
-  else if (s && h < s[0]) t = T(`Zatvoreno, otvaramo danas u 0${s[0]}:00`, `Closed, opens today at 0${s[0]}:00`);
-  else { const n = (d + 1) % 7; t = n === 0 ? T("Zatvoreno, otvaramo u ponedeljak u 08:00", "Closed, opens Monday at 08:00") : T(`Zatvoreno, otvaramo sutra u 0${sat(n)[0]}:00`, `Closed, opens tomorrow at 0${sat(n)[0]}:00`); }
+  const [d, h] = sada(), s = sati(d), on = Array.isArray(s) && h >= s[0] && h < s[1];
+  let t, n = 1;
+  if (on) t = T(`Otvoreno, radimo do ${hh(s[1])}`, `Open until ${hh(s[1])}`);
+  else if (s === "?") t = T("Danas je praznik, pozovite za radno vreme", "Public holiday today, call for hours");
+  else if (s && h < s[0]) t = T(`Zatvoreno, otvaramo danas u ${hh(s[0])}`, `Closed, opens today at ${hh(s[0])}`);
+  else {
+    while (n < 14 && !sati(plus(d, n))) n++;
+    const x = plus(d, n), q = sati(x), w = x.getUTCDay();
+    t = q === "?" ? (n === 1 ? T("Zatvoreno. Sutra je praznik, pozovite za radno vreme", "Closed. Tomorrow is a holiday, call for hours") : T("Zatvoreno, pozovite za radno vreme", "Closed, call for hours"))
+      : n === 1 ? T(`Zatvoreno, otvaramo sutra u ${hh(q[0])}`, `Closed, opens tomorrow at ${hh(q[0])}`) : T(`Zatvoreno, otvaramo ${U[w]} u ${hh(q[0])}`, `Closed, opens ${DANI[w][1]} at ${hh(q[0])}`);
+  }
   $("open").classList.toggle("on", !!on); $("open").lastElementChild.textContent = t;
-  const im = T(["Nedelja", "Ponedeljak", "Utorak", "Sreda", "Četvrtak", "Petak", "Subota"], ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
-  $("days").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<div class="${i === d ? "now" : ""}"><span>${im[i]}</span><span>${i === 0 ? T("zatvoreno", "closed") : i === 6 ? "09:00 – 15:00" : "08:00 – 20:00"}</span></div>`).join("");
+  $("days").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => { const m = DANI[i][+(lang === "en")]; return `<div class="${i === d.getUTCDay() ? "now" : ""}"><span>${m[0].toUpperCase() + m.slice(1)}</span><span>${i === 0 ? T("zatvoreno", "closed") : i === 6 ? "09:00 – 15:00" : "08:00 – 20:00"}</span></div>`; }).join("");
+  const pr = [];
+  for (let i = 0; i <= 8; i++) { const x = plus(d, i), im = praznici(x.getUTCFullYear())[iso(x)]; if (im && x.getUTCDay()) { const q = sati(x); pr.push([dm(x), im[+(lang === "en")], q === "?" ? "" : q ? `${hh(q[0])} – ${hh(q[1])}` : T("ne radimo", "closed")]); } }
+  $("hol").hidden = !pr.length;
+  $("hol").replaceChildren(...pr.flatMap(([a, b, c]) => { const e = document.createElement("span"), f = document.createElement("b"); f.textContent = a; e.append(f, ` ${b}${c ? ": " + c : ""}`); return [e]; }),
+    ...(pr.some(p => !p[2]) ? [T("Za radno vreme na praznik pozovite 064\u00a01698978.", "Call 064\u00a01698978 for holiday hours.")] : []));
 }
+
+/* ---------- grafikon: srednji kurs kroz 30 dana, sa gravurom ispod linije ---------- */
+const G = {c: "EUR", i: -1, v: null, raf: 0, on: mirno || !("IntersectionObserver" in window)};
+const NS = "http://www.w3.org/2000/svg", RED = 16;
+const gen = {EUR: ["Evro", "Euro"], USD: ["Američki dolar", "US dollar"], CHF: ["Švajcarski franak", "Swiss franc"], GBP: ["Britanska funta", "British pound"]};
+function opseg(v) { const a = Math.min(...v), b = Math.max(...v), r = Math.max((b - a) * 1.3, b * .004), m = (a + b) / 2; return [m - r / 2, m + r / 2]; }
+function graf() {
+  $("gC").innerHTML = GL.map(k => `<button type="button" data-c="${k}" aria-pressed="${k === G.c}">${k}</button>`).join("");
+  $("gT").textContent = `${gen[G.c][+(lang === "en")]}, ${T("poslednjih 30 dana", "last 30 days")}`;
+  $("gP").setAttribute("aria-label", $("gT").textContent); $("gP").setAttribute("aria-valuemax", IST.dani.length - 1);
+  crtaj(); ocitaj();
+}
+function mere() {
+  const w = $("gP").clientWidth, h = $("gP").clientHeight, uska = w < 600, L = 0, R = uska ? 54 : 74, t = 14, b = 34, D = IST.dani.map(Date.parse), n = D.length;
+  return {w, h, L, t, dno: h - b, x: i => L + 8 + (D[i] - D[0]) / (D[n - 1] - D[0]) * (w - L - R - 8), kraj: w - R, y: q => t + (1 - q) * (h - b - t)};
+}
+function crtaj() {
+  if (!$("gP").clientWidth) return;
+  const m = mere(), v = IST[G.c], [lo, hi] = opseg(v), q = G.v || v.map(x => (x - lo) / (hi - lo)), S = $("gS"); G.v = q;
+  S.setAttribute("viewBox", `0 0 ${m.w} ${m.h}`);
+  const put = f => q.map((a, i) => `${i ? "L" : "M"}${m.x(i).toFixed(1)} ${f(m.y(a), i).toFixed(1)}`).join("");
+  const r = S.querySelector(".gr"); while (r.childNodes.length < RED) r.append(document.createElementNS(NS, "path"));
+  [...r.childNodes].forEach((p, k) => { const u = (k + 1) / (RED + 1); p.setAttribute("d", put((y, i) => y + (m.dno - y) * u + Math.sin(i * .9 + k * .35) * 3 * u * (1 - u) * 4)); p.style.opacity = .62 * (1 - u) + .06; });
+  S.querySelector(".gl").setAttribute("d", put(y => y));
+  const g = [], tx = (x, y, s, a) => `<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+  for (const u of [0.08, .5, .92]) { const y = m.y(u); g.push(`<line x1="0" x2="${m.kraj}" y1="${y}" y2="${y}"/>`, tx(m.w, y + 5, fmt(lo + (hi - lo) * u), "end")); }
+  const n = q.length; for (const i of m.w < 600 ? [0, n - 1] : [0, Math.round(n / 3), Math.round(2 * n / 3), n - 1]) g.push(tx(m.x(i), m.h - 6, dm(new Date(IST.dani[i])), i ? i === n - 1 ? "end" : "middle" : "start"));
+  S.querySelector(".gg").innerHTML = g.join(""); tacka(m);
+}
+function tacka(m) {
+  const S = $("gS"), n = IST.dani.length, i = G.i < 0 ? n - 1 : G.i, x = m.x(i), y = m.y(G.v[i]), c = S.querySelector(".gc"), l = S.querySelector(".gx");
+  c.setAttribute("cx", x); c.setAttribute("cy", y); for (const [k, z] of [["x1", x], ["x2", x], ["y1", y], ["y2", m.dno]]) l.setAttribute(k, z);
+}
+function ocitaj() {
+  const v = IST[G.c], n = v.length, i = G.i < 0 ? n - 1 : G.i, r = v[n - 1] - v[0], z = (r >= 0 ? "+" : "−") + fmt(Math.abs(r)), d = dm(new Date(IST.dani[i]));
+  $("gV").textContent = fmt(v[i]);
+  $("gD").textContent = G.i < 0 ? T(`Na dan ${d} Promena od ${dm(new Date(IST.dani[0]))}: ${z} dinara`, `On ${d}. Change since ${dm(new Date(IST.dani[0]))}: ${z} dinars`) : T(`Na dan ${d}`, `On ${d}`);
+  $("gP").setAttribute("aria-valuenow", i); $("gP").setAttribute("aria-valuetext", `${d} ${fmt(v[i])} ${T("dinara", "dinars")}`);
+}
+function pokaziDan(i) { if (i === G.i) return; G.i = i; tacka(mere()); ocitaj(); }
+$("gC").onclick = e => {
+  const c = e.target.dataset.c; if (!c || c === G.c) return;
+  const od = G.v, v = IST[c], [lo, hi] = opseg(v), ka = v.map(x => (x - lo) / (hi - lo)), t0 = performance.now(); G.c = c; G.i = -1; cancelAnimationFrame(G.raf);
+  if (mirno || !od) { G.v = null; graf(); $("gC").querySelector(`[data-c=${c}]`).focus(); return; }
+  graf(); $("gC").querySelector(`[data-c=${c}]`).focus();
+  const korak = t => { const n = ka.length; G.v = ka.map((b, i) => { const p = Math.min(1, Math.max(0, (t - t0 - i / n * 350) / 650)), s = 1 - (1 - p) ** 3; return od[i] + (b - od[i]) * s; }); crtaj(); if (t - t0 < 1020) G.raf = requestAnimationFrame(korak); else { G.v = ka; crtaj(); } };
+  G.raf = requestAnimationFrame(korak);
+};
+$("gP").onpointermove = $("gP").onpointerdown = e => { const m = mere(), x = e.clientX - $("gP").getBoundingClientRect().left; let b = 0; IST.dani.forEach((_, i) => { if (Math.abs(m.x(i) - x) < Math.abs(m.x(b) - x)) b = i; }); pokaziDan(b); };
+$("gP").onpointerleave = $("gP").onblur = () => pokaziDan(-1);
+$("gP").onkeydown = e => { const n = IST.dani.length, i = G.i < 0 ? n - 1 : G.i, k = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: n - 1}[e.key]; if (k === undefined) return; e.preventDefault(); pokaziDan(Math.min(n - 1, Math.max(0, k))); };
+addEventListener("resize", crtaj);
+if (G.on) $("graf").classList.add("on"); else { const o = new IntersectionObserver(z => { if (z[0].isIntersecting) { $("graf").classList.add("on"); o.disconnect(); } }, {threshold: .35}); o.observe($("gP")); }
+async function istorija() {
+  try {
+    const kraj = sada()[0], od = iso(plus(kraj, -30)), dok = iso(kraj), nov = {};
+    await Promise.all(GL.map(async k => {
+      const r = await fetch(`https://kurs.resenje.org/api/v1/currencies/${k.toLowerCase()}/rates/${od}/count/31`); if (!r.ok) throw 0;
+      const R = (await r.json()).rates.filter(x => x.date <= dok), a = [], v = []; let p;
+      for (const x of R) { const z = x.exchange_middle / x.parity; if (!(z > 0)) throw 0; if (x.date_from !== p) { a.push(x.date); v.push(z); } p = x.date_from; if (x === R.at(-1) && a.at(-1) !== x.date) { a.push(x.date); v.push(z); } }
+      nov[k] = [a, v];
+    }));
+    const a = nov.EUR[0]; if (a.length < 5 || !GL.every(k => nov[k][0].join() === a.join())) throw 0;
+    cancelAnimationFrame(G.raf); IST = {dani: a, ...Object.fromEntries(GL.map(k => [k, nov[k][1]]))}; G.v = null; G.i = -1; graf();
+  } catch {}
+}
+
+/* ---------- najava većeg iznosa: sajt samo sastavi poruku, posetilac je šalje sam ---------- */
+let smer = "sell";
+function najava() {
+  const c = $("aCur").value || "EUR", bio = $("aDay").value;
+  $("aCur").innerHTML = Object.keys(IME).map(k => `<option${k === c ? " selected" : ""}>${k}</option>`).join("");
+  const [d, h] = sada(), s = sati(d), o = []; let n = Array.isArray(s) && h < s[1] ? 1 : 0;
+  /* ako je danas već zatvoreno, najava se računa od sledećeg radnog dana */
+  if (!n) { n = 1; while (!Array.isArray(sati(plus(d, n)))) n++; n++; }
+  for (; o.length < 8; n++) { const x = plus(d, n); if (Array.isArray(sati(x))) o.push(x); }
+  $("aDay").innerHTML = o.map(x => `<option value="${iso(x)}"${iso(x) === bio ? " selected" : ""}>${DANI[x.getUTCDay()][+(lang === "en")]}, ${dm(x)}</option>`).join("");
+  $("aCopy").textContent = T("Kopirajte poruku", "Copy the message"); poruka();
+}
+function poruka() {
+  $("aSell").setAttribute("aria-pressed", smer === "sell"); $("aBuy").setAttribute("aria-pressed", smer === "buy");
+  const a = broj($("aAmt").value), k = $("aCur").value, x = new Date($("aDay").value), im = $("aName").value.trim(), i = `${fmt(a, a % 1 ? 2 : 0)} ${k}`;
+  const t = !a ? "" : (smer === "sell" ? T(`Dobar dan, želim da zamenim ${i} u dinare.`, `Hello, I would like to exchange ${i} for dinars.`) : T(`Dobar dan, želim da kupim ${i}.`, `Hello, I would like to buy ${i}.`))
+    + T(` Dolazim ${U[x.getUTCDay()]}, ${dm(x)} Molim vas da mi javite kurs i pripremite novac.`, ` I am coming on ${DANI[x.getUTCDay()][1]}, ${dm(x)}. Please let me know the rate and prepare the money.`) + (im ? ` ${im}` : "");
+  $("aMsg").textContent = t || T("Upišite iznos.", "Enter an amount.");
+  for (const [e, u] of [["aSms", "sms:+381641698978?&body="], ["aMail", `mailto:zoran3405@gmail.com?subject=${encodeURIComponent(T("Najava zamene", "Exchange notice"))}&body=`]]) t ? $(e).href = u + encodeURIComponent(t) : $(e).removeAttribute("href");
+  $("aCopy").disabled = !t;
+  const sr = k => (kurs && kurs[k] ? kurs[k][0] : NBS.kurs[k]), e = a * sr(k) / sr("EUR");
+  $("aNote").textContent = a && e <= 2000 ? T("Za ovaj iznos najava nije potrebna, samo svratite.", "No notice is needed for this amount, just drop in.") : T("Zamena je dogovorena tek kad vam se javimo. Ponesite ličnu kartu.", "The exchange is agreed only once we get back to you. Bring an ID.");
+}
+$("nf").onsubmit = e => e.preventDefault(); $("nf").oninput = poruka;
+for (const [i, m] of [["aSell", "sell"], ["aBuy", "buy"]]) $(i).onclick = () => { smer = m; poruka(); };
+$("aCopy").onclick = async () => { const t = $("aMsg").textContent; try { await navigator.clipboard.writeText(t); } catch { const r = document.createRange(); r.selectNodeContents($("aMsg")); getSelection().removeAllRanges(); getSelection().addRange(r); return $("aNote").textContent = T("Poruka je označena, kopirajte je.", "The message is selected, copy it."); } $("aCopy").textContent = T("Kopirano", "Copied"); setTimeout(() => $("aCopy").textContent = T("Kopirajte poruku", "Copy the message"), 2000); };
+$("hint").lastElementChild.onclick = () => { smer = mode; $("aCur").value = cur; const a = broj($("amt").value), [, s] = kurs[cur]; $("aAmt").value = fmt(mode === "sell" ? a : Math.floor(a / s), 0); poruka(); };
 
 /* ---------- jezik ---------- */
 const SR = {};
@@ -117,49 +240,24 @@ function jezik(l) {
   document.querySelectorAll("[data-k]").forEach(e => e.innerHTML = l === "sr" ? SR[e.dataset.k] : EN[e.dataset.k]);
   $("lsr").setAttribute("aria-pressed", l === "sr"); $("len").setAttribute("aria-pressed", l === "en");
   $("faqs").innerHTML = TXT[l].faqs.map((f, i) => `<details name="f"${i ? "" : " open"}><summary>${f.q}<i></i></summary><p>${f.a}</p></details>`).join("");
-  $("nlMsg").textContent = ""; rows(); calcUI(); calc(); radno(); traka();
+  rows(); graf(); najava(); calcUI(); calc(); radno(); traka();
 }
 $("lsr").onclick = () => jezik("sr"); $("len").onclick = () => jezik("en");
 
-/* ---------- meni, prozori, kolačići, prijava ---------- */
+/* ---------- meni, prozor ---------- */
 const meni = on => { $("nav").classList.toggle("on", on); $("burger").setAttribute("aria-expanded", on); };
 $("burger").onclick = () => meni(!$("nav").classList.contains("on")); $("nav").onclick = () => meni(false);
-let izbor = null; try { izbor = JSON.parse(pam("princip_consent")); } catch {}
-function sacuvaj(m, a) { izbor = {marketing: m, analytics: a}; pam("princip_consent", JSON.stringify(izbor)); $("ck").hidden = true; $("doc").close(); statistika(); }
-function statistika() {
-  if (!GA_ID || !izbor?.analytics || window.gtag) return;
-  document.head.append(Object.assign(document.createElement("script"), {async: true, src: "https://www.googletagmanager.com/gtag/js?id=" + GA_ID}));
-  window.dataLayer = []; window.gtag = function () { dataLayer.push(arguments); }; gtag("js", new Date()); gtag("config", GA_ID, {anonymize_ip: true});
-}
-statistika();
-$("ckAll").onclick = () => sacuvaj(true, true); $("ckNo").onclick = () => sacuvaj(false, false);
 document.addEventListener("click", e => {
   const d = e.target.closest("[data-doc]")?.dataset.doc; if (!d) return; e.preventDefault();
-  const h = {privacy: T("Politika privatnosti", "Privacy policy"), cookies: T("Kolačići", "Cookies"), consent: T("Podešavanja kolačića", "Cookie settings")}[d];
-  const cat = (id, n, o, on, dis) => `<label class="cat"><span><b>${n}</b><br>${o}</span><input type="checkbox" id="${id}"${on ? " checked" : ""}${dis ? " disabled" : ""}></label>`;
-  $("docIn").innerHTML = `<h2>${h}</h2>` + (d !== "consent" ? TXT[lang][d].map(p => `<p>${p}</p>`).join("") :
-    cat("k0", T("Neophodni", "Essential"), T("Pamte vaš izbor. Uvek su uključeni.", "Remember your choice. Always on."), 1, 1) +
-    cat("kA", T("Statistika", "Statistics"), T("Google Analytics, anonimno merenje poseta.", "Google Analytics, anonymous visit counts."), izbor?.analytics) +
-    cat("kM", "Marketing", T("Oglasi i remarketing (npr. Google, Meta).", "Ads and remarketing (e.g. Google, Meta)."), izbor?.marketing) +
-    `<button class="btn green" id="kS">${T("Sačuvajte izbor", "Save choice")}</button>`);
-  if (d === "consent") $("kS").onclick = () => sacuvaj($("kM").checked, $("kA").checked);
+  $("docIn").innerHTML = `<h2>${T("Politika privatnosti", "Privacy policy")}</h2>` + TXT[lang][d].map(p => `<p>${p}</p>`).join("");
   $("doc").showModal(); $("doc").scrollTop = 0;
 });
 $("docX").onclick = () => $("doc").close(); $("doc").onclick = e => { if (e.target === $("doc")) $("doc").close(); };
-$("nl").onsubmit = async e => {
-  e.preventDefault(); const m = $("nlMsg"), v = $("nlEmail").value.trim();
-  if (!/^\S+@\S+\.\S+$/.test(v)) return m.textContent = T("Unesite ispravnu email adresu.", "Please enter a valid email address.");
-  if (!$("nlOk").checked) return m.textContent = T("Potrebna je saglasnost za prijavu.", "Consent is required to subscribe.");
-  if (!PRIJAVA_URL) return m.textContent = T("Ovo je probna verzija, prijava nije poslata.", "This is a preview, nothing was sent.");
-  try { await fetch(PRIJAVA_URL, {method: "POST", mode: "no-cors", body: new URLSearchParams({tip: "newsletter", email: v, ts: new Date().toISOString()})}); e.target.reset(); m.textContent = T("Hvala! Vaša prijava je zabeležena.", "Thank you! You are subscribed."); }
-  catch { m.textContent = T("Prijava nije uspela. Pokušajte ponovo.", "That didn’t work. Please try again."); }
-};
 
 /* ---------- kretanje na skrol ---------- */
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 function skrol() {
   const r = $("route").getBoundingClientRect(); $("route").style.setProperty("--p", mirno ? 1 : cl((innerHeight * .88 - r.top) / (innerHeight * .5)));
-  if (GA_ID && !izbor && scrollY > innerHeight * 4.2) $("ck").hidden = false;
 }
 addEventListener("scroll", skrol, {passive: true}); addEventListener("resize", skrol);
 if (!mirno && "IntersectionObserver" in window) {
@@ -180,3 +278,4 @@ async function srednji() {
 jezik(pam("zp_jezik") === "en" ? "en" : "sr"); skrol(); setInterval(radno, 30000);
 if (KURS_CSV) { povuci(); setInterval(povuci, 300000); }
 if (SREDNJI) { srednji(); setInterval(srednji, 3600000); }
+istorija();
