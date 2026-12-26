@@ -54,7 +54,14 @@ const EN = {
  "t1h": "Why does the rate change?",
  "t1p": "It depends on supply and demand in the market, so it is a little different every day.",
  "fTitle": "You ask, we answer",
+ "fName": "Registered company name",
+ "fAdr": "Address",
+ "fAdrV": "Bulevar kralja Aleksandra 297, Belgrade, Zvezdara",
+ "fTel": "Phone",
+ "fMb": "Company number",
+ "fNbs": "Exchange office number, NBS register",
  "fPriv": "Privacy policy",
+ "fCook": "Cookies",
  "dCall": "Call",
  "st1": "dinars for one euro",
  "st1p": "The official middle rate of the National Bank of Serbia. Call 064 1698978 for our own rate.",
@@ -112,13 +119,17 @@ const TXT = {
     "a": "Menjačnica Z.PRINCIP je na Bulevaru Kralja Aleksandra 297, na Zvezdari u Beogradu, kod Cvetkove pijace. Parking možete pronaći u sporednim ulicama, a lako se stiže i tramvajem."
    }
   ],
+  "cookies": [
+   "Ovaj sajt ne koristi kolačiće, ni za reklame ni za merenje poseta. Zato vas i ne pitamo za saglasnost.",
+   "Vaš pregledač pamti samo jezik koji izaberete, da bi se sajt sledeći put otvorio na njemu. Taj podatak ostaje na vašem uređaju i možete ga obrisati u podešavanjima pregledača."
+  ],
   "privacy": [
    "Menjačnica Z.PRINCIP poštuje privatnost posetilaca ovog sajta. Sajt nema reklame, ne meri posete i ne koristi kolačiće za praćenje.",
    "Kontakt i najava zamene: forma za najavu samo sastavi poruku na vašem uređaju. Sajt je ne šalje i ne čuva, nego je vi šaljete svojim SMS-om ili mejlom. Podatke iz poruke, mejla ili poziva koristimo samo da vam odgovorimo i pripremimo zamenu.",
    "Šta se pamti: vaš pregledač pamti samo jezik koji ste izabrali.",
    "Tehnički podaci: sajt je na servisu GitHub Pages, a srednji kurs preuzima sa kurs.resenje.org. Kao i pri svakoj poseti sajtu, te usluge vide vašu IP adresu.",
    "Vaša prava: možete tražiti uvid, ispravku, brisanje ili ograničenje obrade svojih podataka, slanjem zahteva na zoran3405@gmail.com.",
-   "Kontakt rukovaoca: Menjačnica Z.PRINCIP, Bulevar Kralja Aleksandra 297, Beograd, Zvezdara. Email: zoran3405@gmail.com. Telefon: +381 64 1698978."
+   "Kontakt rukovaoca: Tijana Nedeljković PR Menjačnica Z. Princip Beograd, Bulevar Kralja Aleksandra 297, Beograd, Zvezdara. Email: zoran3405@gmail.com. Telefon: +381 64 1698978."
   ]
  },
  "en": {
@@ -160,13 +171,17 @@ const TXT = {
     "a": "Z.PRINCIP is at Bulevar Kralja Aleksandra 297, in Zvezdara, Belgrade, near Cvetkova pijaca. You can find parking in the side streets, and it is easy to reach by tram."
    }
   ],
+  "cookies": [
+   "This website uses no cookies, neither for advertising nor for measuring visits. That is why we do not ask for your consent.",
+   "Your browser only remembers the language you choose, so the site opens in it next time. That stays on your device, and you can delete it in your browser settings."
+  ],
   "privacy": [
    "Exchange office Z.PRINCIP respects the privacy of visitors to this website. The site has no ads, does not measure visits and uses no tracking cookies.",
    "Contact and advance notice: the form only puts a message together on your device. The site does not send or store it; you send it yourself by text or email. We use details from a message, email or call only to answer you and prepare the exchange.",
    "What is remembered: your browser only remembers the language you chose.",
    "Technical data: the site is hosted on GitHub Pages and loads the middle rate from kurs.resenje.org. As with any website visit, these services see your IP address.",
    "Your rights: you may request access, correction, deletion or restriction of processing of your data, by writing to zoran3405@gmail.com.",
-   "Controller contact: Exchange office Z.PRINCIP, Bulevar Kralja Aleksandra 297, Belgrade, Zvezdara. Email: zoran3405@gmail.com. Phone: +381 64 1698978."
+   "Controller contact: Tijana Nedeljković PR Menjačnica Z. Princip Beograd, Bulevar Kralja Aleksandra 297, Belgrade, Zvezdara. Email: zoran3405@gmail.com. Phone: +381 64 1698978."
   ]
  }
 };

@@ -248,7 +248,7 @@ const meni = on => { $("nav").classList.toggle("on", on); $("burger").setAttribu
 $("burger").onclick = () => meni(!$("nav").classList.contains("on")); $("nav").onclick = () => meni(false);
 document.addEventListener("click", e => {
   const d = e.target.closest("[data-doc]")?.dataset.doc; if (!d) return; e.preventDefault();
-  $("docIn").innerHTML = `<h2>${T("Politika privatnosti", "Privacy policy")}</h2>` + TXT[lang][d].map(p => `<p>${p}</p>`).join("");
+  $("docIn").innerHTML = `<h2>${d === "cookies" ? T("Kolačići", "Cookies") : T("Politika privatnosti", "Privacy policy")}</h2>` + TXT[lang][d].map(p => `<p>${p}</p>`).join("");
   $("doc").showModal(); $("doc").scrollTop = 0;
 });
 $("docX").onclick = () => $("doc").close(); $("doc").onclick = e => { if (e.target === $("doc")) $("doc").close(); };
