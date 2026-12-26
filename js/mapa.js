@@ -21,8 +21,8 @@
     /* zgrade */
     const P = [], N = [], C = [];
     for (const b of MAPA.z) {
-      const [h, nas] = b, t = par(b.slice(2)), n = t.length, vis = nas ? 9 : h; let cx = 0, cy = 0; for (const p of t) { cx += p[0] / n; cy += p[1] / n; }
-      const d = nas ? 0 : Math.hypot(cx, cy), tacka = (p, z, nx, ny, nz) => { P.push(p[0], p[1], z); N.push(nx, ny, nz); C.push(d, nas, vis); };
+      const [h, nas] = b, t = par(b.slice(2)), n = t.length, vis = nas === 1 ? 9 : h; let cx = 0, cy = 0; for (const p of t) { cx += p[0] / n; cy += p[1] / n; }
+      const d = nas === 1 ? 0 : Math.hypot(cx, cy), tacka = (p, z, nx, ny, nz) => { P.push(p[0], p[1], z); N.push(nx, ny, nz); C.push(d, nas === 1 ? 1 : 0, nas === 2 ? -vis : vis); };
       for (let i = 0; i < n; i++) { const a = t[i], c = t[(i + 1) % n], l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, nx = (c[1] - a[1]) / l, ny = -(c[0] - a[0]) / l;
         for (const [p, z] of [[a, 0], [c, 0], [c, vis], [a, 0], [c, vis], [a, vis]]) tacka(p, z, nx, ny, 0); }
       for (const f of THREE.ShapeUtils.triangulateShape(t.map(p => new THREE.Vector2(p[0], p[1])), [])) for (const i of f) tacka(t[i], vis, 0, 0, 1);
@@ -32,8 +32,8 @@ attribute vec3 c;varying vec3 vN,vC;varying float vR;
 void main(){vN=normal;vC=c;vP=position;vR=clamp((uG*1.9-.12-c.x/520.)/.55,0.,1.);vR=1.-pow(1.-vR,3.);vP.z*=max(vR,.004);gl_Position=projectionMatrix*modelViewMatrix*vec4(vP,1.);}`, `
 varying vec3 vN,vC;varying float vR;
 void main(){
-  float s=max(0.,dot(vN,normalize(vec3(-.55,-.35,.75)))),krov=step(.5,vN.z),m=magla(vP.xy);
-  vec3 a=mix(vec3(.055,.125,.215),vec3(.20,.32,.46),s);a=mix(a,vec3(.115,.205,.315)+vC.z*.0035,krov);
+  float s=max(0.,dot(vN,normalize(vec3(-.55,-.35,.75)))),krov=step(.5,vN.z),poz=step(vC.z,0.),m=magla(vP.xy);
+  vec3 a=mix(vec3(.055,.125,.215),vec3(.20,.32,.46),s);a=mix(a,vec3(.115,.205,.315)+abs(vC.z)*.0035,krov);a=mix(a,mix(vec3(.20,.33,.47),vec3(.50,.63,.75),max(s,krov)),poz);
   float f=abs(fract(vP.z/3.1+.5)-.5)*3.1,w=fwidth(vP.z)*.9,l=(1.-smoothstep(w*.4,w*1.4,f))*(1.-krov)*(1.-smoothstep(.5,1.6,fwidth(vP.z)))*vR;
   a+=l*vec3(.10,.17,.24);
   vec3 z=mix(vec3(.02,.36,.24),vec3(.06,.72,.46),s);z=mix(z,vec3(.09,.80,.52),krov)+l*.18;
@@ -60,16 +60,30 @@ vec3 k=mix(vec3(.42,.54,.67),mix(vec3(.10,.78,.52),vec3(1.,.97,.86),v),clamp(v+r
     /* talas oko menjačnice */
     mreza({position: [[-90, -90, 0, 90, -90, 0, 90, 90, 0, -90, -90, 0, 90, 90, 0, -90, 90, 0], 3]}, mat("void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", `
 void main(){float r=length(vP.xy),a=0.;for(int i=0;i<2;i++){float q=fract(uT*.22+float(i)*.5),d=abs(r-q*88.);a+=(1.-smoothstep(.6,2.2,d))*(1.-q);}gl_FragColor=vec4(.2,.92,.62,a*.8*smoothstep(.6,1.,uG));}`, {transparent: true, depthWrite: false, depthTest: false}), 1);
-    mera();
+    mera(); sir(); new MutationObserver(sir).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
   }
   const tram = [];
   function mera() { W = okv.clientWidth || 1; H = okv.clientHeight || 1; gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+  /* poznata mesta: natpis se skloni kad bi prešao preko važnijeg */
+  const mesta = [...okv.querySelectorAll(".mp")].map(e => ({e, x: +e.dataset.x, y: +e.dataset.y, h: +(innerWidth < 700 && e.dataset.t || e.dataset.h), l: e.classList.contains("l"), on: false})); for (const m of mesta) if (m.h < 0) { const i = m.e.firstElementChild, s = i.nextElementSibling; i.style.cssText = `top:0;bottom:auto;height:${-m.h}px`; s.style.cssText = `top:${-m.h}px`; }
+  const sir = () => { for (const m of mesta) { const s = m.e.querySelector("span"); m.w = s.offsetWidth; m.v = s.offsetHeight; } };
+  function poznata(v) {
+    const px = (x, y, z) => { const p = V(x, y, z).project(cam); return [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H]; }, n = px(0, 0, 10), s = px(10, -48, 0), nw = $("mN").firstElementChild.offsetWidth / 2;
+    const sw = $("mS").querySelector("span").offsetWidth + 22, zauzeto = [[n[0] - nw, n[1] - 90, n[0] + nw, n[1] - 44], [s[0] - (W < 700 ? sw : 8), s[1] - 10, s[0] + (W < 700 ? 8 : sw), s[1] + 22]];
+    for (const m of mesta) {
+      const [x, y] = px(m.x, m.y, 8), d = m.on ? 2 : 12, gore = m.h < 0 ? y - m.h : y - m.h - m.v, kut = l => [l ? x - m.w : x, gore, l ? x : x + m.w, gore + m.v];
+      const staje = b => v > .5 && b[0] > d && b[2] < W - d && b[1] > d && y < H - 24 && !zauzeto.some(q => b[0] - d < q[2] && b[2] + d > q[0] && b[1] - d < q[3] && b[3] + d > q[1]);
+      let b = kut(m.l), on = staje(b); if (!on && !m.on && +getComputedStyle(m.e).opacity < .02) { const c = kut(!m.l); if (staje(c)) { b = c; on = true; m.l = !m.l; m.e.classList.toggle("l", m.l); } }
+      m.on = on;
+      if (m.on) zauzeto.push(b); m.e.style.transform = `translate(${x}px,${y}px)`; m.e.classList.toggle("on", m.on);
+    }
+  }
   function natpis(e, x, y, z, v) { const p = V(x, y, z).project(cam); e.style.transform = `translate(${(p.x * .5 + .5) * W}px,${(-p.y * .5 + .5) * H}px)`; e.style.opacity = v; }
   function crtaj(t) {
-    const k = g * g * (3 - 2 * g), el = (78 - 40 * k) * Math.PI / 180, az = -.42 + .3 * k + ug + (mirno ? 0 : Math.sin(t * .12) * .05), r = (W < 700 ? 760 : 700) - 210 * k, y0 = W < 700 ? 6 : 0;
+    const k = g * g * (3 - 2 * g), el = (78 - 40 * k) * Math.PI / 180, az = -.42 + (W < 700 ? .4 : .3) * k + ug + (mirno ? 0 : Math.sin(t * .12) * .05), r = (W < 700 ? 860 : 700) - 210 * k, y0 = W < 700 ? 6 : 0;
     cam.position.set(Math.sin(az) * Math.cos(el) * r, -Math.cos(az) * Math.cos(el) * r + y0, Math.sin(el) * r); cam.lookAt(0, y0, 12);
     u.uG.value = g; u.uT.value = t; for (const f of tram) f(t); gl.render(S, cam);
-    const v = cl((g - .72) / .2); natpis($("mN"), 0, 0, 10, v); natpis($("mS"), 10, -48, 0, v);
+    const v = cl((g - .72) / .2); natpis($("mN"), 0, 0, 10, v); natpis($("mS"), 10, -48, 0, v); poznata(v);
   }
   const napredak = () => { const r = okv.getBoundingClientRect(); return mirno ? 1 : cl((innerHeight - r.top - r.height * .15) / (innerHeight * .62)); };
   function krug(ms) {

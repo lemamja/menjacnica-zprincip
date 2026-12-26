@@ -129,7 +129,11 @@ function radno() {
       : n === 1 ? T(`Zatvoreno, otvaramo sutra u ${hh(q[0])}`, `Closed, opens tomorrow at ${hh(q[0])}`) : T(`Zatvoreno, otvaramo ${U[w]} u ${hh(q[0])}`, `Closed, opens ${DANI[w][1]} at ${hh(q[0])}`);
   }
   $("open").classList.toggle("on", !!on); $("open").lastElementChild.textContent = t;
-  $("days").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => { const m = DANI[i][+(lang === "en")]; return `<div class="${i === d.getUTCDay() ? "now" : ""}"><span>${m[0].toUpperCase() + m.slice(1)}</span><span>${i === 0 ? T("zatvoreno", "closed") : i === 6 ? "09:00 – 15:00" : "08:00 – 20:00"}</span></div>`; }).join("");
+$("sad").classList.toggle("on", !!on); $("sad").lastElementChild.textContent = t;
+  /* dani kao vremenska linija od 7 do 21 h, sa crtom koja pokazuje koliko je sada sati */
+  const X = v => (v - 7) / 14 * 100;
+  $("days").innerHTML = [1, 2, 3, 4, 5, 6, 0].map((i, r) => { const m = DANI[i][+(lang === "en")], danas = i === d.getUTCDay(), q = i === 0 ? null : i === 6 ? [9, 15] : [8, 20];
+    return `<div class="${danas ? "now" : ""}${q ? "" : " ne"}" style="--r:${r}"><b>${m[0].toUpperCase() + m.slice(1)}</b><i>${q ? `<u style="left:${X(q[0])}%;width:${X(q[1]) - X(q[0])}%"></u>` : ""}${danas && h >= 7 && h <= 21 ? `<s style="left:${X(h)}%"></s>` : ""}</i><span>${q ? `${hh(q[0])} – ${hh(q[1])}` : T("zatvoreno", "closed")}</span></div>`; }).join("");
   const pr = [];
   for (let i = 0; i <= 8; i++) { const x = plus(d, i), im = praznici(x.getUTCFullYear())[iso(x)]; if (im && x.getUTCDay()) { const q = sati(x); pr.push([dm(x), im[+(lang === "en")], q === "?" ? "" : q ? `${hh(q[0])} – ${hh(q[1])}` : T("ne radimo", "closed")]); } }
   $("hol").hidden = !pr.length;
@@ -261,6 +265,7 @@ if (!mirno && "IntersectionObserver" in window) {
   document.querySelectorAll(".rv").forEach(e => { e.classList.add("rv0"); io.observe(e); });
 }
 
+if (!mirno && "IntersectionObserver" in window) { const k = $("kont"); k.classList.add("ceka"); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { k.classList.remove("ceka"); o.disconnect(); } }, {rootMargin: "0px 0px -22% 0px"}).observe(k); }
 document.body.classList.toggle("srednji", SREDNJI);
 /* svaki dan nov srednji kurs NBS; ako izvor ne odgovori, ostaje poslednji upisan, sa svojim datumom */
 async function srednji() {
