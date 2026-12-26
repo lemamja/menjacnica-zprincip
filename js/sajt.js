@@ -256,10 +256,6 @@ $("docX").onclick = () => $("doc").close(); $("doc").onclick = e => { if (e.targ
 
 /* ---------- kretanje na skrol ---------- */
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-function skrol() {
-  const r = $("route").getBoundingClientRect(); $("route").style.setProperty("--p", mirno ? 1 : cl((innerHeight * .88 - r.top) / (innerHeight * .5)));
-}
-addEventListener("scroll", skrol, {passive: true}); addEventListener("resize", skrol);
 if (!mirno && "IntersectionObserver" in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-v"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
   document.querySelectorAll(".rv").forEach(e => { e.classList.add("rv0"); io.observe(e); });
@@ -275,7 +271,7 @@ async function srednji() {
     const [g, m, d] = s.EUR.date.split("-"); NBS.dan = `${+d}.${+m}.${g}.`; kurs = novi; traka(); rows(); calcUI(); calc();
   } catch {}
 }
-jezik(pam("zp_jezik") === "en" ? "en" : "sr"); skrol(); setInterval(radno, 30000);
+jezik(pam("zp_jezik") === "en" ? "en" : "sr"); setInterval(radno, 30000);
 if (KURS_CSV) { povuci(); setInterval(povuci, 300000); }
 if (SREDNJI) { srednji(); setInterval(srednji, 3600000); }
 istorija();
