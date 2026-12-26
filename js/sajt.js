@@ -32,14 +32,14 @@ function kolo(o, txt, unit) {
 const GL = ["EUR", "USD", "CHF", "GBP"];
 function traka() {
   if (!$("traka").firstChild) $("traka").innerHTML = GL.map(k => `<div><b>${k}</b><span class="k"></span><span class="n" role="img"></span><span class="k"></span><span class="n" role="img"></span></div>`).join("");
-  [...$("traka").children].forEach((e, i) => { const [, k1, n1, k2, n2] = e.children, r = kurs && kurs[GL[i]]; k1.textContent = SREDNJI ? T("srednji", "middle") : T("kupujemo", "we buy"); k2.hidden = n2.hidden = SREDNJI; k2.textContent = T("prodajemo", "we sell");
+  [...$("traka").children].forEach((e, i) => { const [, k1, n1, k2, n2] = e.children, r = kurs && kurs[GL[i]]; k1.textContent = SREDNJI ? T("srednji", "middle") : T("kupujemo", "we buy"); k1.hidden = k2.hidden = n2.hidden = SREDNJI; k2.textContent = T("prodajemo", "we sell");
     if (r) { kolo(n1, fmt(r[0])); kolo(n2, fmt(r[1])); } else n1.textContent = n2.textContent = "–"; });
-  $("sOne").textContent = kurs ? fmt(kurs.EUR[0]) : "–"; $("sGet").textContent = kurs ? fmt(Math.round(100 * kurs.EUR[0]), 0) : "–";
+  $("sOne").textContent = kurs ? fmt(kurs.EUR[0]) : "–";
 }
 
 /* ---------- kursna lista, vreme kursa ---------- */
 function rows() {
-  $("rows").innerHTML = kurs ? Object.keys(kurs).map(k => `<tr data-c="${k}"><td><button type="button">${k} <small>${IME[k][+(lang === "en")]}</small></button></td><td>${fmt(kurs[k][0], SREDNJI ? 4 : 2)}</td>${SREDNJI ? "" : `<td>${fmt(kurs[k][1])}</td>`}</tr>`).join("") : "";
+  $("rows").innerHTML = kurs ? Object.keys(kurs).map(k => `<tr data-c="${k}"><td><button type="button"><img src="img/z/${k}.svg" width="32" height="32" alt="">${k} <small>${IME[k][+(lang === "en")]}</small></button></td><td>${fmt(kurs[k][0], SREDNJI ? 4 : 2)}</td>${SREDNJI ? "" : `<td>${fmt(kurs[k][1])}</td>`}</tr>`).join("") : "";
   const el = (tag, txt) => Object.assign(document.createElement(tag), tag === "b" ? {className: "tag", textContent: txt} : {textContent: txt});
   for (const id of ["stamp", "stamp2"]) $(id).replaceChildren(...(!kurs ? [el("span", T("Kurs trenutno nije dostupan. Pozovite 064 1698978.", "Rates are unavailable right now. Call 064 1698978."))]
     : KURS_CSV ? [el("span", T("Kurs ažuriran: ", "Rates updated: ") + vreme)]

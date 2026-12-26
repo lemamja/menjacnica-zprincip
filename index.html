@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://lemamja.github.io/menjacnica-zprincip/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23099F67'/%3E%3Cpath d='M10 9h12L11 23h12' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" href="fonts/geist-latin-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=ae829a41">
+<link rel="stylesheet" href="stil.css?v=7cdda34a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FinancialService","name":"Menjačnica Z.PRINCIP","foundingDate":"2008","telephone":"+381641698978","email":"zoran3405@gmail.com","currenciesAccepted":"RSD, EUR, USD, CHF, GBP, AUD, CAD, SEK, NOK, DKK","address":{"@type":"PostalAddress","streetAddress":"Bulevar Kralja Aleksandra 297","addressLocality":"Beograd","addressRegion":"Zvezdara","addressCountry":"RS"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}]}
 </script>
@@ -29,8 +29,8 @@
     <a href="#kalkulator" data-k="nCalc">Kalkulator</a>
     <a href="#kurs" data-k="nRates">Kursna lista</a>
     <a href="#usluge" data-k="nServ">Usluge</a>
-    <a href="#dolazak" data-k="nWay">Kako do nas</a>
     <a href="#pitanja" data-k="nFaq">Pitanja</a>
+    <a href="#dolazak" data-k="nWay">Kako do nas</a>
   </nav>
   <div class="lang" role="group" aria-label="Jezik / Language"><button id="lsr" aria-pressed="true">SR</button><button id="len" aria-pressed="false">EN</button></div>
   <a class="btn green call" href="tel:+381641698978">064 1698978</a>
@@ -46,10 +46,9 @@
         <h1 data-k="h1">Novac menjate kod ljudi kojima verujete.</h1>
         <p data-k="lead">Bulevar Kralja Aleksandra 297, kod Cvetkove pijace. Bez provizije, od 2008. godine.</p>
         <p class="open" id="open"><i></i><span></span></p>
-        <div class="acts"><a class="btn green" href="#kalkulator" data-k="cta">Izračunajte iznos</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Bulevar+Kralja+Aleksandra+297+Beograd" target="_blank" rel="noopener" data-k="map">Otvorite mapu</a></div>
+        <div class="acts"><a class="btn green" href="#kalkulator" data-k="cta">Izračunajte iznos</a><a class="btn line" href="#dolazak" data-k="nWay">Kako do nas</a></div>
       </div>
       <div class="step"><p class="fig" id="sOne"></p><h2 data-k="st1">dinara za jedan evro</h2><p data-k="st1p">Zvanični srednji kurs Narodne banke Srbije. Za naš kurs pozovite 064 1698978.</p></div>
-      <div class="step"><p class="fig" id="sGet">0</p><h2 data-k="st2">dinara za sto evra</h2><p data-k="st2p">Okvirno, po srednjem kursu. Menjamo bez provizije i bez skrivenih troškova.</p></div>
     </div>
     <div class="strip"><div class="in"><div id="traka"></div><p class="bfoot" id="stamp"></p></div></div>
   </div>
@@ -85,26 +84,37 @@
   <div class="in">
     <div class="two"><h2 class="rv" data-k="rTitle">Kursna lista</h2>
     <p data-k="rSub">Zvanični srednji kurs Narodne banke Srbije, za orijentaciju. Dodirnite valutu i odmah izračunajte svoj iznos.</p></div>
+    <div class="rg"><div>
     <table><thead><tr><th data-k="bCur">Valuta</th><th data-k="bBuy">Kupujemo</th><th data-k="bSell">Prodajemo</th></tr></thead><tbody id="rows"></tbody></table>
     <p class="fine" id="stamp2"></p>
+    </div>
     <div class="graf" id="graf">
       <div class="ghead"><div><h3 id="gT"></h3><p class="gv"><span id="gV"></span> <small data-k="din">dinara</small></p><p id="gD"></p></div>
       <div class="curs" id="gC" role="group" aria-label="Valuta"></div></div>
       <div class="gp" id="gP" tabindex="0" role="slider" aria-valuemin="0"><svg id="gS" aria-hidden="true"><g class="gg"></g><g class="gr"></g><path class="gl"/><line class="gx"/><circle class="gc" r="5"/></svg></div>
       <p class="fine" data-k="gN">Prevucite preko linije da vidite svaki dan.</p>
       <div class="zasto"><h3 data-k="t1h">Zašto se kurs menja?</h3><p data-k="t1p">Zavisi od ponude i tražnje na tržištu, zato je svaki dan malo drugačiji.</p></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="know" id="saveti">
+  <div class="in">
+    <h2 class="rv" data-k="kTitle">Dobro je znati pre zamene</h2>
+    <div class="spread" id="spread">
+      <div class="axis"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+      <div class="lab a"><b data-k="k1h">Kupovni kurs</b><p data-k="k1p">Po njemu mi kupujemo valutu od vas.</p></div>
+      <div class="lab b"><b data-k="k2h">Srednji kurs</b><p data-k="k2p">Između kupovnog i prodajnog. Zvanični objavljuje Narodna banka Srbije.</p></div>
+      <div class="lab c"><b data-k="k3h">Prodajni kurs</b><p data-k="k3p">Po njemu mi prodajemo valutu vama.</p></div>
     </div>
   </div>
 </section>
 
 <section class="serv" id="usluge">
-  <div class="in sv">
-    <div class="art"><canvas id="gl2" aria-hidden="true"></canvas></div>
-    <div class="arts">
-      <article><h2 data-k="s1h">Gotovina za oko dva minuta</h2><p data-k="s1p">Donesite evre, dolare, franke ili funte i izlazite sa dinarima. Može i obrnuto. Za zamenu do 2.000 evra nije potrebna lična karta. Za kupovinu američkih dolara uvek ponesite ličnu kartu ili pasoš.</p></article>
-      <article><h2 data-k="s2h">Veći iznosi, pripremljeni unapred</h2><p data-k="s2p">Za više od 2.000 evra javite se dan ranije, pa vas novac čeka pripremljen, u apoenima koji vam trebaju. Ponesite ličnu kartu. Vaša diskrecija nam je važna.</p><a class="btn green" href="#najava" data-k="nBtn">Najavite zamenu</a></article>
-      <article><h2 data-k="s3h">Bez provizije, sa potvrdom</h2><p data-k="s3p">Ne naplaćujemo proviziju. Firmama za svaku zamenu izdajemo potvrdu za knjigovodstvo, a moguća je i redovna saradnja.</p></article>
-    </div>
+  <div class="in arts">
+      <article><h3 data-k="s1h">Gotovina za oko dva minuta</h3><p data-k="s1p">Donesite evre, dolare, franke ili funte i izlazite sa dinarima. Može i obrnuto. Za zamenu do 2.000 evra nije potrebna lična karta. Za kupovinu američkih dolara uvek ponesite ličnu kartu ili pasoš.</p></article>
+      <article><h3 data-k="s2h">Veći iznosi, pripremljeni unapred</h3><p data-k="s2p">Za više od 2.000 evra javite se dan ranije, pa vas novac čeka pripremljen, u apoenima koji vam trebaju. Ponesite ličnu kartu. Vaša diskrecija nam je važna.</p><a class="btn line" href="#najava" data-k="nBtn">Najavite zamenu</a></article>
+      <article><h3 data-k="s3h">Bez provizije, sa potvrdom</h3><p data-k="s3p">Ne naplaćujemo proviziju. Firmama za svaku zamenu izdajemo potvrdu za knjigovodstvo, a moguća je i redovna saradnja.</p></article>
   </div>
 </section>
 
@@ -121,6 +131,10 @@
       <p class="fine" id="aNote" role="status"></p>
     </form>
   </div>
+</section>
+
+<section class="faq" id="pitanja">
+  <div class="in"><h2 class="rv" data-k="fTitle">Vi pitate, mi odgovaramo</h2><div id="faqs"></div></div>
 </section>
 
 <section class="way" id="dolazak">
@@ -151,41 +165,24 @@
   </div></div>
 </section>
 
-<section class="know" id="saveti">
-  <div class="in">
-    <h2 class="rv" data-k="kTitle">Dobro je znati pre zamene</h2>
-    <div class="spread" id="spread">
-      <div class="axis"><i class="a"></i><i class="b"></i><i class="c"></i></div>
-      <div class="lab a"><b data-k="k1h">Kupovni kurs</b><p data-k="k1p">Po njemu mi kupujemo valutu od vas.</p></div>
-      <div class="lab b"><b data-k="k2h">Srednji kurs</b><p data-k="k2p">Između kupovnog i prodajnog. Zvanični objavljuje Narodna banka Srbije.</p></div>
-      <div class="lab c"><b data-k="k3h">Prodajni kurs</b><p data-k="k3p">Po njemu mi prodajemo valutu vama.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="pitanja">
-  <div class="in"><h2 class="rv" data-k="fTitle">Vi pitate, mi odgovaramo</h2><div id="faqs"></div></div>
-</section>
-
 </main>
 
 <footer>
   <div class="in">
     <img src="img/logo-dark.png" width="620" height="181" alt="Menjačnica Z.PRINCIP" loading="lazy">
-    <p data-k="foot">Bulevar Kralja Aleksandra 297, Beograd, Zvezdara. Radnim danima 08:00 do 20:00, subotom 09:00 do 15:00, nedeljom zatvoreno. Za praznike pozovite.</p>
     <p>MB 61118713, PIB 105472056</p>
     <p class="links"><button class="lk" data-doc="privacy" data-k="fPriv">Politika privatnosti</button></p>
   </div>
 </footer>
 
-<div class="dock"><a href="tel:+381641698978"><span data-k="dCall">Pozovite</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Bulevar+Kralja+Aleksandra+297+Beograd" target="_blank" rel="noopener" data-k="nWay">Kako do nas</a></div>
+<div class="dock"><a href="tel:+381641698978"><span data-k="dCall">Pozovite</span></a><a href="#dolazak" data-k="nWay">Kako do nas</a></div>
 
 <dialog id="doc"><button id="docX" aria-label="Zatvori">×</button><div id="docIn"></div></dialog>
 
 <script src="js/three.min.js?v=7a7802bf" defer></script>
-<script src="js/tekst.js?v=91642a5a" defer></script>
-<script src="js/sajt.js?v=d27f66dd" defer></script>
-<script src="js/scena.js?v=67ddf3c2" defer></script>
+<script src="js/tekst.js?v=e5791779" defer></script>
+<script src="js/sajt.js?v=d018079f" defer></script>
+<script src="js/scena.js?v=988a6fb6" defer></script>
 <script src="js/podaci.js?v=e588d468" defer></script>
 <script src="js/mapa.js?v=56cb64f4" defer></script>
 </body>

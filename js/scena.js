@@ -68,41 +68,34 @@ void main(){
 }
 
 (() => {
-  const seg = (x, a, b) => cl((x - a) / (b - a)), io = t => t * t * (3 - 2 * t), sec = $("scene"), st = document.querySelector(".stage"), kor = [...document.querySelectorAll(".step")], usl = $("usluge"), blok = [...document.querySelectorAll(".sv article")];
-  let P = 0, A = null, B = null, visA = true, visB = false, raf = 0, last = 0, fB = 0;
+  const seg = (x, a, b) => cl((x - a) / (b - a)), io = t => t * t * (3 - 2 * t), sec = $("scene"), st = document.querySelector(".stage"), kor = [...document.querySelectorAll(".step")], KRAJ = .58;
+  let P = 0, A = null, vid = true, raf = 0, last = 0;
   const cilj = () => cl(-sec.getBoundingClientRect().top / Math.max(1, sec.offsetHeight - innerHeight));
 
   function prizor() {
-    const p = cl(P / .76);                  // ostatak skrola: kalkulator prelazi preko prizora
-    const gr = [[-1, -.5, .13, .21], [.19, .29, .52, .6], [.58, .68, 2, 3]];      // kada koji tekst stoji
+    const p = cl(P / KRAJ);                 // ostatak skrola: kalkulator prelazi preko prizora
+    const gr = [[-1, -.5, .12, .26], [.34, .5, 2, 3]];      // kada koji tekst stoji
     kor.forEach((e, i) => {
       const [a, b, c, d] = gr[i], u = seg(p, a, b), o = seg(p, c, d), v = Math.min(u, 1 - o);
       e.style.opacity = v; e.style.transform = `translateY(${(1 - io(u)) * 46 - io(o) * 46}px)`; e.style.visibility = v < .01 ? "hidden" : "visible";
     });
-    if (kurs) $("sGet").textContent = fmt(Math.round(100 * kurs.EUR[0]) * io(seg(p, .58, .76)), 0);
-    const s = seg(P, .76, 1); st.style.setProperty("--s", s); document.body.classList.toggle("prelaz", s > 0 && s < 1); document.body.classList.toggle("dan", $("kalkulator").getBoundingClientRect().top < 70);
-    if (A) { A.a = io(seg(p, .08, .32)); A.f = seg(p, .5, .68); A.blize = s * 2.2; }
-  }
-  function uslugeF() {                      // koja je usluga na redu
-    const sir = innerWidth > 820, r = blok.map(e => { const b = e.querySelector("h2").getBoundingClientRect(); return b.top; }), y = innerHeight * (sir ? .42 : .66);
-    let f = 0; for (let i = 0; i < r.length - 1; i++) f += io(seg(y, r[i] + (r[i + 1] - r[i]) * .35, r[i] + (r[i + 1] - r[i]) * .8));
-    blok.forEach((e, i) => e.style.opacity = sir ? .28 + .72 * cl(1.15 - Math.abs(f - i)) : 1); return f;
+    const s = seg(P, KRAJ, 1); st.style.setProperty("--s", s); document.body.classList.toggle("prelaz", s > 0 && s < 1); document.body.classList.toggle("dan", $("kalkulator").getBoundingClientRect().top < 70);
+    if (A) { A.a = io(seg(p, .06, .46)); A.f = seg(P, KRAJ * .86, KRAJ + .2); A.blize = s * 2.2; }      // evro prelazi u dinar dok kalkulator dolazi
   }
   function krug(ms) {
-    raf = 0; if (document.hidden || !(visA || visB)) return;
-    const dt = Math.min(.05, (ms - last) / 1000), k = 1 - Math.exp(-dt * 8); last = ms;
-    if (visA) { const c = cilj(); P += (c - P) * k; if (Math.abs(c - P) < .0004) P = c; prizor(); A?.crtaj(ms / 1000 + 6); }
-    if (visB) { fB += (uslugeF() - fB) * k; if (B) { B.f = fB; B.crtaj(ms / 1000); } }
+    raf = 0; if (document.hidden || !vid) return;
+    const dt = Math.min(.05, (ms - last) / 1000), k = 1 - Math.exp(-dt * 8), c = cilj(); last = ms;
+    P += (c - P) * k; if (Math.abs(c - P) < .0004) P = c; prizor(); A?.crtaj(ms / 1000 + 6);
     raf = requestAnimationFrame(krug);
   }
   const kreni = () => { if (!raf && !mirno) raf = requestAnimationFrame(krug); };
   if (!mirno) { P = cilj(); prizor(); }
-  document.fonts.load("700 90px Geist", "€RSD2Z").catch(() => {}).then(() => {
-    try { A = new Gravura($("gl"), ["€", "RSD"], {sirina: 4.5}); B = new Gravura($("gl2"), ["2 min", "2.000", "0%"], {a: 1, sirina: 4.5}); } catch { A = B = null; }
-    if (mirno) { A?.crtaj(6); B?.crtaj(6); }
-    if (matchMedia("(hover:hover)").matches) addEventListener("pointermove", e => { for (const g of [A, B]) if (g) { g.mx = e.clientX / innerWidth * 2 - 1; g.my = e.clientY / innerHeight * 2 - 1; } }, {passive: true});
-    if (A && B) { const ro = new ResizeObserver(() => { for (const g of [A, B]) { g.mera(); g.crtaj(6); } }); ro.observe(A.cv); ro.observe(B.cv); }
-    const vid = new IntersectionObserver(es => { for (const e of es) e.target === sec ? visA = e.isIntersecting : visB = e.isIntersecting; if (!visA) document.body.classList.add("dan"); else if (mirno) document.body.classList.remove("dan"); kreni(); }); vid.observe(sec); vid.observe(usl);
+  document.fonts.load("700 90px Geist", "€RSD").catch(() => {}).then(() => {
+    try { A = new Gravura($("gl"), ["€", "RSD"], {sirina: 4.5}); } catch { A = null; }
+    if (mirno) A?.crtaj(6);
+    if (A && matchMedia("(hover:hover)").matches) addEventListener("pointermove", e => { A.mx = e.clientX / innerWidth * 2 - 1; A.my = e.clientY / innerHeight * 2 - 1; }, {passive: true});
+    if (A) new ResizeObserver(() => { A.mera(); A.crtaj(6); }).observe(A.cv);
+    new IntersectionObserver(es => { vid = es.at(-1).isIntersecting; if (!vid) document.body.classList.add("dan"); else if (mirno) document.body.classList.remove("dan"); kreni(); }).observe(sec);
     document.addEventListener("visibilitychange", kreni); kreni();
   });
 })();
