@@ -40,8 +40,6 @@ const EN = {
  "k3p": "The rate at which we sell currency to you.",
  "t1h": "Why does the euro rate change?",
  "t1p": "It follows the market, so today’s rate differs from yesterday’s. An authorised exchange office stays within 1.25% above or below the official middle rate.",
- "t2h": "When is the best time to come?",
- "t2p": "For ordinary amounts the differences during the day are small, so come when it suits you. It is usually quieter in the morning and midweek. For several thousand euros, call a day earlier.",
  "fTitle": "You ask, we answer",
  "nlTitle": "We’ll tell you when the rate is good",
  "nlText": "Leave your email and we’ll send you news about rates and offers.",
