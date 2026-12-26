@@ -52,7 +52,7 @@ const EN = {
  "wHours": "Opening hours",
  "wCont": "Contact",
  "din": "dinars",
- "gN": "The official middle rate of the National Bank of Serbia. Move along the line to see the rate for that day.",
+ "gN": "Slide along the line to see each day.",
  "nBtn": "Tell us in advance",
  "aT": "Tell us about a larger amount",
  "aP": "Fill in what you need and send us a message. We’ll get back to you to agree the rate and prepare the money.",
