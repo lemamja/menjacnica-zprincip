@@ -134,11 +134,6 @@ $("sad").classList.toggle("on", !!on); $("sad").lastElementChild.textContent = t
   const X = v => (v - 7) / 14 * 100;
   $("days").innerHTML = [1, 2, 3, 4, 5, 6, 0].map((i, r) => { const m = DANI[i][+(lang === "en")], danas = i === d.getUTCDay(), q = i === 0 ? null : i === 6 ? [9, 15] : [8, 20];
     return `<div class="${danas ? "now" : ""}${q ? "" : " ne"}" style="--r:${r}"><b>${m[0].toUpperCase() + m.slice(1)}</b><i>${q ? `<u style="left:${X(q[0])}%;width:${X(q[1]) - X(q[0])}%"></u>` : ""}${danas && h >= 7 && h <= 21 ? `<s style="left:${X(h)}%"></s>` : ""}</i><span>${q ? `${hh(q[0])} – ${hh(q[1])}` : T("zatvoreno", "closed")}</span></div>`; }).join("");
-  const pr = [];
-  for (let i = 0; i <= 8; i++) { const x = plus(d, i), im = praznici(x.getUTCFullYear())[iso(x)]; if (im && x.getUTCDay()) { const q = sati(x); pr.push([dm(x), im[+(lang === "en")], q === "?" ? "" : q ? `${hh(q[0])} – ${hh(q[1])}` : T("ne radimo", "closed")]); } }
-  $("hol").hidden = !pr.length;
-  $("hol").replaceChildren(...pr.flatMap(([a, b, c]) => { const e = document.createElement("span"), f = document.createElement("b"); f.textContent = a; e.append(f, ` ${b}${c ? ": " + c : ""}`); return [e]; }),
-    ...(pr.some(p => !p[2]) ? [T("Za radno vreme na praznik pozovite 064\u00a01698978.", "Call 064\u00a01698978 for holiday hours.")] : []));
 }
 
 /* ---------- grafikon: srednji kurs kroz 30 dana, sa gravurom ispod linije ---------- */

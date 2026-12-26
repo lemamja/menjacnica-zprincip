@@ -105,7 +105,7 @@ const TXT = {
    },
    {
     "q": "Koje je radno vreme? Da li radite subotom i nedeljom?",
-    "a": "Menjačnica Z.PRINCIP radi radnim danima od 08:00 do 20:00 i subotom od 09:00 do 15:00. Nedeljom ne radimo. Tokom državnih praznika radno vreme može biti izmenjeno."
+    "a": "Menjačnica Z.PRINCIP radi radnim danima od 08:00 do 20:00 i subotom od 09:00 do 15:00. Nedeljom ne radimo."
    },
    {
     "q": "Gde se nalazi menjačnica Z.PRINCIP i gde da parkiram?",
@@ -153,7 +153,7 @@ const TXT = {
    },
    {
     "q": "What are your working hours? Are you open on weekends?",
-    "a": "Z.PRINCIP works weekdays from 08:00 to 20:00 and Saturdays from 09:00 to 15:00. We are closed on Sundays. Working hours may change on public holidays."
+    "a": "Z.PRINCIP works weekdays from 08:00 to 20:00 and Saturdays from 09:00 to 15:00. We are closed on Sundays."
    },
    {
     "q": "Where is Z.PRINCIP located and where can I park?",
